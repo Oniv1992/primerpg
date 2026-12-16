@@ -109,7 +109,7 @@ details{margin-top:14px;color:var(--mute);font-size:12px}summary{cursor:pointer;
 /* Отряд (этап 6) */
 .sqteam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .sqslot{display:grid;justify-items:center;gap:2px;text-align:center;background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:8px 6px;min-width:0;font:inherit;color:inherit}
-.sqslot img,.sqhero{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;overflow:hidden;background:#000}.sqhero img{width:100%;height:100%;object-fit:contain}
+.sqslot img,.sqhero{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:8px;overflow:hidden;background:#000}.sqhero img{width:100%;height:100%;object-fit:contain}
 .sqslot b{font-size:13px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.sqslot small{color:var(--mute);font-size:11px}
 .sqslot.empty{border-style:dashed;align-content:center;min-height:120px;color:var(--mute)}.sqslot.hero{border-color:var(--gold)}
 .mcard{display:grid;grid-template-columns:84px 1fr;gap:10px;padding:10px 0;border-top:1px solid #ffffff10}.mcard.on .mpic{outline:2px solid var(--gold)}
@@ -171,9 +171,9 @@ button.petrow{width:100%;text-align:left;padding:12px}.reward{color:var(--gold);
 body.infight{overflow:hidden}
 .bfield{position:relative;flex:1;min-height:0;width:100%;overflow:hidden;background:#1a1412 var(--fbg) center/cover no-repeat;touch-action:manipulation}
 .bexit{position:absolute;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:300;width:40px;height:40px;border-radius:50%;border:1px solid #fff4;background:#0009;color:#fff;font-size:18px}
-.bpet{position:absolute;width:min(11vw,9vh);translate:-50% -100%;pointer-events:none}.bpet img{width:100%;display:block;filter:drop-shadow(0 4px 4px #0008)}
 .bfield::before{content:'';position:absolute;inset:0;background:linear-gradient(#0000 30%,#0007);pointer-events:none}
-.bu{position:absolute;width:min(21vw,17vh);translate:-50% -100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;color:var(--text);font:inherit;cursor:default}
+.bstage{position:absolute;top:0;bottom:0;left:50%;width:min(100%,130vh);translate:-50% 0}
+.bu{position:absolute;width:min(18%,15vh);translate:-50% -100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;color:var(--text);font:inherit;cursor:default}
 .bu.tgt{cursor:pointer}
 .bhead{display:grid;justify-items:center;gap:2px;width:100%}
 .bname{font-size:12px;font-weight:700;line-height:1.1;max-width:110%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #000,0 0 3px #000}
@@ -202,12 +202,22 @@ body.infight{overflow:hidden}
 .bo.sa{border-color:#3d6a8f}.bo.sb{border-color:#8f3d33}.bo.on{border-color:#ffd34d}
 .bacts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.bacts .btn{min-height:46px;font-weight:700}.bacts .btn.on{border-color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
 .bhint{margin:0}.bhint .btn{margin-left:6px;min-height:34px}
-.blog{display:grid;gap:2px;font-size:12px;color:var(--mute);max-height:60px;overflow:hidden}.blog .lr{color:var(--text)}.blog .crit{color:#ffd34d}
-.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.phead{font-size:12px;color:var(--mute);text-align:center}
-.pcell{display:flex;align-items:center;gap:6px;min-height:52px;padding:4px 6px;border:1px dashed var(--line);border-radius:8px;background:var(--raise);color:var(--mute);font:inherit;text-align:left;min-width:0}
-.pcell.full{border-style:solid;color:var(--text)}.pcell.sel{border-color:var(--gold);box-shadow:0 0 0 2px #cf9b4855}
-.pcell img{width:40px;height:40px;object-fit:cover;object-position:50% 15%;border-radius:6px;flex:0 0 40px}.pcell small{font-size:11px;line-height:1.2;overflow:hidden}
-@media(max-width:600px){.bu{width:min(22vw,15vh)}.bname{font-size:10px;max-width:100%}.bfloat{font-size:16px}}
+.pwrap{display:flex;align-items:center;gap:10px;margin-top:8px}.pfoe{color:#ff7466;font-size:12px;writing-mode:vertical-rl;letter-spacing:2px;opacity:.8}
+.pgrid{display:grid;grid-template-columns:repeat(2,min(34vw,120px));gap:8px;padding:10px;border-radius:12px;background:linear-gradient(#1a1412cc,#0e0b0ae6),var(--tex-metal,none) 0 0/256px repeat,#0e0b0a;border:1px solid #000;box-shadow:inset 0 0 0 1px #ffffff12,0 4px 10px #0008}
+.phead{font-size:11px;color:var(--mute);text-align:center}
+.pcell{position:relative;aspect-ratio:1;padding:0;border:3px solid #2a2321;border-radius:6px;background:#141110;box-shadow:inset 0 0 0 2px #000,inset 0 0 14px #000,0 0 0 1px #4a3d37;overflow:hidden;font:inherit;color:var(--text);cursor:pointer;min-width:0}
+.pcell img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.pcell .pempty{width:56%;height:56%;margin:22%;object-fit:contain;opacity:.22;filter:grayscale(1)}
+.pcell small{position:absolute;left:0;right:0;bottom:0;padding:2px 3px;font-size:10px;line-height:1.2;background:#000b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcell.full{border-color:#3d3330}.pcell.sel{border-color:var(--gold);box-shadow:inset 0 0 0 2px #000,0 0 0 2px #cf9b48aa}
+.bpick{display:flex;justify-content:center;gap:10px}
+.bpk{position:relative;flex:0 1 96px;aspect-ratio:1;padding:0;border:3px solid #2a2321;border-radius:6px;background:#000;overflow:hidden;box-shadow:inset 0 0 0 2px #000,0 0 0 1px #4a3d37;font:inherit;color:var(--text)}
+.bpk img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;filter:grayscale(1) brightness(.55)}
+.bpk.ok{border-color:#8f3d33;cursor:pointer}.bpk.ok img{filter:none}.bpk.ok.sa{border-color:#3d6a8f}
+.bpkbar{position:absolute;left:4px;right:4px;bottom:17px;height:5px;background:#000a;border-radius:2px;overflow:hidden}.bpkbar i{display:block;height:100%;background:#c8412e}.sa .bpkbar i{background:#3fae6a}
+.bpk small{position:absolute;left:0;right:0;bottom:0;padding:1px 3px;font-size:10px;background:#000b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bacts .btn{display:flex;align-items:center;justify-content:center;line-height:1.15}.bai{flex:0 0 22px;width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:6px}
+@media(max-width:600px){.bname{font-size:10px;max-width:100%}.bfloat{font-size:16px}}
 /* движение — только в полной графике */
 .motion .bfloat{animation:bfloat .9s ease-out forwards}
 .motion .bu.bhit .bfig{animation:bshake .3s}
@@ -3913,46 +3923,19 @@ RITM.defineActions((ctx) => {
   const R = RITM, app = R.app;
   const { D, X, store, ui, esc, f1, src, say } = app;
   const B = D.BATTLE;
-  /* точка «ног» бойца на поле, в процентах: передний ряд ближе к центру, каждое следующее место — ниже и дальше от центра */
-  /* строй по второму образцу пользователя (сторона врагов; своя — зеркально): ряд — косая линия, каждое следующее место ниже и дальше от центра;
-     передний ряд ближе к центру, задний — той же высоты, но дальше. Проценты — от поля боя (весь экран). */
-  /* narrow — узкий экран (телефон): задний ряд чуть выше, чтобы имена соседей по ряду не налезали */
-  const narrow = () => typeof innerWidth === 'number' && innerWidth < 600;
-  function place(side, pos, slim = narrow()) {
-    const i = pos % 3, back = pos >= 3, d = (back ? 26 : 11) + i * 6, y = 57 + i * 15 - (back && slim ? 8 : 0);
+  /* строй по эскизу пользователя (16.12): у каждой стороны две ровные колонки по три места; передний ряд — ближе к центру, задний — у края.
+     Координаты — точка «ног», в процентах от сцены (.bstage — по центру поля, ширина не больше 1.3 высоты, чтобы на ПК строй не расползался). */
+  function place(side, pos) {
+    const i = pos % 3, back = pos >= 3, d = back ? 36 : 13, y = 45 + i * 22.5;
     return { x: side === 'b' ? 50 + d : 50 - d, y };
   }
-  /* питомец — сбоку, у края своей стороны, выше верхнего ряда */
-  const petPlace = (side) => ({ x: side === 'b' ? 94 : 6, y: narrow() ? 40 : 52 });
+  /* питомца на поле не видно (решение 16.12): он бьёт в своих раундах, урон всплывает над целью */
   const EF = { burn: '🔥', bleed: '🩸', trauma: '🩹', poison: '☠️', freeze: '❄️', stun: '💫', silence: '🤐', betray: '❓', paralyze: '⚡', disarm: '🖐️', calm: '🌀', void: '🕳️', regen: '💚', clarity: '✨' };
   const EFN = { burn: 'поджог', bleed: 'кровотечение', trauma: 'травма', poison: 'яд', freeze: 'заморозка', stun: 'оглушение', silence: 'молчание', betray: 'предательство', paralyze: 'паралич', disarm: 'разоружение', calm: 'покой', void: 'пустофикация', regen: 'регенерация', clarity: 'ясность', shield: 'щит', mod: 'бафф' };
   const WHY = { stun: 'оглушён', freeze: 'заморожен', disarm: 'разоружён' };
   const art = (u) => (u.kind === 'hero' ? app.heroImg(X.heroStageIndex(X.powerRecord(store.state)), u.id) : src('enemy-' + u.id + '.webp'));
   const name = (F, uid) => { const u = F.units.find((x) => x.uid === uid); return u ? (u.kind === 'hero' ? 'Герой' : u.name) : 'питомец'; };
-  /* строка журнала */
-  function line(F, e) {
-    const n = (uid) => esc(name(F, uid));
-    switch (e.t) {
-      case 'round': return `<b class="lr">Раунд ${e.r}</b>`;
-      case 'hit': case 'pet': {
-        const who = e.t === 'pet' ? `🐾 ${esc(F.pet?.name || 'Питомец')}` : n(e.a);
-        if (e.dodge) return `${n(e.d)} уклоняется от ${who}`;
-        if (e.block) return `${n(e.d)} блокирует удар: ${who}`;
-        return `${who} → ${n(e.d)}: <b class="neg">−${f1(e.dmg)}</b>${e.crit ? ' <b class="crit">крит</b>' : ''}${e.thaw ? ' (лёд разбит)' : ''}${e.assist ? ` · ${n(e.assist.u)} принимает −${f1(e.assist.v)}` : ''}`;
-      }
-      case 'counter': return `${n(e.a)} контратакует ${n(e.d)}: <b class="neg">−${f1(e.v)}</b>`;
-      case 'skill': return `${n(e.u)}: <b>${esc(D.ABILITIES[e.id]?.name || 'способность')}</b>${e.bonus ? ` (+${Math.round(e.bonus * 100)}% урона)` : ''}`;
-      case 'combo': return `${n(e.u)}: комбо — ещё ход!`;
-      case 'skip': return `${n(e.u)} пропускает ход (${WHY[e.why] || e.why})`;
-      case 'dot': return `${n(e.u)}: ${EF[e.k] || ''} ${EFN[e.k]} <b class="neg">−${f1(e.v)}</b>`;
-      case 'ef': return `${n(e.u)}: ${EF[e.k] || (e.k === 'mod' ? (e.v >= 0 ? '▲' : '▼') : '')} ${EFN[e.k] || e.k}${e.d ? ` на ${e.d} х.` : ''}`;
-      case 'immune': return `${n(e.u)} не поддаётся: ${EFN[e.k] || e.k}`;
-      case 'betray': return `${n(e.u)} в смятении бьёт своего: ${n(e.d)}`;
-      case 'regen': case 'heal': case 'void': return `${n(e.u)}: <b class="pos">+${f1(e.v)}</b>`;
-      case 'die': return `<b>${n(e.u)} пал</b>`;
-      default: return '';
-    }
-  }
+  /* журнал хода боя под полем убран по просьбе пользователя (16.12): события видны на поле — числа урона над бойцами */
   /* --- показ по шагам: снимок здоровья до хода, затем события по одному --- */
   const motion = () => typeof document !== 'undefined' && document.documentElement?.classList?.contains?.('motion');
   function play(F, from) {
@@ -3994,6 +3977,13 @@ RITM.defineActions((ctx) => {
       <span class="bhead"><span class="bname">${esc(u.kind === 'hero' ? 'Герой' : u.name)}</span><span class="bbar"><i class="hp" style="width:${Math.max(0, Math.round(hp / u.max * 100))}%"></i>${shw ? `<i class="sh" style="width:${shw}%"></i>` : ''}</span><span class="brage${u.rage >= B.RAGE.MAX ? ' full' : ''}"><i style="width:${Math.min(100, u.rage)}%"></i></span>${u.rage > B.RAGE.MAX ? `<span class="bover">${u.rage}</span>` : ''}<span class="bef">${icons}</span></span>
       <span class="bfig${u.kind === 'hero' ? ' cut' : ''}"><img src="${art(u)}" alt="" draggable="false"></span></button>`;
   }
+  /* выбор цели под полем (эскиз 16.12): квадраты с врагами (или своими, если способность — на союзника); до кого нельзя достать — чёрно-белые */
+  function picker(F, pick) {
+    const side = pick.some((uid) => F.units.find((u) => u.uid === uid)?.side === 'a') ? 'a' : 'b';
+    const list = F.units.filter((u) => u.side === side && !u.dead && (ui.bshow?.[u.uid] ?? u.hp) > 0).sort((x, y) => x.pos - y.pos);
+    return `<div class="bpick">${list.map((u) => { const ok = pick.includes(u.uid) && !ui.bplay, hp = ui.bshow?.[u.uid] ?? u.hp, nm = u.kind === 'hero' ? 'Герой' : u.name;
+      return `<button type="button" class="bpk s${u.side}${ok ? ' ok' : ''}" data-act="bpick" data-v="${u.uid}" ${ok ? '' : 'disabled'} title="${esc(nm)}${ok ? '' : ' — не достать'}" aria-label="${esc(nm)}${ok ? ', атаковать' : ', не достать'}"><img src="${art(u)}" alt=""><span class="bpkbar"><i style="width:${Math.max(0, Math.round(hp / u.max * 100))}%"></i></span><small>${esc(nm)}</small></button>`; }).join('')}</div>`;
+  }
   function field(F, bg) {
     const w = F.wait, mode = ui.bmode || 'hit';
     const pick = !w ? [] : mode === 'skill' ? w.skillTargets : w.hit;
@@ -4002,18 +3992,15 @@ RITM.defineActions((ctx) => {
     const ab = cur && (D.ABILITIES[cur.ability] || D.ABILITIES[D.ABILITY_DEFAULT]);
     const bonus = cur ? Math.floor(Math.max(0, cur.rage - B.RAGE.MAX) / 10) * B.RAGE.SKILL_BONUS : 0;
     const res = F.result && !ui.bplay ? { win: ['🏆 Победа', 'Все враги повержены.'], lose: ['☠️ Поражение', 'Отряд пал.'], retreat: ['🏳️ Отступление', `Прошло ${B.ROUNDS} раундов — отряд отходит. Враги сохраняют здоровье.`] }[F.result] : null;
-    const logs = F.log.map((e) => line(F, e)).filter(Boolean).slice(-7).reverse();
-    const pet = F.pet && F.units.some((u) => u.kind === 'hero' && !u.dead) ? (() => { const pp = petPlace('a'); return `<span class="bpet" style="left:${pp.x}%;top:${pp.y}%;z-index:${10 + pp.y}" title="${esc(F.pet.name)}"><img src="${src('pet-' + F.pet.id + '.webp')}" alt="${esc(F.pet.name)}"></span>`; })() : '';
-    return `<div class="bscreen"><div class="bfield" style="--fbg:url('${bg}')">${F.units.map((u) => unitHtml(F, u, pick)).join('')}${pet}
+    return `<div class="bscreen"><div class="bfield" style="--fbg:url('${bg}')"><div class="bstage">${F.units.map((u) => unitHtml(F, u, pick)).join('')}</div>
         <button type="button" class="bexit" data-act="bexit" aria-label="Выйти из боя">✕</button>
         ${res ? `<div class="bres ${F.result}"><b>${res[0]}</b><span>${res[1]}</span><div class="bresb"><button type="button" class="btn ok" data-act="bagain">Ещё бой</button><button type="button" class="btn" data-act="bexit">Выйти</button></div></div>` : ''}</div>
-      <div class="bctl"><div class="bstat"><span>Раунд <b>${F.round}</b> / ${B.ROUNDS}</span><span>${ui.bplay ? 'Идёт ход…' : F.result ? 'Бой окончен' : cur ? `Ходит: <b>${esc(cur.kind === 'hero' ? 'Герой' : cur.name)}</b>` : ''}</span></div>
+      <div class="bctl">${picker(F, pick)}<div class="bstat"><span>Раунд <b>${F.round}</b> / ${B.ROUNDS}</span><span>${ui.bplay ? 'Идёт ход…' : F.result ? 'Бой окончен' : cur ? `Ходит: <b>${esc(cur.kind === 'hero' ? 'Герой' : cur.name)}</b>` : ''}</span></div>
         <div class="border" aria-label="Очередь ходов">${order.map((u) => `<span class="bo s${u.side}${w && w.uid === u.uid ? ' on' : ''}" title="${esc(u.kind === 'hero' ? 'Герой' : u.name)}"><img src="${art(u)}" alt=""></span>`).join('')}</div>
-        ${w && !ui.bplay ? `<div class="bacts"><button type="button" class="btn${mode === 'hit' ? ' on' : ''}" data-act="bmode" data-v="hit" ${w.hit.length ? '' : 'disabled'}>⚔ Удар</button>
-          <button type="button" class="btn${mode === 'skill' ? ' on' : ''}${w.skill ? ' ok' : ''}" data-act="bmode" data-v="skill" ${w.skill ? '' : 'disabled'} title="${esc(ab?.text || '')}">✦ ${esc(ab?.name || 'Способность')}${bonus ? ` +${Math.round(bonus * 100)}%` : ''}</button>
+        ${w && !ui.bplay ? `<div class="bacts"><button type="button" class="btn${mode === 'hit' ? ' on' : ''}" data-act="bmode" data-v="hit" ${w.hit.length ? '' : 'disabled'}><img class="bai" src="${src('act-hit.webp')}" alt="">Удар</button>
+          <button type="button" class="btn${mode === 'skill' ? ' on' : ''}${w.skill ? ' ok' : ''}" data-act="bmode" data-v="skill" ${w.skill ? '' : 'disabled'} title="${esc(ab?.text || '')}"><img class="bai" src="${src('act-power.webp')}" alt="">${esc(ab?.name || 'Способность')}${bonus ? ` +${Math.round(bonus * 100)}%` : ''}</button>
           <button type="button" class="btn" data-act="bauto">▶ Автобой</button></div>
-          <p class="sub bhint">${mode === 'skill' ? (w.skillTargets.length ? `${esc(ab.text)} Выбери цель на поле.` : `${esc(ab.text)} <button type="button" class="btn ok" data-act="bskill">Применить</button>`) : 'Выбери цель на поле — подсвечены те, до кого можно достать.'}</p>` : ''}
-        <div class="blog">${logs.slice(0, 3).map((l) => `<div>${l}</div>`).join('')}</div></div></div>`;
+          <p class="sub bhint">${mode === 'skill' ? (w.skillTargets.length ? `${esc(ab.text)} Выбери цель на поле.` : `${esc(ab.text)} <button type="button" class="btn ok" data-act="bskill">Применить</button>`) : 'Выбери цель на поле — подсвечены те, до кого можно достать.'}</p>` : ''}</div></div>`;
   }
   app.field = field;
   /* пока идёт бой — страница под ним не прокручивается */
@@ -4460,8 +4447,10 @@ RITM.defineActions((ctx) => {
     };
     /* расстановка: 2 ряда по 3 места, как на поле (передний ряд — ближе к врагу, справа) */
     const party = X.partyOf(s), at = (p) => party.find((u) => u.pos === p), sel = ui.sqSel;
-    const cell = (p) => { const u = at(p); return `<button type="button" class="pcell${u ? ' full' : ''}${u && sel === u.key ? ' sel' : ''}" data-act="splace" data-v="${p}" aria-label="${p < 3 ? 'Передний' : 'Задний'} ряд, место ${p % 3 + 1}${u ? ': ' + esc(u.kind === 'hero' ? 'Герой' : u.name) : ''}">${u ? `<img src="${u.kind === 'hero' ? app.heroImg(X.heroStageIndex(X.powerRecord(s)), s.race) : src('enemy-' + u.id + '.webp')}" alt=""><small>${esc(u.kind === 'hero' ? 'Герой' : u.name)} · ${u.range === 'far' ? 'дальний' : 'ближний'}</small>` : '<small>пусто</small>'}</button>`; };
-    const grid = `<div class="pgrid"><span class="phead">Задний ряд</span><span class="phead">Передний ряд →</span>${[0, 1, 2].map((i) => cell(3 + i) + cell(i)).join('')}</div>
+    /* расстановка — по образцу пользователя: две колонки квадратных рамок (задний ряд слева, передний справа, ближе к врагу), пустое место — скрещённые мечи */
+    const cell = (p) => { const u = at(p), nm = u ? (u.kind === 'hero' ? 'Герой' : u.name) : '';
+      return `<button type="button" class="pcell${u ? ' full' : ''}${u && sel === u.key ? ' sel' : ''}" data-act="splace" data-v="${p}" title="${u ? esc(nm) + ' · ' + (u.range === 'far' ? 'дальний' : 'ближний') + ' бой' : 'Пусто'}" aria-label="${p < 3 ? 'Передний' : 'Задний'} ряд, место ${p % 3 + 1}${u ? ': ' + esc(nm) : ', пусто'}">${u ? `<img src="${u.kind === 'hero' ? app.heroImg(X.heroStageIndex(X.powerRecord(s)), s.race) : src('enemy-' + u.id + '.webp')}" alt=""><small>${esc(nm)}</small>` : `<img class="pempty" src="${src('act-hit.webp')}" alt="">`}</button>`; };
+    const grid = `<div class="pwrap"><div class="pgrid"><span class="phead">Задний ряд</span><span class="phead">Передний ряд</span>${[0, 1, 2].map((i) => cell(3 + i) + cell(i)).join('')}</div><span class="pfoe" aria-hidden="true">враг →</span></div>
       <p class="sub">${sel ? 'Теперь нажми на место, куда поставить.' : 'Нажми на бойца, потом на место. Ближний бой бьёт только передний ряд врага; передний ряд принимает удары ближнего боя первым.'}</p>`;
     const team = `<div class="card"><h2>Отряд</h2><p class="sub">В бою — герой и до ${Q.TEAM} наёмников: поле три на три. Нажми на наёмника в отряде, чтобы убрать его в запас.</p>
       <div class="sqteam"><div class="sqslot hero"><div class="sqhero">${app.heroSprite(X.heroStageIndex(X.powerRecord(s)), 'Герой')}</div><b>Герой</b><small>мощь ${power}</small></div>${Array.from({ length: Q.TEAM }, (_, i) => slot(sq.team[i])).join('')}</div>
