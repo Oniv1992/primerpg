@@ -161,23 +161,18 @@ body.infight{overflow:hidden}
 /* верх: раунд · очередь · выход */
 .btop{position:relative;z-index:5;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 10px 4px}
 .bpill{flex:0 0 auto;padding:4px 10px;border-radius:999px;background:#0008;border:1px solid #ffffff1f;font-size:13px;color:var(--mute);white-space:nowrap}.bpill b{color:var(--text)}
-.border{flex:1;display:flex;justify-content:center;gap:4px;min-width:0;min-height:34px;overflow:hidden}
-.bo{flex:0 0 28px;height:28px;border-radius:50%;overflow:hidden;border:2px solid #0009;background:#000;opacity:.75}.bo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
-.bo.sa{border-color:#4f86b3}.bo.sb{border-color:#a8483b}.bo.on{flex-basis:34px;height:34px;margin-top:-3px;border-color:#ffd34d;opacity:1}
 .bexit{flex:0 0 36px;height:36px;border-radius:50%;border:1px solid #ffffff2a;background:#0008;color:#fff;font-size:15px;line-height:1;cursor:pointer}
 /* сцена */
 .bfield{position:relative;flex:1;min-height:0;touch-action:manipulation}
 .bstage{position:absolute;top:2%;bottom:0;left:50%;width:min(100%,130vh);translate:-50% 0;container-type:size}
 .bu{position:absolute;width:min(21%,15vh);translate:-50% -100%;display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;color:var(--text);font:inherit;cursor:default;-webkit-tap-highlight-color:transparent}
 @supports (width:1cqh){.bu{width:min(21cqw,26cqh)}}
-.bu.tgt{cursor:pointer}
-.bu:not(.tgt){pointer-events:none}
 .bplate{display:grid;justify-items:center;gap:2px;width:100%;margin-bottom:3px}
 .bname{max-width:100%;font-size:11px;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d8cdbd;text-shadow:0 1px 2px #000,0 0 4px #000}
 .sa .bname{color:#a9d2ff}.sb .bname{color:#ffb0a4}.bu.act .bname{color:#ffe28a}
 .bbar{position:relative;display:block;width:78%;height:6px;border-radius:3px;background:#000b;box-shadow:0 0 0 1px #000c;overflow:hidden}
-.bbar i,.bpkbar i,.brage i{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%}
-.bbar .hp,.bpkbar .hp{background:linear-gradient(#e2513b,#9e2a1c)}.sa .bbar .hp,.sa .bpkbar .hp{background:linear-gradient(#63d390,#2b8650)}
+.bbar i,.brage i{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%}
+.bbar .hp{background:linear-gradient(#e2513b,#9e2a1c)}.sa .bbar .hp{background:linear-gradient(#63d390,#2b8650)}
 .bbar .sh{height:2px;background:#e8efff}
 .brage{position:relative;display:block;width:60%;height:3px;border-radius:2px;background:#000a;overflow:hidden}.brage i{background:#b88d2c}.brage.full i{background:#ffd34d}
 .bef{display:flex;gap:1px;font-size:11px;line-height:1}.bef i{font-style:normal}.bef sub{font-size:8px}.bef .up{color:#7fe3a0}.bef .dn{color:#ff7466}
@@ -188,11 +183,9 @@ body.infight{overflow:hidden}
 .bfig.card{border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 0 2px #0009,0 4px 10px #000a}
 .bfig.card img{object-fit:cover;object-position:50% 25%;filter:none}.hero .bfig.card img{object-fit:contain;object-position:50% 100%}
 .sa .bfig.card{box-shadow:0 0 0 2px #4f86b3,0 4px 10px #000a}.sb .bfig.card{box-shadow:0 0 0 2px #a8483b,0 4px 10px #000a}
-.bu.act .bfig.card{box-shadow:0 0 0 3px #ffd34d,0 0 14px #ffd34d88}.bu.tgt .bfig.card{box-shadow:0 0 0 3px #ff6a58,0 0 12px #ff6a5888}.sa.tgt .bfig.card{box-shadow:0 0 0 3px #6fd6ff,0 0 12px #6fd6ff88}
+.bu.act .bfig.card{box-shadow:0 0 0 3px #ffd34d,0 0 14px #ffd34d88}
 .bground{position:absolute;left:8%;right:8%;bottom:-7px;height:16px;border-radius:50%;background:radial-gradient(#000a,#0000 70%);z-index:-1}
 .bu.act .bground{background:radial-gradient(#ffd34d66,#ffd34d00 70%);box-shadow:0 0 0 2px #ffd34dcc}
-.bu.tgt .bground{background:radial-gradient(#ff5a4a66,#ff5a4a00 70%);box-shadow:0 0 0 2px #ff5a4acc}.sa.tgt .bground{background:radial-gradient(#6fd6ff66,#6fd6ff00 70%);box-shadow:0 0 0 2px #6fd6ffcc}
-@media(hover:hover){.bu.tgt:hover .bfig{transform:translateY(-3px)}}
 /* всплывающие числа и плашка способности */
 .bfloat{position:absolute;left:50%;top:30%;translate:-50% 0;z-index:5;font-weight:800;font-size:20px;line-height:1;white-space:nowrap;color:#ff6b55;text-shadow:0 2px 0 #000,0 0 6px #000;pointer-events:none}
 .bfloat.crit{color:#ffd34d;font-size:25px}.bfloat.good{color:#7fe3a0}.bfloat.miss{color:#e6dac6;font-size:15px}.bfloat.block{color:#9cc8ff;font-size:16px}
@@ -203,32 +196,14 @@ body.infight{overflow:hidden}
 .bbanner.sb{border-color:#ff746666;color:#ffb0a4}
 /* низ: подсказка · цели · действия */
 .bbot{position:relative;z-index:5;display:grid;justify-items:center;gap:10px;padding:6px 12px calc(12px + env(safe-area-inset-bottom))}
-.bhint{margin:0;min-height:20px;font-size:13px;color:#d8cdbd;text-shadow:0 1px 2px #000;text-align:center}.bhint .sa{color:#a9d2ff}.bhint .sb{color:#ffb0a4}
-.bskip{padding:4px 14px;border-radius:999px;border:1px solid #ffffff2a;background:#0008;color:var(--text);font:inherit;font-size:13px;cursor:pointer}
-.bpick{display:flex;justify-content:center;gap:8px;min-height:60px}
-.bpk{position:relative;width:60px;height:60px;padding:0;border:2px solid #0009;border-radius:10px;background:#000;overflow:hidden;box-shadow:0 2px 6px #0008;cursor:default;font:inherit;color:var(--text)}
-.bpk img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;filter:grayscale(1) brightness(.45)}
-.bpk.ok{border-color:#ff6a58;cursor:pointer}.bpk.ok.sa{border-color:#6fd6ff}.bpk.ok img{filter:none}
-.bpkbar{position:absolute;left:4px;right:4px;bottom:4px;height:4px;border-radius:2px;background:#000c;overflow:hidden}
-.bpkrow{position:absolute;top:2px;right:3px;font-style:normal;font-size:9px;color:#fff9;text-shadow:0 1px 2px #000}
-.bacts{display:flex;justify-content:center;align-items:flex-start;gap:18px}
-.bact{display:grid;justify-items:center;gap:3px;padding:0;border:0;background:none;color:var(--text);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.bact small{font-size:11px;font-weight:600;color:#d8cdbd;max-width:84px;line-height:1.15;text-align:center;text-shadow:0 1px 2px #000}
-.bring{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:radial-gradient(#2a2220,#141010 70%);box-shadow:0 0 0 2px #0009,inset 0 0 0 1px #ffffff1a,0 3px 8px #0009}
-.bring img{width:70%;height:70%;object-fit:contain}.bring svg{width:44%;height:44%;color:#d8cdbd}
-.bring[style]::before{content:'';position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#ffd34d calc(var(--r)*1%),#ffffff14 0);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0)}
-.bring em{position:absolute;right:-8px;top:-6px;padding:1px 5px;border-radius:8px;background:#ffd34d;color:#2a1a08;font-style:normal;font-size:10px;font-weight:800}
-.bact.on .bring{box-shadow:0 0 0 2px #ffd34d,inset 0 0 0 1px #ffffff1a,0 0 14px #ffd34d55}.bact.on small{color:#ffe28a}
-.bact.ready .bring{box-shadow:0 0 0 2px #0009,0 0 16px #ffd34d88}
-.bacts.idle{opacity:.45}.bact:disabled{cursor:default}.bact:disabled .bring img{filter:grayscale(1);opacity:.45}.bact:disabled small{color:#8a7d72}
 /* итог */
 .bres{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:#000a}
 .bresc{display:grid;justify-items:center;gap:6px;padding:22px 28px;border-radius:14px;background:#1a1413ee;border:1px solid #ffffff1a;box-shadow:0 10px 30px #000c;text-align:center;max-width:86%}
 .bresc b{font-size:30px;letter-spacing:.04em}.bres.win .bresc b{color:#ffd34d}.bres.lose .bresc b{color:#ff7466}.bres.retreat .bresc b{color:#d8cdbd}
 .bresc span{color:var(--mute)}.bresb{display:flex;gap:8px;margin-top:8px}.bresb .btn{min-width:110px;min-height:42px}
-@media(min-width:700px){.bname{font-size:13px}.bbar{height:7px}.bpk{width:72px;height:72px}.bpick{min-height:72px}.bring{width:66px;height:66px}.bact small{font-size:12px}.bfloat{font-size:24px}.bfloat.crit{font-size:30px}.bacts{gap:28px}}
+@media(min-width:700px){.bname{font-size:13px}.bbar{height:7px}.bfloat{font-size:24px}.bfloat.crit{font-size:30px}.btitle{font-size:15px}}
 /* движение — только в полной графике, только transform/opacity */
-.motion .bbar i,.motion .bpkbar i{transition:transform .35s ease-out}
+.motion .bbar i,.motion .brage i{transition:transform .3s ease-out}
 .motion .bfig{transition:transform .15s}
 .motion .bfloat{animation:bfloat 1s ease-out forwards}
 .motion .bspark{animation:bspark .45s ease-out forwards}
@@ -251,6 +226,15 @@ body.infight{overflow:hidden}
 @keyframes bshake{0%,100%{transform:translate(0)}25%{transform:translate(-6px,2px)}50%{transform:translate(5px,-2px)}75%{transform:translate(-3px,1px)}}
 @keyframes bbanner{0%{transform:translateY(-8px);opacity:0}12%{transform:translateY(0);opacity:1}75%{opacity:1}100%{opacity:0}}
 @keyframes bpulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+/* автобой (16.12): название этапа сверху, скорость и «Пропустить» снизу, подписи баффов */
+.btitle{flex:1;min-width:0;text-align:center;font-weight:700;font-size:13px;color:#e8d6b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #000}
+.bbot{min-height:64px;align-content:center}
+.bplayctl{display:flex;gap:10px;justify-content:center}
+.bspeed,.bskip{min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid #ffffff2a;background:#0009;color:var(--text);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.bspeed{min-width:64px;color:var(--gold);border-color:#cf9b4866}
+.bfloat.buff{color:#9fe0b8;font-size:13px;top:18%}.bfloat.debuff{color:#ffb0a4;font-size:13px;top:18%}
+.bu{cursor:default}
 /* Отряд и поход (редизайн 16.12) */
 /* доска отряда: строй + выбранный/состав + запас */
 .sqtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.sqtop h2{margin:0}
@@ -316,14 +300,36 @@ body.infight{overflow:hidden}
 .ttrain img{width:52px;height:52px;object-fit:contain}.ttrain b{display:block;font-size:15px}.ttrain small{font-size:12px}.ttrain .btn{min-width:110px}
 @media(max-width:600px){.ttrain{grid-template-columns:44px 1fr}.ttrain img{width:44px;height:44px}.ttrain .btn{grid-column:1/-1;width:100%}}
 .tpath{list-style:none;margin:10px 0 8px;padding:0;display:grid;gap:8px;position:relative}
-.tpath::before{content:'';position:absolute;left:27px;top:24px;bottom:24px;width:2px;background:repeating-linear-gradient(#cf9b4855 0 6px,#0000 6px 12px)}
-.tst{position:relative;display:grid;grid-template-columns:56px 1fr auto auto;gap:10px;align-items:center;padding:8px 10px 8px 0;border-radius:12px}
-.tst>img:first-child{position:relative;width:56px;height:56px;object-fit:contain;filter:grayscale(.5) brightness(.75);background:radial-gradient(#1d1817 60%,#0000 61%)}
-.tst div{display:grid;min-width:0}.tst small{color:var(--mute);font-size:11px;letter-spacing:.04em;text-transform:uppercase}.tst b{font-size:15px}.tst .sub{font-size:12px}
-.tst.boss{border:1px solid #a8483b55;background:#a8483b0d}.tboss{width:48px;height:48px;border-radius:10px;object-fit:cover;object-position:50% 14%;border:2px solid #a8483b;filter:grayscale(.4)}
-.tlock{padding:2px 8px;border-radius:999px;background:#ffffff10;color:var(--mute);font-size:11px}
 .tfoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:10px}
 .tfoe{display:grid;justify-items:center;gap:3px;text-align:center}.tfoe img{width:100%;max-width:96px;aspect-ratio:1;border-radius:10px;object-fit:cover;object-position:50% 14%}.tfoe b{font-size:11px;line-height:1.2;font-weight:600}
+
+/* этапы главы (этап 9) */
+.tprog{display:flex;align-items:center;gap:10px;margin-top:8px;max-width:320px}.tprog .sqbar{flex:1;height:6px}.tprog b{font-size:13px;color:var(--gold)}
+.tpath::before{content:'';position:absolute;left:27px;top:28px;bottom:28px;width:2px;background:repeating-linear-gradient(#cf9b4855 0 6px,#0000 6px 12px)}
+.tst{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 10px 10px 0;border-radius:12px}
+.tsi{position:relative;width:56px;height:56px;object-fit:contain;background:radial-gradient(#1d1817 60%,#0000 61%)}
+.tst.lock .tsi{filter:grayscale(.8) brightness(.55)}.tst.done .tsi{filter:none}
+.tsb{display:grid;gap:4px;min-width:0}.tsb>small{color:var(--mute);font-size:11px;letter-spacing:.04em;text-transform:uppercase}.tsb>b{font-size:16px}.tsb .sub{font-size:12px;margin:0}
+.tsfaces{display:flex;gap:6px;margin-top:2px}
+.tsf{position:relative;display:block;width:40px;height:40px}.tsf img{width:100%;height:100%;border-radius:8px;object-fit:cover;object-position:50% 14%;border:2px solid #a8483b88}
+.tsf.boss img{border-color:#ffd38a}.tsf em{position:absolute;right:-4px;bottom:-4px;min-width:16px;height:16px;padding:0 3px;border-radius:8px;background:#000d;color:var(--mute);font-style:normal;font-size:10px;font-weight:700;line-height:16px;text-align:center}
+.tst.lock .tsf img{filter:grayscale(.7) brightness(.6)}
+.tsrw{font-size:12px;color:var(--mute)}.tsrw b{color:var(--gold)}
+.tsbtn{display:grid;justify-items:end;gap:6px;align-self:center}.tsbtn .btn{min-height:40px;white-space:nowrap}
+.tdone{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#24392f;color:#9fe0b8;font-weight:900}
+.tlock{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:#ffffff10;color:var(--mute);font-size:11px;white-space:nowrap}.tlock .sic{width:11px;height:11px}
+.tlock.why{white-space:normal;max-width:180px;text-align:right;border-radius:8px;line-height:1.3}
+.tst.boss{border:1px solid #a8483b55;background:#a8483b0d;padding-left:0}.tst.done:not(.boss){background:#24392f14}
+@media(max-width:600px){.tst{grid-template-columns:48px minmax(0,1fr)}.tsi{width:48px;height:48px}.tpath::before{left:23px}.tsbtn{grid-column:2;justify-items:start;grid-auto-flow:column;align-items:center}.tlock.why{text-align:left;max-width:none}}
+/* добыча в итоге боя */
+.bloot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.blg,.blf,.bli{display:grid;justify-items:center;gap:2px;min-width:64px;padding:6px 8px;border-radius:10px;background:#ffffff0a;border:1px solid #ffffff14}
+.blg b{display:flex;align-items:center;font-size:20px;color:var(--gold)}.blg small,.blf small,.bli small{font-size:11px;color:var(--mute)}
+.blf img{width:40px;height:40px;border-radius:8px;object-fit:cover;object-position:50% 14%}.blf b{font-size:14px;color:#9fe0b8}
+.bli{max-width:150px;border-color:var(--rc)}.bli img{width:56px;height:56px;border-radius:8px;box-shadow:0 0 0 2px var(--rc)}.bli b{font-size:12px;line-height:1.2;text-align:center}.bli small{color:var(--rc)}
+.motion .bloot>*{animation:lootin .35s cubic-bezier(.2,.7,.3,1.3) both}.motion .bloot>*:nth-child(2){animation-delay:.08s}.motion .bloot>*:nth-child(3){animation-delay:.16s}.motion .bloot>*:nth-child(4){animation-delay:.24s}
+@keyframes lootin{from{transform:scale(.6);opacity:0}}
+.tshint{display:block;margin-top:4px;font-size:12px;color:#f0c98a}
 /* Поход: полноэкранные окна (карта мира, карта главы, вылазка). Слой #trekLayer поверх игры (z 15; бой — 20, подсказки — 30).
    Движение (свечение текущей главы, пульс доступных узлов) — только под html.motion. */
 #trekLayer{position:fixed;inset:0;z-index:15}
@@ -688,6 +694,33 @@ body.herosec .hud{display:none}
 .lkrace.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.lkrace.on small{color:var(--gold);font-weight:700}
 .lkrace:disabled{cursor:default}.lkrace:disabled .lkrp img{filter:grayscale(1) brightness(.35)}.lkrace:disabled b{color:var(--mute)}
 .lkh{margin-top:18px}
+/* таланты (этап 10) */
+.shard{display:inline-block;width:.8em;height:.95em;margin:0 .15em;vertical-align:-.12em;clip-path:polygon(50% 0,100% 38%,78% 100%,22% 100%,0 38%);background:linear-gradient(160deg,#e7d2ff,#a274e0 45%,#4b2a7a)}
+.card.tlhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.tlhead h2{margin:0}.tlhead .sub{margin:6px 0 0;max-width:620px}
+.tlshards{display:grid;justify-items:end;gap:4px;flex:none}.tlfree{display:flex;align-items:center;font-size:32px;font-weight:800;color:var(--mute);font-variant-numeric:tabular-nums}.tlfree.on{color:#d2b0ff}.tlfree .shard{width:22px;height:26px}
+.tlshards small{font-size:12px;color:var(--mute)}.tlshards .btn{min-height:36px;margin-top:4px}
+@media(max-width:600px){.card.tlhead{flex-direction:column}.tlshards{justify-items:start}}
+.tlfight h3{margin:0 0 8px}.tlrow{display:grid;gap:6px;margin-top:8px}.tlrow>.sub{font-size:12px}
+.tlseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tlseg button{display:grid;gap:1px;padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.tlseg button small{font-size:11px;font-weight:400;color:var(--mute)}.tlseg button.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);background:#cf9b4812}.tlseg button:disabled{opacity:.45;cursor:default}
+.tlabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.tlab{display:grid;gap:2px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.tlab b{font-size:14px}.tlab small{font-size:12px;color:var(--mute);line-height:1.3}.tlab.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);background:#cf9b4812}
+.tlab.lock{opacity:.55;cursor:default}.tlab .sic{width:11px;height:11px}
+.tlbs{display:grid;gap:14px}@media(min-width:1000px){.tlbs{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}}
+.tlb.act{border-color:#cf9b4888}
+.tlbh{display:flex;justify-content:space-between;align-items:center;gap:8px}.tlbh>div{display:grid}.tlbh b{font-size:17px}.tlbh small{font-size:12px;color:var(--mute)}.tlbh .btn{min-height:34px;padding:4px 12px}
+.tl-blade .tlbh b{color:#ffb08a}.tl-scroll .tlbh b{color:#ffd38a}.tl-will .tlbh b{color:#d2b0ff}
+.tlbar{position:relative;display:block;height:4px;margin:8px 0 6px;border-radius:2px;background:#ffffff14;overflow:hidden}.tlbar i{position:absolute;inset:0;transform-origin:0 50%;background:linear-gradient(90deg,#8a6a2e,var(--gold))}
+.tllist{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.tll{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-top:1px solid #ffffff0b}
+.tln{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffffff0d;color:var(--mute);font-weight:800;font-size:13px}
+.tll div{display:grid;gap:3px;min-width:0}.tll b{font-size:14px}.tll b em{font-style:normal;font-size:10px;padding:1px 6px;border-radius:6px;background:#2f2140;color:#d2b0ff;vertical-align:1px}.tll small{font-size:12px;color:var(--mute);line-height:1.35}
+.tll.open .tln{background:var(--gold);color:#2a1a08}.tll.open b{color:var(--text)}
+.tll:not(.open):not(.next){opacity:.55}
+.tll.next .tln{box-shadow:0 0 0 2px var(--gold);color:var(--gold)}.tll.next .btn{justify-self:start;min-height:36px;margin-top:4px}.tlneed{font-size:11px;color:#f0b3a2}
+.htal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px}.htal .btn{min-height:30px;padding:2px 10px;font-size:12px}
 /* Арсенал (редизайн 16.12): вещи (фигура с ячейками, бонусы, комплекты, карточка вещи), кузница, звери. */
 .coin{display:inline-block;width:.95em;height:.95em;margin:0 .2em;border-radius:50%;vertical-align:-.13em;background:radial-gradient(circle at 35% 30%,#fff0b8,#e0b354 45%,#7a5420 90%);box-shadow:0 0 0 1px #0006}
 /* плитка вещи */
@@ -1497,15 +1530,88 @@ details.card>summary{cursor:pointer}
        AGI — прибавка урона за разницу ловкости атакующего и цели (не больше AGI_CAP). FREEZE — урон по замороженному ×(1+FREEZE), лёд ломается.
        COUNTER — защитник получает TAKE урона и возвращает BACK урона до поглощения. VOID — пустофикация лечит цель на долю нанесённого.
        SHIELD — щит не больше доли здоровья. DOT_CAP — травма и яд за ход не больше DOT_CAP × атаки наложившего. POISON — урон стака от атаки. */
-    BATTLE: { ROUNDS: 10, PET_ROUNDS: [1, 2, 4, 6], RAGE: { MAX: 100, HIT: 50, CRIT: 75, DODGED: 25, BLOCK: 25, SKILL_BONUS: 0.02 }, /* MAX — порог способности (потолка нет: удары копят только до MAX, блок, эффекты и способности — выше); способность тратит всю ярость и получает +SKILL_BONUS к мод. урона за каждые 10 ярости сверх MAX */ AGI: 0.01, AGI_CAP: 0.35,
-      FREEZE: 0.3, COUNTER: { TAKE: 0.1, BACK: 0.25 }, VOID: 0.3, SHIELD: 0.4, DOT_CAP: 2, POISON: 0.1 },
+    BATTLE: { ROUNDS: 10, PET_ROUNDS: [1, 2, 4, 6], RAGE: { MAX: 100, START: 50, HIT: 50, CRIT: 75, DODGED: 25, BLOCK: 25, SKILL_BONUS: 0.02 }, /* START — ярость каждого бойца в начале боя (решение 16.12) */ /* MAX — порог способности (потолка нет: удары копят только до MAX, блок, эффекты и способности — выше); способность тратит всю ярость и получает +SKILL_BONUS к мод. урона за каждые 10 ярости сверх MAX */ AGI: 0.01, AGI_CAP: 0.35,
+      FREEZE: 0.3, COUNTER: { TAKE: 0.1, BACK: 0.25 }, VOID: 0.3, SHIELD: 0.4, DOT_CAP: 2, POISON: 0.1,
+      /* питомец (этап 9): DMG — множитель его атаки; по нескольким целям — доля урона на каждую: ROW (ряд, две цели), ALL (все), BACK (задний ряд у хорька) */
+      PET: { DMG: 0.5, ROW: 0.75, ALL: 0.5, BACK: 0.5 } },
     /* дальность героя по расе (у врагов — поле range в данных врага, по умолчанию ближний) */
     RACE_RANGE: { human: 'near', elf: 'far', dwarf: 'near', orc: 'near', tiefling: 'far', revenant: 'near' },
     /* Способности — данные (их пишет пользователь). Пока у всех одна по умолчанию — ABILITY_DEFAULT.
        Поля: name, text, target: one | row | all | random | self | ally | allies, range (near | far — переопределяет дальность бойца), hits, mult (0 — без урона),
        effects: [{ k, v, t, n, s, chance, to: target | self | allies | foes }], heal, shield (доли здоровья получателей, to — как у эффектов), rage (+ярость получателям). */
+    /* Этап 9 (способности пользователя, 16.12): цели nearest (первый живой сверху вниз: передний ряд 1→3, затем задний), far (n дальних: задний ряд снизу вверх, затем передний),
+       frontRow (весь передний ряд, если пуст — задний), maxHp / minHp (враг с наибольшим / наименьшим здоровьем), allyMinHp (свой с наименьшим здоровьем; healAtk — лечение долей атаки).
+       Эффекты: to: self | backAllies (свой задний ряд); k: 'mod' — s: atk (урон ×), def (обе защиты ×), pdef (физ. защита ×), block | counter | combo… (pct — прибавка шанса в долях: 0,15 = +15%).
+       t — длительность в раундах: бафф на себя или своих в свой ход держится t полных раундов. */
     ABILITY_DEFAULT: 'strike',
-    ABILITIES: { strike: { name: 'Сильный удар', text: 'Удар ×1,5 по выбранной цели.', target: 'one', mult: 1.5 } },
+    ABILITIES: {
+      strike: { name: 'Сильный удар', text: 'Удар ×1,5 по выбранной цели.', target: 'one', mult: 1.5 },
+      'race:human': { name: 'Широкий замах', text: 'Бьёт весь передний ряд врага ×1,4; свой шанс блока +15% на 2 раунда.', target: 'frontRow', mult: 1.4, effects: [{ to: 'self', k: 'mod', s: 'block', pct: 0.15, t: 2 }] },
+      spear: { name: 'Выпад копьём', text: 'Бьёт ближайшего врага ×1,5.', target: 'nearest', mult: 1.5 },
+      plunder: { name: 'Грабёж', text: 'Бьёт ближайшего врага ×1,2; свой урон +10% на 2 раунда.', target: 'nearest', mult: 1.2, effects: [{ to: 'self', k: 'mod', s: 'atk', v: 0.1, t: 2 }] },
+      volley: { name: 'Двойной выстрел', text: 'Бьёт двух дальних врагов ×0,9.', target: 'far', n: 2, mult: 0.9 },
+      maul: { name: 'Хватка', text: 'Бьёт врага с наименьшим здоровьем ×1,2.', target: 'minHp', mult: 1.2 },
+      ambush: { name: 'Подлый натиск', text: 'Бьёт передний ряд врага ×1; своим в заднем ряду шанс комбо +10% на 2 раунда.', target: 'frontRow', mult: 1, effects: [{ to: 'backAllies', k: 'mod', s: 'combo', pct: 0.1, t: 2 }] },
+      rally: { name: 'Знамя сбора', text: 'Лечит своего с наименьшим здоровьем на 0,8 своей атаки.', target: 'allyMinHp', healAtk: 0.8 },
+      sellout: { name: 'Продажный натиск', text: 'Бьёт передний ряд врага ×1,5; свой шанс контратаки +10% и физ. защита +50% на 2 раунда.', target: 'frontRow', mult: 1.5, effects: [{ to: 'self', k: 'mod', s: 'counter', pct: 0.1, t: 2 }, { to: 'self', k: 'mod', s: 'pdef', v: 0.5, t: 2 }] },
+      bastion: { name: 'Карающий удар', text: 'Бьёт врага с наибольшим здоровьем ×2 и вызывает кровотечение (15% атаки) на 2 раунда; своя защита +30% на 2 раунда.', target: 'maxHp', mult: 2, effects: [{ k: 'bleed', v: 0.15, t: 2 }, { to: 'self', k: 'mod', s: 'def', v: 0.3, t: 2 }] },
+      /* способности веток талантов героя (этап 10): уровень 4 — 'tal:<ветка>', уровень 7 — 'tal:<ветка>+'; rageSelf / rageAllies — ярость после способности */
+      'tal:blade': { name: 'Клинок навылет', text: 'Бьёт весь задний ряд врага ×1,8.', target: 'backRow', mult: 1.8 },
+      'tal:blade+': { name: 'Клинок навылет II', text: 'Бьёт весь задний ряд врага ×2; +50 ярости себе.', target: 'backRow', mult: 2, rageSelf: 50 },
+      'tal:scroll': { name: 'Пепельный вихрь', text: 'Бьёт всех врагов ×0,8; их защита −25% на 2 раунда.', target: 'all', mult: 0.8, effects: [{ k: 'mod', s: 'def', v: -0.25, t: 2 }] },
+      'tal:scroll+': { name: 'Пепельный вихрь II', text: 'Бьёт всех врагов ×1,2; их защита −25% на 2 раунда; случайному врагу — предательство на 2 хода.', target: 'all', mult: 1.2, effects: [{ k: 'mod', s: 'def', v: -0.25, t: 2 }, { to: 'randomFoe', k: 'betray', t: 2 }] },
+      'tal:will': { name: 'Отчаянный рывок', text: 'Бьёт врага с наименьшим здоровьем ×2; +100 ярости себе.', target: 'minHp', mult: 2, rageSelf: 100 },
+      'tal:will+': { name: 'Отчаянный рывок II', text: 'Бьёт врага с наименьшим здоровьем ×2; +100 ярости себе и +25 союзникам.', target: 'minHp', mult: 2, rageSelf: 100, rageAllies: 25 },
+    },
+    /* Таланты героя (этап 10, решения пользователя 16.12): 3 ветки × 7 уровней. Уровень N стоит N осколков (ветка целиком — 28).
+       Осколки — от босса недели: повержен — TALENT_SHARDS.win, не повержен, но потерял не меньше половины здоровья — .half (считаются по истории лимита).
+       В бою действует одна выбранная ветка (её уровни 1…N); способность игрок выбирает сам: расовая или ветки с уровнем ≥ 4 (на 7 — улучшенная).
+       Эффект уровня: add — прибавка шанса (доли: 0,15 = +15%), mul — доля от характеристики, patk — физ. атака, def — обе защиты, hp — макс. здоровье,
+       guard — дебаффы урона и шанса крита не ложатся, comboAura — комбо своим во втором ряду, trauma — травма при ударе, immune — иммунитеты, lastBlow — удар по всем при гибели. */
+    TALENT_SHARDS: { win: 3, half: 1 }, TALENT_MAX: 7, TALENT_ABILITY_AT: 4,
+    TALENTS: [
+      { id: 'blade', name: 'Могучий клинок', list: [
+        ['Острый глаз', 'Шанс крита +15%.', { add: { critical: 0.15 } }],
+        ['Тяжёлая рука', 'Физ. атака +10%.', { patk: 0.1 }],
+        ['Несгибаемость', 'Враги не могут снизить герою урон и шанс крита.', { guard: true }],
+        ['Клинок навылет', 'Способность: бьёт задний ряд врага ×1,8.', { ability: true }],
+        ['Боевой ритм', 'Комбо +10%; своим во втором ряду комбо +10%.', { add: { combo: 0.1 }, comboAura: 0.1 }],
+        ['Рваная рана', '30% при ударе — травма: 10% макс. здоровья врага на 1 ход.', { trauma: { chance: 0.3, v: 0.1, t: 1 } }],
+        ['Клинок навылет II', 'Способность сильнее: задний ряд ×2 и +50 ярости себе.', { ability: true }]] },
+      { id: 'scroll', name: 'Пепельный свиток', list: [
+        ['Лёгкий шаг', 'Ловкость +15%.', { mul: { agility: 0.15 } }],
+        ['Пепельная кожа', 'Защита +10%.', { def: 0.1 }],
+        ['Закалка', 'Макс. здоровье +8%.', { hp: 0.08 }],
+        ['Пепельный вихрь', 'Способность: бьёт всех врагов ×0,8; их защита −25% на 2 раунда.', { ability: true }],
+        ['Негорючий', 'Иммунитет к горению.', { immune: ['burn'] }],
+        ['Ясный разум', 'Иммунитет к оглушению.', { immune: ['stun'] }],
+        ['Пепельный вихрь II', 'Способность сильнее: все враги ×1,2, защита −25% на 2 раунда и предательство случайному врагу на 2 хода.', { ability: true }]] },
+      { id: 'will', name: 'Воля отчаяния', list: [
+        ['Последний удар', 'Падая, герой бьёт всех врагов ×0,5.', { lastBlow: 0.5 }],
+        ['Увёртливость', 'Уклон +10%.', { add: { dodge: 0.1 } }],
+        ['Безрассудство', 'Здоровье −10%, шанс крита +20%, сила крита +40%.', { hp: -0.1, add: { critical: 0.2, antiMagic: 0.4 } }],
+        ['Отчаянный рывок', 'Способность: бьёт врага с наименьшим здоровьем ×2 и +100 ярости себе.', { ability: true }],
+        ['Ответный удар', 'Контратака +5%.', { add: { counter: 0.05 } }],
+        ['Стойкость', 'Антикрит +10%.', { add: { critRes: 0.1 } }],
+        ['Отчаянный рывок II', 'Способность сильнее: как прежде и +25 ярости союзникам.', { ability: true }]] }
+    ],
+    /* Поход по главам (этап 9, решения 16.12). Этап: title, text, team — сколько бойцов игрока (герой + первые наёмники отряда), gold — золото за первую победу,
+       foes: [id врага, место 0–5, уровень]. Первая победа — золото и фрагменты; повтор (только при записанном в «Деньгах» дне, TRIES в день) — фрагменты.
+       FIRST — попыток в день на ещё не пройденные этапы (все вместе; этап 10: без этого автобой позволял жать «Ещё раз», пока не повезёт, и темп не держался;
+       0 — без ограничения). Попытка (и новая, и повтор) тратится в начале боя. Босс главы: первая победа — вещь его комплекта наверняка, повтор — с шансом ITEM_REPEAT.
+       k — множитель основных характеристик врагов этапа. Темп (решение пользователя 13.12: мир ≈ 2 месяца, глава 1 ≈ неделя, «быстрый старт»):
+       по tools/sim10.js «обычный игрок» (записывает 85% дней, в лимите 75% из них, повторы ради фрагментов, найм, ранги) проходит этапы
+       на 1-й, 2-й, 3-й, 4-й и 7-й день (80% игроков — Стража к 8-му); записывает всё — за ~6 дней; слабый (60% дней) — медиана 9, 80% — к 12-му.
+       Главный порог главы — второй наёмник (этапы 3–5 — отряд из трёх): обычно на 3-й день, из фрагментов повторов. Первый бой выигрывается почти всегда.
+       Золото растёт с харизмой (CHA_GOLD за очко) и чертой расы. */
+    CAMPAIGN: { TRIES: 3, FIRST: 3, ITEM_REPEAT: 0.25, CHA_GOLD: 0.005,
+      human: [[
+        { title: 'Брошенный пост', k: 0.65, text: 'Дезертир и сторожевой пёс у пустой будки.', team: 2, gold: 20, foes: [['deserter', 0, 1], ['watchdog', 1, 1]] },
+        { title: 'Двор заставы', k: 0.85, text: 'Ополченец грабит склад, лучник прикрывает с вышки.', team: 2, gold: 25, foes: [['militia', 0, 2], ['archer', 3, 2]] },
+        { title: 'Казарма', k: 0.48, text: 'Контрабандист привёл своих: трое против отряда.', team: 3, gold: 35, foes: [['deserter', 0, 3], ['smuggler', 1, 3], ['archer', 4, 3]] },
+        { title: 'Стена', k: 0.5, text: 'Сержант, продавший ворота, и знаменосец, который его лечит.', team: 3, gold: 45, foes: [['militia', 0, 4], ['sergeant', 1, 3], ['bannerman', 4, 4]] },
+        { title: 'Страж заставы', k: 0.55, text: 'Страж в тяжёлых латах и два телохранителя.', team: 3, gold: 80, boss: true, foes: [['deserter', 0, 5], ['guardian', 1, 5], ['archer', 4, 5]] }
+      ]] },
     MONEY: { MAX: 1e11, NAME: 24, NOTE: 60, CODE: /^[A-Z]{3}$/, CATS_MAX: 40, ACC_MAX: 12,
       accounts: [{ id: 'cash', name: 'Деньги', kind: 'cash' }, { id: 'capital', name: 'Капитал', kind: 'capital' }],
       cats: [['food', 'Продукты', '🛒', 'out', true], ['cafe', 'Кафе и рестораны', '☕', 'out', true], ['fun', 'Развлечения', '🎮', 'out', true], ['shop', 'Покупки', '🛍️', 'out', true],
@@ -1760,7 +1866,7 @@ RITM.defineEnemy({
 </script>
 <script>/* js/content/enemies/050-guardian.js */
 RITM.defineEnemy({
-  id: 'guardian', name: 'Страж в тяжёлых латах', land: 'human', chapter: 1, role: 'boss', profile: 'guardian',
+  id: 'guardian', ability: 'bastion', name: 'Страж в тяжёлых латах', land: 'human', chapter: 1, role: 'boss', profile: 'guardian',
   title: 'стена в латах у брошенных ворот',
   set: {
     title: 'Комплект стража',
@@ -1897,41 +2003,41 @@ RITM.defineEnemy({
 </script>
 <script>/* js/content/enemies/201-deserter.js */
 RITM.defineEnemy({
-  id: 'deserter', name: 'Дезертир с копьём', land: 'human', chapter: 1, role: 'common', profile: 'steady',
+  id: 'deserter', ability: 'spear', name: 'Дезертир с копьём', land: 'human', chapter: 1, role: 'common', profile: 'steady',
   title: 'бросил пост, держится за копьё'
 });
 </script>
 <script>/* js/content/enemies/202-militia.js */
 RITM.defineEnemy({
-  id: 'militia', name: 'Ополченец-грабитель', land: 'human', chapter: 1, role: 'common', profile: 'glass',
+  id: 'militia', ability: 'plunder', name: 'Ополченец-грабитель', land: 'human', chapter: 1, role: 'common', profile: 'glass',
   title: 'крестьянин с топором, грабит обозы'
 });
 </script>
 <script>/* js/content/enemies/203-archer.js */
 RITM.defineEnemy({
-  id: 'archer', range: 'far', name: 'Лучник с вышки', land: 'human', chapter: 1, role: 'common', profile: 'evasive',
+  id: 'archer', ability: 'volley', range: 'far', name: 'Лучник с вышки', land: 'human', chapter: 1, role: 'common', profile: 'evasive',
   title: 'стрелок заставы, служит тому, кто платит'
 });
 </script>
 <script>/* js/content/enemies/204-watchdog.js */
 RITM.defineEnemy({
-  id: 'watchdog', name: 'Сторожевой пёс', land: 'human', chapter: 1, role: 'common', profile: 'quick',
+  id: 'watchdog', ability: 'maul', name: 'Сторожевой пёс', land: 'human', chapter: 1, role: 'common', profile: 'quick',
   title: 'цепной пёс заставы, сорвался с цепи'
 });
 </script>
 <script>/* js/content/enemies/205-smuggler.js */
 RITM.defineEnemy({
-  id: 'smuggler', name: 'Контрабандист у ворот', land: 'human', chapter: 1, role: 'rare', profile: 'evasive',
+  id: 'smuggler', ability: 'ambush', name: 'Контрабандист у ворот', land: 'human', chapter: 1, role: 'rare', profile: 'evasive',
   title: 'провозит всё, что угодно, за монету'});
 </script>
 <script>/* js/content/enemies/206-bannerman.js */
 RITM.defineEnemy({
-  id: 'bannerman', name: 'Знаменосец-перебежчик', land: 'human', chapter: 1, role: 'rare', profile: 'steady',
+  id: 'bannerman', ability: 'rally', name: 'Знаменосец-перебежчик', land: 'human', chapter: 1, role: 'rare', profile: 'steady',
   title: 'несёт чужое знамя у ворот'});
 </script>
 <script>/* js/content/enemies/207-sergeant.js */
 RITM.defineEnemy({
-  id: 'sergeant', name: 'Сержант, продавший ворота', land: 'human', chapter: 1, role: 'elite', profile: 'armored',
+  id: 'sergeant', ability: 'sellout', name: 'Сержант, продавший ворота', land: 'human', chapter: 1, role: 'elite', profile: 'armored',
   title: 'командир заставы, открывший ворота за плату'});
 </script>
 <script>/* js/content/enemies/211-pikeman.js */
@@ -2089,51 +2195,51 @@ RITM.defineEnemy({
 <script>/* js/content/pets/010-rat.js */
 RITM.definePet({
   id: 'rat', rank: 'D', name: 'Подвальный крыс-шнырь',
-  physicalAttack: 8, magicAttack: 0, price: 300,
+  physicalAttack: 8, magicAttack: 0, price: 300, target: 'frontRandom',
   bonuses: { agility: 4, charisma: 4, endurance: 3, critical: 5 },
   lossGood: 0.05});
 </script>
 <script>/* js/content/pets/020-moth.js */
 RITM.definePet({
   id: 'moth', rank: 'D+', name: 'Искрящийся мотылёк',
-  physicalAttack: 4, magicAttack: 22, price: 2250,
+  physicalAttack: 4, magicAttack: 22, price: 2250, target: 'backRandom',
   bonuses: { intelligence: 12, agility: 8, charisma: 6, antiMagic: 4 },
   winGold: 5});
 </script>
 <script>/* js/content/pets/030-wolf.js */
 RITM.definePet({
   id: 'wolf', rank: 'C', name: 'Степной волчок',
-  physicalAttack: 48, magicAttack: 12, price: 6750,
+  physicalAttack: 48, magicAttack: 12, price: 6750, target: 'frontRandom',
   bonuses: { strength: 25, agility: 18, endurance: 17, critical: 15 }});
 </script>
 <script>/* js/content/pets/035-beetle.js */
 RITM.definePet({
   id: 'beetle', rank: 'C+', name: 'Ржавый жук-точильщик',
-  physicalAttack: 70, magicAttack: 0, price: 12000,
+  physicalAttack: 70, magicAttack: 0, price: 12000, target: 'frontRow',
   bonuses: { strength: 30, endurance: 30, agility: 10, absorb: 15 }});
 </script>
 <script>/* js/content/pets/040-raven.js */
 RITM.definePet({
   id: 'raven', rank: 'B-', name: 'Сумеречный ворон-оракул',
-  physicalAttack: 28, magicAttack: 85, price: 18000,
+  physicalAttack: 28, magicAttack: 85, price: 18000, target: 'backRow',
   bonuses: { intelligence: 45, charisma: 35, agility: 25, antiMagic: 10, critical: 10 }});
 </script>
 <script>/* js/content/pets/045-owl.js */
 RITM.definePet({
   id: 'owl', rank: 'B-', name: 'Лунная сова-сновидица',
-  physicalAttack: 20, magicAttack: 95, price: 27000,
+  physicalAttack: 20, magicAttack: 95, price: 27000, target: 'all',
   bonuses: { intelligence: 50, agility: 35, endurance: 25, dodge: 60 }});
 </script>
 <script>/* js/content/pets/050-ferret.js */
 RITM.definePet({
   id: 'ferret', rank: 'B', name: 'Каменный хорёк-страж',
-  physicalAttack: 115, magicAttack: 40, price: 37500,
+  physicalAttack: 115, magicAttack: 40, price: 37500, target: 'frontBack',
   bonuses: { endurance: 70, strength: 55, intelligence: 40, absorb: 30 }});
 </script>
 <script>/* js/content/pets/055-twincat.js */
 RITM.definePet({
   id: 'twincat', rank: 'B+', name: 'Сумрачный кот-двойник',
-  physicalAttack: 120, magicAttack: 90, price: 55000,
+  physicalAttack: 120, magicAttack: 90, price: 55000, target: 'minHp',
   bonuses: { agility: 70, strength: 50, intelligence: 40, critical: 30, dodge: 40 },
   unstoppable: true /* враг не может его отключить или оглушить */
 });
@@ -2141,25 +2247,25 @@ RITM.definePet({
 <script>/* js/content/pets/060-griffon.js */
 RITM.definePet({
   id: 'griffon', rank: 'A', name: 'Пепельный грифон-владыка',
-  physicalAttack: 190, magicAttack: 130, price: 92500,
+  physicalAttack: 190, magicAttack: 130, price: 92500, target: 'backRow',
   bonuses: { strength: 95, intelligence: 90, agility: 80, antiMagic: 20, dmgMod: 30 }});
 </script>
 <script>/* js/content/pets/070-lynx.js */
 RITM.definePet({
   id: 'lynx', rank: 'S', name: 'Рысь затмения',
-  physicalAttack: 330, magicAttack: 150, price: 140000,
+  physicalAttack: 330, magicAttack: 150, price: 140000, target: 'min2',
   bonuses: { strength: 150, agility: 140, endurance: 110, critical: 50, antiMagic: 20 }});
 </script>
 <script>/* js/content/pets/080-whale.js */
 RITM.definePet({
   id: 'whale', rank: 'S+', name: 'Звёздный кит-странник',
-  physicalAttack: 200, magicAttack: 500, price: 350000,
+  physicalAttack: 200, magicAttack: 500, price: 350000, target: 'all',
   bonuses: { intelligence: 220, endurance: 200, charisma: 120, absorb: 40, counter: 40 }});
 </script>
 <script>/* js/content/pets/090-phoenix.js */
 RITM.definePet({
   id: 'phoenix', rank: 'SS', name: 'Феникс Ритма',
-  physicalAttack: 500, magicAttack: 500, price: 750000,
+  physicalAttack: 500, magicAttack: 500, price: 750000, target: 'all',
   bonuses: { strength: 220, intelligence: 220, agility: 200, endurance: 200, dmgMod: 60, antiMagic: 30, critical: 40 }});
 </script>
 <script>/* js/content/story/00-story.js */
@@ -2619,6 +2725,8 @@ RITM.definePet({
     const weeks = [], firstLim = m.limits.map((x) => x.from).sort()[0];
     if (firstLim) for (let w = X.weekStart(today); w >= X.weekStart(firstLim); w = X.shiftDay(w, -7)) { const r = X.limitWeek(m, w, today, idx); if (r) weeks.push(r); }
     const inLimit = weeks.reduce((t, w) => t + w.days.filter((d) => d.state === 'ok').length, 0), wins = weeks.filter((w) => w.result === 'win').map((w) => w.week);
+    /* осколки талантов (этап 10): босс повержен — TALENT_SHARDS.win; неделя кончилась без победы, но босс потерял не меньше половины здоровья — .half */
+    const shards = weeks.reduce((t, w) => t + (w.result === 'win' ? D.TALENT_SHARDS.win : w.result === 'lose' && w.hp <= w.HP / 2 ? D.TALENT_SHARDS.half : 0), 0);
     /* закрытые месяцы с начала игры */
     const months = []; const nowM = ym(today);
     for (let mo = ym(s.start); mo < nowM; mo = nextMonth(mo)) months.push(monthRes(mo));
@@ -2633,7 +2741,7 @@ RITM.definePet({
     }
     const nowInv = upTo(today);
     const parts = { days: logged * P.DAY, limit: inLimit * P.LIMIT_DAY, boss: wins.length * P.BOSS, save: months.reduce((t, x) => t + x.pts, 0), records: records * P.RECORD };
-    const val = { logged, inLimit, wins, months, current, records, recWeeks, record: rec, nextRecord: rec + step(rec), invested: nowInv, parts, total: Object.values(parts).reduce((a, b) => a + b, 0) };
+    const val = { logged, inLimit, wins, shards, months, current, records, recWeeks, record: rec, nextRecord: rec + step(rec), invested: nowInv, parts, total: Object.values(parts).reduce((a, b) => a + b, 0) };
     memo = { key, val };
     return val;
   }
@@ -2979,7 +3087,8 @@ RITM.definePet({
    Удар по цели (порядок утверждён 16.12): контроль цели (заморозка/оглушение выключают уклон, блок, контратаку, помощь) → уклон (уклон − меткость)
         → блок (блок − пробой) → крит (шанс − стойкость; по парализованной всегда) → урон → контратака → помощь → щит → здоровье → ярость атакующему.
    Конец: пали все с одной стороны — победа или поражение; после D.BATTLE.ROUNDS раундов — отступление ('retreat').
-   Игрок выбирает за свою сторону (F.wait), пока не включён автобой; враги ходят сами (способность — сразу при полной ярости). */
+   Бой — автобой (решение 16.12): экран запускает fightRun и проигрывает F.log с начала (F.init — здоровье и ярость на старте).
+   Ручной ход (F.wait, fightAct) в движке остался для проверок, на экране его нет. В начале боя у всех D.BATTLE.RAGE.START ярости. */
 (function (g) {
   'use strict';
   const R = g.RITM, D = R.data, X = R.rules;
@@ -2995,8 +3104,12 @@ RITM.definePet({
   /* герой: то же, что на «Прокачке» — основные с питомцем, расой и мастерством, специальные от вещей и питомца */
   function fighterHero(s) {
     const pet = X.petOf(s), st = X.heroStats(s.stats, pet, X.heroGear(s));
-    const ab = D.ABILITIES['race:' + s.race] ? 'race:' + s.race : D.ABILITY_DEFAULT;
-    return { kind: 'hero', id: s.race, name: 'Герой', range: D.RACE_RANGE[s.race] || 'near', ability: ab, st };
+    /* таланты выбранной ветки (этап 10): доли характеристик, прибавки шансов (сверх потолков), остальное — в tal для движка */
+    const te = X.talentEffects(s);
+    for (const [k, v] of Object.entries(te.mul)) st[k] = round1(st[k] * (1 + v));
+    for (const [k, v] of Object.entries(te.add)) st[k] = round1((st[k] || 0) + v);
+    const tal = {}; for (const k of ['patk', 'def', 'hp', 'guard', 'comboAura', 'trauma', 'lastBlow']) if (te[k]) tal[k] = te[k]; if (te.immune.length) tal.immune = te.immune;
+    return { kind: 'hero', id: s.race, name: 'Герой', range: D.RACE_RANGE[s.race] || 'near', ability: X.heroAbility(s), st, ...(Object.keys(tal).length ? { tal } : {}) };
   }
   /* враг (и наёмник) на уровне: основные по модели, специальные — база и профиль (крит, поглощение) */
   function foeStats(e) {
@@ -3027,13 +3140,16 @@ RITM.definePet({
 
   /* ---------- состояние ---------- */
   function unitOf(f, side, i) {
-    const st = { ...f.st }, max = Math.round(X.hpOf(st));
-    return { uid: side + i, side, pos: f.pos, kind: f.kind, id: f.id, name: f.name, range: f.range, ability: f.ability, st, max, hp: f.hp !== undefined ? Math.min(max, Math.max(1, Math.round(f.hp))) : max, rage: Math.max(0, Math.floor(f.rage || 0)), shield: 0, ef: [], combo: false, immune: false, dead: false };
+    const st = { ...f.st }, max = Math.round(X.hpOf(st) * (1 + (f.tal?.hp || 0)));
+    return { uid: side + i, side, pos: f.pos, kind: f.kind, id: f.id, name: f.name, range: f.range, ability: f.ability, st, max, hp: f.hp !== undefined ? Math.min(max, Math.max(1, Math.round(f.hp))) : max, rage: f.rage !== undefined ? Math.max(0, Math.floor(f.rage)) : B().RAGE.START, shield: 0, ef: [], combo: false, immune: false, dead: false, ...(f.tal ? { tal: JSON.parse(JSON.stringify(f.tal)) } : {}) };
   }
   /* setup: { allies: [боец с pos], foes: [боец с pos и, по желанию, hp], pet, seed, auto } */
   function fightStart(setup) {
     const F = { v: 1, z: Math.max(1, Math.floor(setup.seed || 1) % 2147483647), round: 0, queue: [], turn: null, wait: null, result: null, auto: !!setup.auto,
       units: [...setup.allies.map((f, i) => unitOf(f, 'a', i)), ...setup.foes.map((f, i) => unitOf(f, 'b', i))], pet: setup.pet || null, petTarget: null, log: [] };
+    /* «Боевой ритм» (талант): своим во втором ряду — комбо */
+    for (const h of F.units) if (h.tal?.comboAura) for (const x of F.units) if (x !== h && x.side === h.side && x.pos >= 3) x.st.combo = round1((x.st.combo || 0) + h.tal.comboAura / (D.SPECIAL_PCT.combo || 0.001));
+    F.init = F.units.map((u) => [u.uid, u.hp, u.rage]); /* для проигрывания боя с начала */
     return advance(F);
   }
   const U = (F, uid) => F.units.find((u) => u.uid === uid) || null;
@@ -3053,7 +3169,7 @@ RITM.definePet({
   const speed = (u) => u.st.agility * (1 + mods(u, 'spd'));
   const atkMul = (u) => Math.max(0, 1 + mods(u, 'atk'));
   const attackOf = (u) => Math.max(u.st.strength, u.st.intelligence) * atkMul(u);
-  const defOf = (u) => { const d = X.derive(u.st), m = Math.max(0, 1 + mods(u, 'def')); return { ...d, physDef: d.physDef * m, magDef: d.magDef * m }; };
+  const defOf = (u) => { const d = X.derive(u.st), m = mods(u, 'def'); const t = u.tal?.def || 0; return { ...d, physDef: d.physDef * Math.max(0, 1 + m + t + mods(u, 'pdef')), magDef: d.magDef * Math.max(0, 1 + m + t + mods(u, 'mdef')) }; };
   const critChance = (att, def) => clamp(D.CRIT_BASE_CHANCE + pts(att, 'critical') * D.CRIT_CHANCE_PER_POINT - pct(def, 'critRes'), 0, 1);
   const critMult = (u) => 1 + D.CRIT_BASE_BONUS + Math.max(0, pts(u, 'antiMagic')) * D.CRIT_BONUS_PER_POINT;
   const absorbOf = (u) => clamp(pts(u, 'absorb') * D.ABSORB_PER_POINT, 0, 0.9);
@@ -3073,7 +3189,12 @@ RITM.definePet({
     let rest = amt;
     if (!dot && u.shield > 0) { const s = Math.min(u.shield, rest); u.shield = round1(u.shield - s); rest -= s; }
     u.hp = round1(u.hp - rest);
-    if (u.hp <= 0) { u.hp = 0; u.dead = true; u.ef = []; u.shield = 0; log(F, { t: 'die', u: u.uid }); checkEnd(F); }
+    if (u.hp <= 0) {
+      u.hp = 0; u.dead = true; u.ef = []; u.shield = 0; log(F, { t: 'die', u: u.uid });
+      /* «Последний удар» (талант): падая, бьёт всех живых врагов — один раз */
+      if (u.tal?.lastBlow && !u.lastBlow && !F.result) { u.lastBlow = true; log(F, { t: 'last', u: u.uid }); for (const x of foesOf(F, u)) if (!x.dead && !F.result) strike(F, u, x, { mult: u.tal.lastBlow, last: true }); }
+      checkEnd(F);
+    }
     return round1(amt);
   }
   function heal(u, amt) { if (u.dead || amt <= 0) return 0; const v = round1(Math.min(u.max - u.hp, amt * Math.max(0, 1 + mods(u, 'heal')))); u.hp = round1(u.hp + v); return v; }
@@ -3087,8 +3208,10 @@ RITM.definePet({
   /* e: { k, v, t, n, s } от бойца src (или питомца — тогда src = герой) */
   function addFx(F, src, u, e) {
     if (u.dead) return;
-    const k = e.k, t = Math.max(1, e.t || 1);
+    const k = e.k; let t = Math.max(1, e.t || 1);
     if (CONTROL.includes(k) && u.immune) { log(F, { t: 'immune', u: u.uid, k }); return; }
+    if (u.tal?.immune?.includes(k)) { log(F, { t: 'immune', u: u.uid, k }); return; } /* иммунитеты талантов */
+    if (u.tal?.guard && k === 'mod' && ((e.v || 0) < 0 || (e.pct || 0) < 0) && ['atk', 'dmgMod', 'critical'].includes(e.s)) { log(F, { t: 'immune', u: u.uid, k, s: e.s }); return; } /* «Несгибаемость» */
     if (k === 'clarity') { u.ef = u.ef.filter((f) => !CONTROL.includes(f.k)); u.immune = true; log(F, { t: 'ef', u: u.uid, k }); return; }
     if (k === 'shield') { u.shield = round1(Math.min(B().SHIELD * u.max, u.shield + (e.v || 0) * u.max)); log(F, { t: 'ef', u: u.uid, k, v: u.shield }); return; }
     if (k === 'poison') {
@@ -3099,7 +3222,10 @@ RITM.definePet({
     let f;
     if (k === 'burn' || k === 'bleed') f = { k, v: round1((e.v || 0) * attackOf(src)), t };
     else if (k === 'trauma') f = { k, v: e.v || 0, a: attackOf(src), t };
-    else if (k === 'mod') f = { k, s: e.s, v: e.v || 0, t };
+    else if (k === 'mod') {
+      if (F.turn && F.turn.uid === u.uid) t += 1; /* наложен на себя в свой ход: этот ход не в счёт (этап 9) */
+      f = { k, s: e.s, v: e.pct !== undefined ? round1(e.pct / (D.SPECIAL_PCT[e.s] || 0.001)) : e.v || 0, t, p: e.pct };
+    }
     else f = { k, v: e.v || 0, t };
     if (k !== 'mod') u.ef = u.ef.filter((x) => x.k !== k); /* то же состояние — обновляется, бафы и дебафы складываются */
     u.ef.push(f); log(F, { t: 'ef', u: u.uid, k, s: e.s, v: f.v, d: t });
@@ -3108,7 +3234,8 @@ RITM.definePet({
     for (const e of list || []) {
       if (e.chance !== undefined && rnd(F) >= e.chance) continue;
       const to = e.to || 'target';
-      const who = to === 'self' ? [src] : to === 'allies' ? alliesOf(F, src) : to === 'foes' ? foesOf(F, src) : target ? [target] : [];
+      const rf = to === 'randomFoe' ? foesOf(F, src) : null;
+      const who = to === 'self' ? [src] : to === 'allies' ? alliesOf(F, src) : to === 'backAllies' ? alliesOf(F, src).filter((x) => !front(x.pos)) : to === 'foes' ? foesOf(F, src) : rf ? (rf.length ? [rf[Math.floor(rnd(F) * rf.length)]] : []) : target ? [target] : [];
       for (const u of who) addFx(F, src, u, e);
     }
   }
@@ -3143,17 +3270,17 @@ RITM.definePet({
     const cc = controlled(def);
     /* уклон: урона нет, эффекты ложатся; атакующему — меньше ярости */
     if (!cc && rnd(F) < clamp(pct(def, 'dodge') - pct(att, 'accuracy'), 0, 0.95)) {
-      ev.dodge = true; log(F, ev); if (!o.pet) gainRage(att, B().RAGE.DODGED, true); applyFx(F, att, def, o.ef); return ev;
+      ev.dodge = true; log(F, ev); if (!o.pet) gainRage(att, B().RAGE.DODGED, true); ev.ra = att.rage; ev.rd = def.rage; applyFx(F, att, def, o.ef); return ev;
     }
     /* блок: весь урон поглощён, защитнику +25 ярости, атакующему обычные +50; эффекты ложатся (решение 16.12) */
     if (!cc && rnd(F) < clamp(pct(def, 'block') - pct(att, 'pierce'), 0, 0.95)) {
-      ev.block = true; log(F, ev); gainRage(def, B().RAGE.BLOCK); if (!o.pet) gainRage(att, B().RAGE.HIT, true); applyFx(F, att, def, o.ef); return ev;
+      ev.block = true; log(F, ev); gainRage(def, B().RAGE.BLOCK); if (!o.pet) gainRage(att, B().RAGE.HIT, true); ev.ra = att.rage; ev.rd = def.rage; applyFx(F, att, def, o.ef); return ev;
     }
     const crit = has(def, 'paralyze') || rnd(F) < critChance(att, def);
     const dd = defOf(def);
     let raw;
     if (o.pet) raw = o.pet.phys * X.pass(dd.physDef) + o.pet.mag * X.pass(dd.magDef);
-    else { const phys = X.chooseAttackType(att.st, dd) === 'physical'; raw = (phys ? att.st.strength : att.st.intelligence) * atkMul(att) * X.pass(phys ? dd.physDef : dd.magDef); }
+    else { const phys = X.chooseAttackType(att.st, dd) === 'physical'; raw = (phys ? att.st.strength * (1 + (att.tal?.patk || 0)) : att.st.intelligence) * atkMul(att) * X.pass(phys ? dd.physDef : dd.magDef); }
     raw *= 1 + clamp((speed(att) - speed(def)) * B().AGI, -B().AGI_CAP, B().AGI_CAP);
     raw *= o.mult === undefined ? 1 : o.mult;
     raw *= Math.max(0, 1 - D.DAMAGE_SPREAD + rnd(F) * 2 * D.DAMAGE_SPREAD + pct(att, 'dmgMod') + (o.bonus || 0));
@@ -3175,18 +3302,37 @@ RITM.definePet({
     if (has(att, 'void') && !def.dead) { const v = heal(def, ev.dmg * B().VOID); if (v) log(F, { t: 'void', u: def.uid, v, hp: def.hp }); }
     if (ev.counter && !att.dead) { const cv = log(F, { t: 'counter', a: def.uid, d: att.uid, v: ev.counter }); hurt(F, att, ev.counter); cv.hp = att.hp; }
     if (!o.pet) gainRage(att, crit ? B().RAGE.CRIT : B().RAGE.HIT, true);
+    ev.ra = att.rage; ev.rd = def.rage;
     if (!def.dead) applyFx(F, att, def, o.ef);
+    /* «Рваная рана» (талант): шанс травмы при ударе героя */
+    if (!o.pet && att.tal?.trauma && !def.dead && rnd(F) < att.tal.trauma.chance) addFx(F, att, def, { k: 'trauma', v: att.tal.trauma.v, t: att.tal.trauma.t });
     return ev;
   }
 
   /* ---------- способности ---------- */
   const abilityOf = (u) => D.ABILITIES[u.ability] || D.ABILITIES[D.ABILITY_DEFAULT];
-  const supportTarget = (A) => ['self', 'ally', 'allies'].includes(A.target);
+  const supportTarget = (A) => ['self', 'ally', 'allies', 'allyMinHp'].includes(A.target);
+  /* цели без выбора игрока (этап 9) */
+  const AUTO_TARGETS = ['nearest', 'far', 'frontRow', 'backRow', 'maxHp', 'minHp', 'allyMinHp'];
+  const byTop = (list) => [...list].sort((a, b) => a.pos - b.pos); /* сверху вниз: передний ряд 1→3, затем задний */
+  const byFar = (list) => [...list].sort((a, b) => Number(front(a.pos)) - Number(front(b.pos)) || b.pos - a.pos); /* снизу вверх: задний ряд, затем передний */
+  const hpUp = (a, b) => a.hp - b.hp || a.pos - b.pos;
+  function autoTargets(F, u, A) {
+    const foes = foesOf(F, u);
+    if (A.target === 'nearest') return byTop(foes).slice(0, 1);
+    if (A.target === 'far') return byFar(foes).slice(0, A.n || 1);
+    if (A.target === 'frontRow') { const fr = foes.filter((x) => front(x.pos)); return fr.length ? fr : foes; }
+    if (A.target === 'backRow') { const bk = foes.filter((x) => !front(x.pos)); return bk.length ? bk : foes; }
+    if (A.target === 'maxHp') return [...foes].sort((a, b) => b.hp - a.hp || a.pos - b.pos).slice(0, 1);
+    if (A.target === 'minHp') return [...foes].sort(hpUp).slice(0, 1);
+    if (A.target === 'allyMinHp') { const al = alliesOf(F, u), low = al.filter((x) => x.hp < x.max); return [...(low.length ? low : al)].sort(hpUp).slice(0, 1); }
+    return [];
+  }
   /* на кого можно направить способность (для выбора игрока) */
   function skillTargets(F, u) {
     const A = abilityOf(u);
     if (A.target === 'ally') return alliesOf(F, u).map((x) => x.uid);
-    if (['self', 'allies', 'all', 'random'].includes(A.target)) return [];
+    if (['self', 'allies', 'all', 'random', ...AUTO_TARGETS].includes(A.target)) return [];
     return reachable(F, u, A.range || u.range).map((x) => x.uid);
   }
   function useSkill(F, u, tuid) {
@@ -3201,14 +3347,18 @@ RITM.definePet({
     else if (A.target === 'self') targets = [u];
     else if (A.target === 'ally') targets = [U(F, tuid) && U(F, tuid).side === u.side && !U(F, tuid).dead ? U(F, tuid) : pickAlly(F, u)];
     else if (A.target === 'allies') targets = alliesOf(F, u);
+    else if (AUTO_TARGETS.includes(A.target)) targets = autoTargets(F, u, A);
     targets = targets.filter(Boolean);
     const onTarget = (A.effects || []).filter((e) => (e.to || 'target') === 'target'), other = (A.effects || []).filter((e) => (e.to || 'target') !== 'target');
     if (!supportTarget(A) && (A.mult || 0) > 0) {
       for (let h = 0; h < (A.hits || 1); h++) for (const t of targets) if (!t.dead && !F.result) strike(F, u, t, { mult: A.mult, skill: true, ef: onTarget, bonus });
     } else for (const t of targets) applyFx(F, u, t, onTarget);
     const support = supportTarget(A) ? targets : [u];
-    for (const t of support) { if (A.heal) { const v = heal(t, A.heal * t.max); if (v) log(F, { t: 'heal', u: t.uid, v, hp: t.hp }); } if (A.shield) addFx(F, u, t, { k: 'shield', v: A.shield }); if (A.rage) gainRage(t, A.rage); }
+    for (const t of support) { if (A.heal || A.healAtk) { const v = heal(t, A.heal ? A.heal * t.max : A.healAtk * attackOf(u)); if (v) log(F, { t: 'heal', u: t.uid, v, hp: t.hp }); } if (A.shield) addFx(F, u, t, { k: 'shield', v: A.shield }); if (A.rage) gainRage(t, A.rage); }
     applyFx(F, u, null, other);
+    /* ярость после способности (таланты героя): себе и своим — сверх 100 можно */
+    if (A.rageSelf && !u.dead) { gainRage(u, A.rageSelf); log(F, { t: 'rage', u: u.uid, v: A.rageSelf, r: u.rage }); }
+    if (A.rageAllies) for (const x of alliesOf(F, u)) if (x !== u) { gainRage(x, A.rageAllies); log(F, { t: 'rage', u: x.uid, v: A.rageAllies, r: x.rage }); }
     if (A.target === 'one' && targets[0] && u.side === 'a') F.petTarget = targets[0].uid;
   }
 
@@ -3217,15 +3367,22 @@ RITM.definePet({
   const pickFoe = (F, u, list = reachable(F, u)) => [...list].sort((a, b) => (a.hp + a.shield) - (b.hp + b.shield) || a.pos - b.pos)[0] || null;
   const pickAlly = (F, u) => [...alliesOf(F, u)].sort((a, b) => a.hp / a.max - b.hp / b.max || a.pos - b.pos)[0] || null;
 
-  /* первая цель питомца (пока герой не выбрал свою) — у каждого питомца своя: D.pets[].target = weak | strong | front | back | random (по умолчанию weak) */
-  function petFirst(F, h) {
-    const foes = foesOf(F, h); if (!foes.length) return null;
-    const how = D.pets.find((p) => p.id === F.pet.id)?.target || 'weak';
-    const byHp = (dir) => [...foes].sort((a, b) => dir * ((a.hp + a.shield) - (b.hp + b.shield)) || a.pos - b.pos)[0];
-    if (how === 'strong') return byHp(-1);
-    if (how === 'front' || how === 'back') { const row = foes.filter((x) => front(x.pos) === (how === 'front')); return row.length ? [...row].sort((a, b) => a.pos - b.pos)[0] : byHp(1); }
-    if (how === 'random') return foes[Math.floor(rnd(F) * foes.length)];
-    return byHp(1);
+  /* удар питомца (этап 9): у каждого свой шаблон целей — D.pets[].target; доля урона на цель — D.BATTLE.PET
+     frontRandom / backRandom — случайный в переднем / заднем ряду; frontRow / backRow — весь ряд; all — все; frontBack — передний ряд и половина по заднему;
+     minHp — с наименьшим здоровьем; min2 — двое с наименьшим. Пустой ряд — бьёт другой. */
+  function petHits(F, h) {
+    const foes = foesOf(F, h); if (!foes.length) return [];
+    const P = B().PET, how = D.pets.find((p) => p.id === F.pet.id)?.target || 'frontRandom';
+    const fr = foes.filter((x) => front(x.pos)), bk = foes.filter((x) => !front(x.pos)), or = (a, b) => (a.length ? a : b);
+    const pick = (list) => list[Math.floor(rnd(F) * list.length)], many = (list, k) => list.map((x) => [x, list.length > 1 ? k : 1]);
+    if (how === 'backRandom') return [[pick(or(bk, fr)), 1]];
+    if (how === 'frontRow') return many(or(fr, bk), P.ROW);
+    if (how === 'backRow') return many(or(bk, fr), P.ROW);
+    if (how === 'all') return many(foes, P.ALL);
+    if (how === 'frontBack') { const l = or(fr, bk), out = many(l, P.ROW); if (fr.length) for (const x of bk) out.push([x, P.BACK * (out.length > 1 || bk.length > 1 ? P.ROW : 1)]); return out; }
+    if (how === 'minHp') return [[[...foes].sort(hpUp)[0], 1]];
+    if (how === 'min2') return many([...foes].sort(hpUp).slice(0, 2), P.ROW);
+    return [[pick(or(fr, bk)), 1]]; /* frontRandom */
   }
 
   /* ---------- ход ---------- */
@@ -3237,7 +3394,8 @@ RITM.definePet({
   /* действие бойца без участия игрока: предательство, разоружение, компьютер */
   function autoAct(F, u) {
     if (has(u, 'betray')) { const mates = alliesOf(F, u); const m = mates[Math.floor(rnd(F) * mates.length)]; log(F, { t: 'betray', u: u.uid, d: m.uid }); strike(F, u, m, {}); return; }
-    if (canSkill(F, u)) { const A = abilityOf(u); useSkill(F, u, A.target === 'ally' ? pickAlly(F, u)?.uid : pickFoe(F, u, reachable(F, u, A.range || u.range))?.uid); return; }
+    if (canSkill(F, u)) { const A = abilityOf(u); const idle = A.healAtk && !alliesOf(F, u).some((x) => x.hp < x.max * 0.85); /* лекарь не тратит ярость, если лечить некого */
+      if (!idle) { useSkill(F, u, A.target === 'ally' ? pickAlly(F, u)?.uid : pickFoe(F, u, reachable(F, u, A.range || u.range))?.uid); return; } }
     if (canHit(u)) { const t = pickFoe(F, u); if (t) { strike(F, u, t, {}); if (u.side === 'a') F.petTarget = t.uid; } return; }
     log(F, { t: 'skip', u: u.uid, why: 'disarm' });
   }
@@ -3262,8 +3420,8 @@ RITM.definePet({
       const u = U(F, F.turn.uid), step = F.turn.step;
       if (step === 'pre') {
         if (u.kind === 'hero' && F.pet && B().PET_ROUNDS.includes(F.round)) {
-          const t = U(F, F.petTarget) && !U(F, F.petTarget).dead ? U(F, F.petTarget) : petFirst(F, u);
-          if (t) strike(F, u, t, { pet: F.pet });
+          const k = B().PET.DMG;
+          for (const [t, f] of petHits(F, u)) if (t && !t.dead && !F.result) strike(F, u, t, { pet: { phys: F.pet.phys * k * f, mag: F.pet.mag * k * f } });
         }
         if (!F.result) tickBefore(F, u);
         F.turn.step = u.dead || F.result ? 'post' : controlled(u) ? 'skip' : 'act';
@@ -3300,12 +3458,108 @@ RITM.definePet({
   function fightPreview(F, auid, duid) {
     const att = U(F, auid), def = U(F, duid); if (!att || !def) return 0;
     const dd = defOf(def), phys = X.chooseAttackType(att.st, dd) === 'physical';
-    let raw = (phys ? att.st.strength : att.st.intelligence) * atkMul(att) * X.pass(phys ? dd.physDef : dd.magDef);
+    let raw = (phys ? att.st.strength * (1 + (att.tal?.patk || 0)) : att.st.intelligence) * atkMul(att) * X.pass(phys ? dd.physDef : dd.magDef);
     raw *= (1 + clamp((speed(att) - speed(def)) * B().AGI, -B().AGI_CAP, B().AGI_CAP)) * (1 + pct(att, 'dmgMod')) * (1 - absorbOf(def));
     return round1(raw);
   }
 
   Object.assign(X, { fighterHero, fighterFoe, fighterMerc, fighterPet, partyOf, fightStart, fightAct, fightAuto, fightRun, fightPreview, fightReach: reachable, fightOptions: (F) => F.wait });
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* js/rules/85-campaign.js */
+/* Поход по главам (этап 9). Этапы — D.CAMPAIGN[мир][глава]; id этапа — «мир-глава-номер» (human-1-1).
+   Открытие по порядку; первая победа — золото и фрагменты, повтор — фрагменты (только при записанном в «Деньгах» дне, D.CAMPAIGN.TRIES в день);
+   на ещё не пройденные этапы — D.CAMPAIGN.FIRST попыток в день на все вместе (0 — без ограничения); босс главы — вещь своего комплекта.
+   Состояние: s.trek = { done: { id: дата первой победы }, day, tries — повторов сегодня, first — попыток на новые этапы сегодня }. */
+(function (g) {
+  'use strict';
+  const R = g.RITM, D = R.data, X = R.rules;
+  const C = () => D.CAMPAIGN;
+  /* все этапы мира: [{ id, land, ch, n, ...данные }] */
+  function campStages(land = 'human') {
+    return (C()[land] || []).flatMap((list, c) => list.map((st, i) => ({ ...st, id: `${land}-${c + 1}-${i + 1}`, land, ch: c + 1, n: i + 1 })));
+  }
+  const campStage = (id) => { const land = String(id).split('-')[0]; return campStages(land).find((x) => x.id === id) || null; };
+  const campPrev = (st) => campStages(st.land).find((x) => x.ch === st.ch && x.n === st.n - 1) || null;
+  const campDone = (s, id) => !!s.trek?.done?.[id];
+  const campOpen = (s, id) => { const st = campStage(id); if (!st) return false; const p = campPrev(st); return !p || campDone(s, p.id); };
+  const triesUsed = (s, today) => (s.trek?.day === today ? s.trek.tries || 0 : 0);
+  const firstUsed = (s, today) => (s.trek?.day === today ? s.trek.first || 0 : 0);
+  /* попыток на новые этапы сегодня осталось (null — без ограничения) */
+  const firstLeft = (s, today) => (C().FIRST ? Math.max(0, C().FIRST - firstUsed(s, today)) : null);
+  /* можно ли начать бой и почему нет */
+  function campStatus(s, id, today) {
+    const st = campStage(id); if (!st) return { ok: false, why: 'Нет такого этапа.' };
+    const done = campDone(s, id), open = campOpen(s, id), left = Math.max(0, C().TRIES - triesUsed(s, today)), logged = X.pointsToday(s, today) > 0;
+    if (!open) return { ok: false, open, done, repeat: false, left, logged, why: `Сначала пройди этап ${st.n - 1}.` };
+    if (!done) { const fl = firstLeft(s, today); return fl === 0 ? { ok: false, open, done, repeat: false, left: 0, logged, why: 'Попытки на новый этап на сегодня кончились — завтра будут новые.' } : { ok: true, open, done, repeat: false, left: fl, logged }; }
+    if (!logged) return { ok: false, open, done, repeat: true, left, logged, why: 'Повторы открываются, когда день записан в «Деньгах».' };
+    if (!left) return { ok: false, open, done, repeat: true, left, logged, why: 'Повторы на сегодня кончились — завтра будут новые.' };
+    return { ok: true, open, done, repeat: true, left, logged };
+  }
+  /* бойцы этапа: отряд игрока (герой и первые team − 1 наёмников) и враги на своих уровнях */
+  function campSetup(s, id, seed) {
+    const st = campStage(id); if (!st) return null;
+    const allies = X.partyOf(s).slice(0, st.team || 3);
+    /* k — множитель основных характеристик врагов этапа (темп по дням — tools/sim10.js, доля побед по очкам — tools/sim9.js) */
+    const foes = st.foes.map(([fid, pos, lv]) => { const f = X.fighterFoe(fid, lv); if (st.k && st.k !== 1) for (const key of ['strength', 'intelligence', 'agility', 'endurance']) f.st[key] = Math.round(f.st[key] * st.k * 10) / 10; return { ...f, pos }; });
+    return { allies, foes, pet: X.fighterPet(s), seed };
+  }
+  /* золото за первую победу: харизма героя (с питомцем, вещами) и черта расы */
+  function campGold(s, st) {
+    const cha = X.heroStats(s.stats, X.petOf(s), X.heroGear(s)).charisma || 0;
+    return X.raceGold(s, Math.round(st.gold * (1 + cha * C().CHA_GOLD)));
+  }
+  /* награда за победу (меняет s): золото (только первая), фрагменты за каждого врага, вещь босса */
+  function campReward(s, id, rng = Math.random) {
+    const st = campStage(id), first = !campDone(s, id), out = { first, gold: 0, frags: [], item: null };
+    if (first) { out.gold = campGold(s, st); s.pets.gold += out.gold; s.pets.goldEarnedTotal = (s.pets.goldEarnedTotal || 0) + out.gold; }
+    for (const [fid] of st.foes) if (X.hireable(fid)) { const n = X.fragDrop(fid, rng); if (n > 0) { s.squad.frags[fid] = (s.squad.frags[fid] || 0) + n; const f = out.frags.find((x) => x[0] === fid); if (f) f[1] += n; else out.frags.push([fid, n]); } }
+    if (st.boss && (first || rng() < C().ITEM_REPEAT)) {
+      const set = X.chapterSet(st.land, st.ch - 1), all = D.slots.map(([sl]) => set + '-' + sl), miss = all.filter((x) => !s.gear.owned.includes(x));
+      if (miss.length) { const item = miss[Math.floor(rng() * miss.length)]; s.gear.owned.push(item); X.lootGain(s, item, rng, 'boss'); out.item = { id: item, r: X.lootOf(s, item).r, dup: false }; }
+      else { const item = all[Math.floor(rng() * all.length)], up = X.lootDup(s, item, rng, 'boss'); out.item = { id: item, r: X.lootOf(s, item).r, dup: true, up: !!up }; }
+    }
+    return out;
+  }
+  Object.assign(X, { campStages, campStage, campDone, campOpen, campStatus, campSetup, campGold, campReward, campFirstLeft: firstLeft });
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>/* js/rules/87-talents.js */
+/* Таланты героя (этап 10). s.talents = { levels: { blade, scroll, will }, active (ветка в бою), ability ('race' | ветка), resetDate }.
+   Осколки не хранятся — считаются по истории лимита (pointsOf().shards). Уровень N стоит N осколков. */
+(function (g) {
+  'use strict';
+  const R = g.RITM, D = R.data, X = R.rules;
+  const costOf = (L) => L * (L + 1) / 2; /* всё, что ушло на ветку до уровня L */
+  const branch = (id) => D.TALENTS.find((t) => t.id === id) || null;
+  const lvl = (s, id) => s.talents?.levels?.[id] || 0;
+  const shardsEarned = (s, today) => X.pointsOf(s, today).shards;
+  const shardsSpent = (s) => D.TALENTS.reduce((a, t) => a + costOf(lvl(s, t.id)), 0);
+  const shardsFree = (s, today) => shardsEarned(s, today) - shardsSpent(s);
+  const talentCost = (s, id) => (lvl(s, id) >= D.TALENT_MAX ? null : lvl(s, id) + 1);
+  const canResetTalents = (s, today) => D.RESET_DAYS.includes(X.parseKey(today).getDate()) && s.talents.resetDate !== today && D.TALENTS.some((t) => lvl(s, t.id) > 0);
+  /* эффекты выбранной ветки (уровни 1…N): прибавки шансов — в очках характеристик */
+  function talentEffects(s) {
+    const id = s.talents?.active, b = branch(id), L = b ? lvl(s, id) : 0, out = { add: {}, mul: {}, immune: [] };
+    for (const [, , e] of (b ? b.list.slice(0, L) : [])) {
+      for (const [k, v] of Object.entries(e.add || {})) out.add[k] = (out.add[k] || 0) + v / (D.SPECIAL_PCT[k] || 0.001);
+      for (const [k, v] of Object.entries(e.mul || {})) out.mul[k] = (out.mul[k] || 0) + v;
+      for (const k of ['patk', 'def', 'hp', 'comboAura', 'lastBlow']) if (e[k]) out[k] = (out[k] || 0) + e[k];
+      if (e.guard) out.guard = true;
+      if (e.trauma) out.trauma = { ...e.trauma };
+      if (e.immune) out.immune.push(...e.immune);
+    }
+    return out;
+  }
+  /* способность героя в бою: выбранная ветка с уровнем ≥ 4 (на 7 — улучшенная), иначе расовая */
+  const abilityOpen = (s, id) => id === 'race' || (!!branch(id) && lvl(s, id) >= D.TALENT_ABILITY_AT);
+  function heroAbility(s) {
+    const a = s.talents?.ability;
+    if (a && a !== 'race' && abilityOpen(s, a)) return 'tal:' + a + (lvl(s, a) >= D.TALENT_MAX ? '+' : '');
+    return D.ABILITIES['race:' + s.race] ? 'race:' + s.race : D.ABILITY_DEFAULT;
+  }
+  Object.assign(X, { talentCostOf: costOf, talentBranch: branch, talentLevel: lvl, shardsEarned, shardsSpent, shardsFree, talentCost, canResetTalents, talentEffects, talentAbilityOpen: abilityOpen, heroAbility });
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>/* js/rules/99-stages.js */
@@ -3340,6 +3594,22 @@ RITM.definePet({
   function normalizePets(p) {
     const owned = Array.isArray(p?.owned) ? [...new Set(p.owned.filter((id) => D.pets.some((x) => x.id === id)))] : [];
     return { gold: int0(p?.gold), owned, active: owned.includes(p?.active) ? p.active : null, goldEarnedTotal: int0(p?.goldEarnedTotal), goldSpentTotal: int0(p?.goldSpentTotal) };
+  }
+
+  /* поход (этап 9): пройденные этапы — дата первой победы; попытки повторов за день */
+  function normalizeTrek(t) {
+    const DAY = /^\d{4}-\d{2}-\d{2}$/, done = {};
+    for (const [id, d] of Object.entries(t?.done && typeof t.done === 'object' ? t.done : {})) if (X.campStage(id) && DAY.test(d)) done[id] = d;
+    const day = DAY.test(t?.day) ? t.day : '';
+    return { done, day, tries: day ? Math.min(D.CAMPAIGN.TRIES, int0(t?.tries)) : 0, first: day ? Math.min(D.CAMPAIGN.FIRST || 0, int0(t?.first)) : 0 };
+  }
+
+  /* таланты героя (этап 10) */
+  function normalizeTalents(t) {
+    const levels = {}; for (const b of D.TALENTS) levels[b.id] = Math.min(D.TALENT_MAX, int0(t?.levels?.[b.id]));
+    const active = D.TALENTS.some((b) => b.id === t?.active) ? t.active : null;
+    const ability = t?.ability === 'race' || D.TALENTS.some((b) => b.id === t?.ability) ? t.ability : 'race';
+    return { levels, active, ability, resetDate: /^\d{4}-\d{2}-\d{2}$/.test(t?.resetDate) ? t.resetDate : '' };
   }
 
   function normalizeGear(g) {
@@ -3440,7 +3710,7 @@ RITM.definePet({
       gear, loot: normalizeLoot(p?.loot, gear), forge: normalizeForge(p?.forge, gear, pets), pets,
       look: normalizeLook(p?.look), powerBest: int0(p?.powerBest),
       beaten: [...new Set((Array.isArray(p?.beaten) ? p.beaten : []).filter((id) => D.enemies.some((e) => e.id === id)))],
-      money: normalizeMoney(p?.money, int0(p?.v) || 1), squad: normalizeSquad(p?.squad, p ? int0(p.v) || 1 : 0), trek: box(p?.trek)
+      money: normalizeMoney(p?.money, int0(p?.v) || 1), squad: normalizeSquad(p?.squad, p ? int0(p.v) || 1 : 0), trek: normalizeTrek(p?.trek), talents: normalizeTalents(p?.talents)
     };
   }
   Object.assign(R, { normalize, save: { DATE_RE, normalizeStats } });
@@ -3807,6 +4077,66 @@ RITM.defineActions((ctx) => {
       if (sq.team.includes(id)) { sq.team = sq.team.filter((x) => x !== id); if (sq.place) delete sq.place[id]; return finish(ok(`${name(id)} — в запасе.`)); }
       if (sq.team.length >= Q.TEAM) return no(`В отряде уже ${Q.TEAM}: сначала убери кого-то в запас.`);
       sq.team.push(id); return finish(ok(`${name(id)} — в отряде.`));
+    }
+  };
+});
+</script>
+<script>/* js/state/actions/talents.js */
+/* Таланты героя (этап 10): открыть уровень ветки, выбрать ветку в бой, выбрать способность, бесплатный сброс 1-го и 15-го. */
+RITM.defineActions((ctx) => {
+  'use strict';
+  const R = RITM, D = R.data, X = R.rules;
+  const { ok, no, finish, today } = ctx;
+  return {
+    talentUp(id) {
+      const s = ctx.s, b = X.talentBranch(id); if (!b) return no('Нет такой ветки.');
+      const cost = X.talentCost(s, id); if (cost === null) return no('Ветка уже на последнем уровне.');
+      const free = X.shardsFree(s, today()); if (free < cost) return no(`Нужно ${cost} осколк${cost === 1 ? '' : cost < 5 ? 'а' : 'ов'}, есть ${Math.max(0, free)}.`);
+      s.talents.levels[id] += 1; if (!s.talents.active) s.talents.active = id;
+      const L = s.talents.levels[id], name = b.list[L - 1][0];
+      return finish(ok(`${b.name}: уровень ${L} — «${name}».${L === D.TALENT_ABILITY_AT ? ' Открыта способность — выбери её для боя.' : ''}`));
+    },
+    talentActive(id) {
+      const s = ctx.s; if (!X.talentBranch(id)) return no('Нет такой ветки.');
+      if (!X.talentLevel(s, id)) return no('Сначала открой первый уровень ветки.');
+      s.talents.active = id; return finish(ok(`В бою — ветка «${X.talentBranch(id).name}».`));
+    },
+    talentAbility(id) {
+      const s = ctx.s; if (!X.talentAbilityOpen(s, id)) return no('Эта способность ещё закрыта.');
+      s.talents.ability = id; return finish(ok(''));
+    },
+    talentReset() {
+      const s = ctx.s, t = today(); if (!X.canResetTalents(s, t)) return no('Бесплатный сброс — 1-го и 15-го числа, раз в день.');
+      for (const b of D.TALENTS) s.talents.levels[b.id] = 0;
+      s.talents.active = null; s.talents.ability = 'race'; s.talents.resetDate = t;
+      return finish(ok('Таланты сброшены — осколки вернулись.'));
+    }
+  };
+});
+</script>
+<script>/* js/state/actions/trek.js */
+/* Поход (этап 9): начать этап (попытка — и повтора, и на новый этап — тратится сразу) и получить награду за победу. Сам бой живёт в интерфейсе (ui.fight) и не сохраняется. */
+RITM.defineActions((ctx) => {
+  'use strict';
+  const R = RITM, D = R.data, X = R.rules;
+  const { ok, no, finish, today } = ctx;
+  return {
+    /* → { ok, setup (бойцы для X.fightStart), repeat, left (сколько повторов или попыток на новые этапы осталось сегодня; null — без ограничения) } */
+    trekStart(id, seed) {
+      const s = ctx.s, st = X.campStatus(s, id, today()); if (!st.ok) return no(st.why);
+      const t = today(), count = st.repeat || !!D.CAMPAIGN.FIRST;
+      if (count) { if (s.trek.day !== t) { s.trek.day = t; s.trek.tries = 0; s.trek.first = 0; } if (st.repeat) s.trek.tries += 1; else s.trek.first += 1; }
+      const setup = X.campSetup(s, id, seed || 1 + Math.floor(Math.random() * 2147483645));
+      const res = count ? finish(ok('')) : ok('');
+      return { ...res, setup, repeat: st.repeat, left: st.repeat ? Math.max(0, D.CAMPAIGN.TRIES - s.trek.tries) : X.campFirstLeft(s, t) };
+    },
+    /* итог боя этапа: при победе — награда; первая победа отмечает этап пройденным */
+    trekFinish(id, result, rng = Math.random) {
+      const s = ctx.s, st = X.campStage(id); if (!st) return no('Нет такого этапа.');
+      if (result !== 'win') return ok('');
+      const first = !X.campDone(s, id), reward = X.campReward(s, id, rng);
+      if (first) s.trek.done[id] = today();
+      return { ...finish(ok('')), reward };
     }
   };
 });
@@ -4235,11 +4565,11 @@ RITM.defineActions((ctx) => {
 })();
 </script>
 <script>/* js/ui/24-field.js */
-/* Поле боя 3 на 3 (этап 8; редизайн 16.12 — «минимум интерфейса»).
-   Фон главы — на весь экран; поверх только тонкие плашки: сверху раунд, очередь ходов и выход; снизу — выбор цели (квадраты) и круглые кнопки действий.
-   Строй (эскиз пользователя): у стороны две ровные колонки по три места, передний ряд ближе к центру. Бойцы — пока карточки-портреты как в оригинале (заглушка); когда появятся фигуры без фона fig-<id>.webp — встанут сами.
-   Проигрывание хода — без перерисовки экрана: правятся полоски и классы прямо в DOM (выпад, искра удара, числа, растворение павшего).
-   Движение — только в полной графике и только transform/opacity; в лёгкой — сразу итог хода. */
+/* Поле боя 3 на 3 — автобой (решение 16.12). Бой считается целиком сразу (X.fightRun), экран проигрывает его журнал с начала (F.init):
+   выпады, искры, числа урона, лечение, баффы, растворение павших; шкалы здоровья и ярости меняются по ходу. Игрок только смотрит:
+   внизу — скорость (×1, ×2, ×4) и «Пропустить». Награда этапа начисляется сразу при запуске боя (итог уже известен), показывается в конце.
+   Строй (эскиз пользователя): у стороны две ровные колонки по три места, передний ряд ближе к центру. Бойцы — пока карточки-портреты;
+   фигуры без фона fig-<id>.webp встанут сами. Движение — только в полной графике (transform/opacity); в лёгкой — сразу итог. */
 (function () {
   'use strict';
   const R = RITM, app = R.app;
@@ -4252,51 +4582,59 @@ RITM.defineActions((ctx) => {
   }
   const EF = { burn: '🔥', bleed: '🩸', trauma: '🩹', poison: '☠️', freeze: '❄️', stun: '💫', silence: '🤐', betray: '❓', paralyze: '⚡', disarm: '🖐️', calm: '🌀', void: '🕳️', regen: '💚', clarity: '✨' };
   const EFN = { burn: 'поджог', bleed: 'кровотечение', trauma: 'травма', poison: 'яд', freeze: 'заморозка', stun: 'оглушение', silence: 'молчание', betray: 'предательство', paralyze: 'паралич', disarm: 'разоружение', calm: 'покой', void: 'пустофикация', regen: 'регенерация', clarity: 'ясность', shield: 'щит', mod: 'бафф' };
+  /* баффы и дебаффы (эффект mod): подпись характеристики и величина */
+  const MODN = { atk: 'урон', def: 'защита', pdef: 'физ. защита', mdef: 'маг. защита', spd: 'скорость', heal: 'лечение', block: 'блок', counter: 'контратака', combo: 'комбо', dodge: 'уклон', critical: 'крит', accuracy: 'меткость', pierce: 'пробой', critRes: 'антикрит', assist: 'помощь', absorb: 'поглощение', dmgMod: 'мод. урона' };
+  const modText = (e) => `${MODN[e.s] || e.s} ${e.v > 0 ? '+' : '−'}${e.p !== undefined ? Math.round(Math.abs(e.p) * 100) : ['atk', 'def', 'pdef', 'mdef', 'spd', 'heal'].includes(e.s) ? Math.round(Math.abs(e.v) * 100) : Math.round(Math.abs(e.v) * (D.SPECIAL_PCT[e.s] || 0.001) * 100)}%${e.t ? ' · ' + e.t + ' р.' : ''}`;
   const WHY = { stun: 'оглушён', freeze: 'заморожен', disarm: 'разоружён' };
   const heroArt = () => app.heroImg(X.heroStageIndex(X.powerRecord(store.state)), store.state.race);
-  /* портрет (квадрат с фоном) — для очереди и выбора цели; фигура без фона — для поля */
   const art = (u) => (u.kind === 'hero' ? heroArt() : src('enemy-' + u.id + '.webp'));
   const figOf = (u) => (u.kind !== 'hero' && R.assets?.['fig-' + u.id + '.webp'] ? src('fig-' + u.id + '.webp') : null);
   const nameOf = (u) => (u.kind === 'hero' ? 'Герой' : u.name);
-  const hpOf = (u) => (ui.bshow && ui.bshow[u.uid] !== undefined ? ui.bshow[u.uid] : u.hp);
+  /* во время показа — здоровье и ярость «на этот момент» (ui.bshow), после — итог */
+  const hpOf = (u) => (ui.bshow ? ui.bshow.hp[u.uid] ?? u.hp : u.hp);
+  const rageOf = (u) => (ui.bshow ? ui.bshow.rage[u.uid] ?? u.rage : u.rage);
   const pct = (v, of) => Math.max(0, Math.min(100, Math.round(v / of * 100)));
-  /* полоски здоровья — через transform (scaleX), чтобы в полной графике убывали плавно */
   const sx = (v, of) => `transform:scaleX(${(pct(v, of) / 100).toFixed(2)})`;
   const motion = () => typeof document !== 'undefined' && document.documentElement?.classList?.contains?.('motion');
+  /* скорость показа: 1, 2 или 4 — запоминается на этом устройстве */
+  const SPEEDS = [1, 2, 4];
+  const speed = () => { if (!ui.bspeed) { let v = 1; try { v = Number(localStorage.getItem('prime_bspeed')) || 1; } catch (e) { /* нет хранилища */ } ui.bspeed = SPEEDS.includes(v) ? v : 1; } return ui.bspeed; };
 
-  /* --- проигрывание хода по шагам, без перерисовки --- */
+  /* --- проигрывание боя с начала, без перерисовки: правятся полоски и классы прямо в DOM --- */
+  const SHOWN = ['round', 'hit', 'pet', 'counter', 'dot', 'regen', 'heal', 'void', 'skill', 'combo', 'die', 'skip', 'ef', 'last', 'rage', 'immune'];
   let timer = null, finish = null;
-  const later = (f, ms) => { timer = setTimeout(f, ms); };
-  function play(F, from) {
-    const evs = F.log.slice(from).filter((e) => ['hit', 'pet', 'counter', 'dot', 'regen', 'heal', 'void', 'skill', 'combo', 'die', 'skip'].includes(e.t));
-    if (!motion() || !evs.length || typeof setTimeout !== 'function' || typeof document === 'undefined' || !document.querySelector) { ui.bshow = null; app.render(); return; }
-    ui.bshow = Object.fromEntries(ui.bsnap || []); ui.bplay = true; app.render();
-    const fast = F.auto, gap = fast ? 300 : 460;
+  function play(F, title) {
+    const evs = F.log.filter((e) => SHOWN.includes(e.t));
+    if (!motion() || !evs.length || typeof setTimeout !== 'function' || typeof document === 'undefined' || !document.querySelector || !F.init) { ui.bshow = null; ui.bplay = false; app.render(); return; }
+    ui.bshow = { hp: Object.fromEntries(F.init.map(([u, h]) => [u, h])), rage: Object.fromEntries(F.init.map(([u, , r]) => [u, r])), round: 1 };
+    ui.bplay = true; app.render();
     const unit = (uid) => document.querySelector(`.bstage .bu[data-v="${uid}"]`);
     const setHp = (uid, hp) => {
-      if (!uid || hp === undefined) return;
-      const u = F.units.find((x) => x.uid === uid); if (!u) return;
-      ui.bshow[uid] = hp;
-      for (const el of document.querySelectorAll(`[data-v="${uid}"] .hp`)) el.style.transform = `scaleX(${(pct(hp, u.max) / 100).toFixed(2)})`;
+      if (!uid || hp === undefined) return; const u = F.units.find((x) => x.uid === uid); if (!u) return;
+      ui.bshow.hp[uid] = hp; const el = unit(uid)?.querySelector('.hp'); if (el) el.style.transform = `scaleX(${(pct(hp, u.max) / 100).toFixed(2)})`;
     };
-    const float = (uid, txt, cls) => {
-      const el = unit(uid); if (!el) return;
-      const f = document.createElement('span'); f.className = 'bfloat ' + (cls || ''); f.textContent = txt; el.appendChild(f);
-      setTimeout(() => f.remove(), 1000);
+    const setRage = (uid, r) => {
+      if (!uid || r === undefined) return; ui.bshow.rage[uid] = r; const el = unit(uid)?.querySelector('.brage'); if (!el) return;
+      el.classList.toggle('full', r >= B.RAGE.MAX); const i = el.querySelector('i'); if (i) i.style.transform = `scaleX(${(Math.min(100, r) / 100).toFixed(2)})`;
     };
+    const float = (uid, txt, cls) => { const el = unit(uid); if (!el) return; const f = document.createElement('span'); f.className = 'bfloat ' + (cls || ''); f.textContent = txt; el.appendChild(f); setTimeout(() => f.remove(), 1000 / Math.min(2, speed())); };
     const pulse = (el, cls, ms) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
     const banner = (txt, side) => { const b = document.querySelector('.bbanner'); if (!b) return; b.textContent = txt; b.className = 'bbanner s' + (side || 'a'); void b.offsetWidth; b.classList.add('on'); };
+    const actor = (uid) => { for (const el of document.querySelectorAll('.bstage .bu.act')) el.classList.remove('act'); unit(uid)?.classList.add('act'); };
     const stage = () => document.querySelector('.bstage');
     let i = 0;
     const end = () => { clearTimeout(timer); timer = null; finish = null; ui.bplay = false; ui.bshow = null; app.render(); };
     finish = end;
+    if (title) banner(title, 'a');
     const step = () => {
       const e = evs[i++];
       if (!e) return end();
+      const gap = 460 / speed();
       let wait = gap;
-      if (e.t === 'hit' || e.t === 'pet' || e.t === 'counter') {
+      if (e.t === 'round') { ui.bshow.round = e.r; const b = document.querySelector('.bpill b'); if (b) b.textContent = e.r; wait = gap * 0.4; }
+      else if (e.t === 'hit' || e.t === 'pet' || e.t === 'counter') {
         const a = e.t === 'pet' ? null : F.units.find((x) => x.uid === e.a);
-        if (a) pulse(unit(a.uid)?.querySelector('.bfig'), 'blunge', 360);
+        if (a && e.t === 'hit') { actor(a.uid); pulse(unit(a.uid)?.querySelector('.bfig'), 'blunge', 360); }
         if (e.t === 'pet') banner(`${F.pet?.name || 'Питомец'} атакует`, 'a');
         const tgt = unit(e.d);
         if (e.dodge) float(e.d, 'Уклон', 'miss');
@@ -4310,71 +4648,60 @@ RITM.defineActions((ctx) => {
           if (e.crit) pulse(stage(), 'bshake', 320);
           if (e.assist) { setHp(e.assist.u, e.assist.hp); float(e.assist.u, '−' + f1(e.assist.v) + ' помощь', 'assist'); }
         }
+        if (e.t === 'hit') { setRage(e.a, e.ra); setRage(e.d, e.rd); }
       } else if (e.t === 'dot') { setHp(e.u, e.hp); float(e.u, `${EF[e.k] || ''} −${f1(e.v)}`, 'dot'); }
       else if (['regen', 'heal', 'void'].includes(e.t)) { setHp(e.u, e.hp); float(e.u, '+' + f1(e.v), 'good'); }
-      else if (e.t === 'skill') { const u = F.units.find((x) => x.uid === e.u); banner(`${u ? nameOf(u) : ''}: ${D.ABILITIES[e.id]?.name || 'способность'}${e.bonus ? ` +${Math.round(e.bonus * 100)}%` : ''}`, u?.side); pulse(unit(e.u), 'bcast', 600); wait = gap + 200; }
-      else if (e.t === 'combo') { float(e.u, 'Комбо!', 'good'); wait = gap - 100; }
+      else if (e.t === 'skill') { const u = F.units.find((x) => x.uid === e.u); actor(e.u); setRage(e.u, 0); banner(`${u ? nameOf(u) : ''}: ${D.ABILITIES[e.id]?.name || 'способность'}${e.bonus ? ` +${Math.round(e.bonus * 100)}%` : ''}`, u?.side); pulse(unit(e.u), 'bcast', 600); wait = gap + 200 / speed(); }
+      else if (e.t === 'ef') { float(e.u, e.k === 'mod' ? `${e.v >= 0 ? '▲' : '▼'} ${modText({ s: e.s, v: e.v })}` : `${EF[e.k] || ''} ${EFN[e.k] || e.k}`, e.k === 'mod' && e.v >= 0 ? 'buff' : 'debuff'); wait = gap * 0.5; }
+      else if (e.t === 'rage') { setRage(e.u, e.r); float(e.u, `+${e.v} ярости`, 'buff'); wait = gap * 0.5; }
+      else if (e.t === 'last') { const u = F.units.find((x) => x.uid === e.u); banner(`${u ? nameOf(u) : ''}: последний удар`, u?.side); wait = gap * 0.6; }
+      else if (e.t === 'immune') { float(e.u, 'иммунитет', 'buff'); wait = gap * 0.4; }
+      else if (e.t === 'combo') { float(e.u, 'Комбо!', 'good'); wait = gap * 0.7; }
       else if (e.t === 'skip') { float(e.u, WHY[e.why] || 'пропуск', 'miss'); }
-      else if (e.t === 'die') { const el = unit(e.u); if (el) el.classList.add('bdie'); ui.bshow[e.u] = 0; wait = gap + 120; }
-      later(step, wait);
+      else if (e.t === 'die') { const el = unit(e.u); if (el) el.classList.add('bdie'); ui.bshow.hp[e.u] = 0; wait = gap + 120 / speed(); }
+      timer = setTimeout(step, wait);
     };
     step();
   }
-  const snap = (F) => { ui.bsnap = F.units.map((u) => [u.uid, u.hp]); return F.log.length; };
 
-  /* --- боец на поле --- */
-  function unitHtml(F, u, pick) {
+  /* --- боец на поле (только показ) --- */
+  function unitHtml(F, u) {
     const hp = hpOf(u);
     if (hp <= 0 || (u.dead && !ui.bplay)) return ''; /* павший пропадает с поля (решение 16.12) */
-    const p = place(u.side, u.pos), act = !ui.bplay && F.wait && F.wait.uid === u.uid, can = pick.includes(u.uid) && !ui.bplay;
-    const icons = u.ef.map((e) => (e.k === 'mod' ? `<i class="${e.v >= 0 ? 'up' : 'dn'}" title="${esc(e.s)} ${e.v > 0 ? '+' : ''}${e.v}">${e.v >= 0 ? '▲' : '▼'}</i>` : EF[e.k] ? `<i title="${EFN[e.k]}${e.t ? ' · ' + e.t + ' х.' : ''}${e.n ? ' · ' + e.n : ''}">${EF[e.k]}${e.n > 1 ? `<sub>${e.n}</sub>` : ''}</i>` : '')).join('') + (u.immune ? '<i title="ясность">✨</i>' : '');
-    const shw = u.shield > 0 ? pct(u.shield, u.max) : 0, rage = Math.min(100, u.rage);
-    return `<button type="button" class="bu s${u.side}${act ? ' act' : ''}${can ? ' tgt' : ''}${u.kind === 'hero' ? ' hero' : ''}" data-act="bpick" data-v="${u.uid}" style="left:${p.x}%;top:${p.y}%;z-index:${10 + p.y}" ${can ? '' : 'tabindex="-1"'} aria-label="${esc(nameOf(u))}: здоровье ${f1(hp)} из ${u.max}, ярость ${u.rage}${can ? ' — выбрать целью' : ''}">
+    const p = place(u.side, u.pos), rage = rageOf(u);
+    const icons = ui.bplay ? '' : u.ef.map((e) => (e.k === 'mod' ? `<i class="${e.v >= 0 ? 'up' : 'dn'}" title="${esc(modText(e))}">${e.v >= 0 ? '▲' : '▼'}</i>` : EF[e.k] ? `<i title="${EFN[e.k]}${e.t ? ' · ' + e.t + ' х.' : ''}${e.n ? ' · ' + e.n : ''}">${EF[e.k]}${e.n > 1 ? `<sub>${e.n}</sub>` : ''}</i>` : '')).join('') + (u.immune ? '<i title="ясность">✨</i>' : '');
+    const shw = !ui.bplay && u.shield > 0 ? pct(u.shield, u.max) : 0;
+    return `<div class="bu s${u.side}${u.kind === 'hero' ? ' hero' : ''}" data-v="${u.uid}" style="left:${p.x}%;top:${p.y}%;z-index:${10 + p.y}" role="img" aria-label="${esc(nameOf(u))}: здоровье ${f1(hp)} из ${u.max}">
       <span class="bplate"><span class="bname">${esc(nameOf(u))}</span>
         <span class="bbar"><i class="hp" style="${sx(hp, u.max)}"></i>${shw ? `<i class="sh" style="transform:scaleX(${(shw / 100).toFixed(2)})"></i>` : ''}</span>
-        <span class="brage${u.rage >= B.RAGE.MAX ? ' full' : ''}"><i style="transform:scaleX(${(rage / 100).toFixed(2)})"></i></span>${icons ? `<span class="bef">${icons}</span>` : ''}</span>
-      ${figOf(u) ? `<span class="bfig"><img src="${figOf(u)}" alt="" draggable="false"></span>` : `<span class="bfig card"><img src="${art(u)}" alt="" draggable="false"></span>`}<span class="bground" aria-hidden="true"></span></button>`;
+        <span class="brage${rage >= B.RAGE.MAX ? ' full' : ''}"><i style="transform:scaleX(${(Math.min(100, rage) / 100).toFixed(2)})"></i></span>${icons ? `<span class="bef">${icons}</span>` : ''}</span>
+      ${figOf(u) ? `<span class="bfig"><img src="${figOf(u)}" alt="" draggable="false"></span>` : `<span class="bfig card"><img src="${art(u)}" alt="" draggable="false"></span>`}<span class="bground" aria-hidden="true"></span></div>`;
   }
 
-  /* выбор цели под полем (эскиз 16.12): квадраты с врагами (или своими, если способность — на союзника); до кого нельзя достать — чёрно-белые */
-  function picker(F, pick) {
-    const side = pick.some((uid) => F.units.find((u) => u.uid === uid)?.side === 'a') ? 'a' : 'b';
-    const list = F.units.filter((u) => u.side === side && !u.dead && hpOf(u) > 0).sort((x, y) => x.pos - y.pos);
-    return `<div class="bpick" role="group" aria-label="Цели">${list.map((u) => { const ok = pick.includes(u.uid) && !ui.bplay, nm = nameOf(u);
-      return `<button type="button" class="bpk s${u.side}${ok ? ' ok' : ''}" data-act="bpick" data-v="${u.uid}" ${ok ? '' : 'disabled'} title="${esc(nm)}${ok ? '' : ' — не достать'}" aria-label="${esc(nm)}${ok ? ', выбрать целью' : ', не достать'}"><img src="${art(u)}" alt=""><span class="bpkbar"><i class="hp" style="${sx(hpOf(u), u.max)}"></i></span>${u.pos >= 3 ? '<em class="bpkrow">тыл</em>' : ''}</button>`; }).join('')}</div>`;
+  /* итог боя: для этапа похода — добыча (золото, фрагменты, вещь) и «Ещё раз» / «К главе»; для тренировки — «Ещё бой» */
+  const coin = '<i class="coin" aria-hidden="true"></i>';
+  function resultHtml(F, res) {
+    const M = F.meta, st = M && X.campStage(M.stage);
+    if (!st) return `<div class="bres ${F.result}"><div class="bresc"><b>${res[0]}</b><span>${res[1]}</span><div class="bresb"><button type="button" class="btn ok" data-act="bagain">Ещё бой</button><button type="button" class="btn" data-act="bexit">Выйти</button></div></div></div>`;
+    const rw = M.reward, S = X.campStatus(store.state, st.id, store.today());
+    const loot = !rw ? '' : `<div class="bloot">${rw.gold ? `<span class="blg"><b>+${rw.gold}</b>${coin}<small>золото</small></span>` : ''}
+      ${rw.frags.map(([id, n]) => { const e = X.mercEnemy(id), have = store.state.squad.frags[id] || 0, hired = !!store.state.squad.mercs[id], need = hired ? X.rankCost(id, store.state.squad.mercs[id]) : X.hireCost(id);
+        return `<span class="blf" title="${esc(e?.name || id)}: ${have}${need ? ' / ' + need : ''} фрагм. ${hired ? 'до ранга' : 'до найма'}"><img src="${src('enemy-' + id + '.webp')}" alt=""><b>+${n}</b><small>${have}${need ? '/' + need : ''}</small></span>`; }).join('')}
+      ${rw.item ? (() => { const it = X.itemOf(rw.item.id), r = D.RARITY[rw.item.r] || D.RARITY[0]; return `<span class="bli" style="--rc:${r.color}"><img src="${src('item-' + rw.item.id + '.webp')}" alt=""><b>${esc(it.name)}</b><small>${rw.item.dup ? (rw.item.up ? 'улучшена: ' + esc(r.name.toLowerCase()) : 'повтор — уже есть') : esc(r.name.toLowerCase())}</small></span>`; })() : ''}</div>`;
+    const sub = F.result === 'win' ? (rw?.first ? `Этап «${esc(st.title)}» пройден!` : `Повтор этапа «${esc(st.title)}».`) : M.repeat ? 'Попытка повтора сгорела.' : S.left === 0 ? 'Попытки на новый этап на сегодня кончились. Завтра будут новые — а пока прокачай героя, найми бойца или поменяй расстановку.' : 'Попытка сгорела. Прокачай героя, найми бойца или поменяй расстановку.';
+    const again = S.ok ? `<button type="button" class="btn${F.result === 'win' ? '' : ' ok'}" data-act="bstage" data-v="${st.id}">${S.repeat ? `Ещё раз · ${S.left} из ${D.CAMPAIGN.TRIES}` : S.left !== null ? `Ещё раз · ${S.left} из ${D.CAMPAIGN.FIRST}` : 'Ещё раз'}</button>` : '';
+    return `<div class="bres ${F.result}"><div class="bresc"><b>${res[0]}</b><span>${sub}</span>${loot}<div class="bresb">${again}<button type="button" class="btn${F.result === 'win' ? ' ok' : ''}" data-act="bexit">К главе</button></div></div></div>`;
   }
-
-  /* значок автобоя: два треугольника (своей картинки нет) */
-  const AUTO = '<svg class="bauto" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l8 7-8 7zM12 5l8 7-8 7z" fill="currentColor"/></svg>';
-  /* круглая кнопка действия: картинка, подпись; у способности — кольцо ярости */
-  const round = (act, v, img, label, { on, dis, ring, badge, title } = {}) => `<button type="button" class="bact${on ? ' on' : ''}${ring === 100 ? ' ready' : ''}" data-act="${act}"${v ? ` data-v="${v}"` : ''} ${dis ? 'disabled' : ''}${title ? ` title="${esc(title)}"` : ''}>
-    <span class="bring"${ring !== undefined ? ` style="--r:${ring}"` : ''}>${img.startsWith('<') ? img : `<img src="${src(img)}" alt="">`}${badge ? `<em>${badge}</em>` : ''}</span><small>${esc(label)}</small></button>`;
-
   function field(F, bg) {
-    const w = F.wait && !ui.bplay ? F.wait : null, mode = ui.bmode || 'hit';
-    const pick = !w ? [] : mode === 'skill' ? w.skillTargets : w.hit;
-    const cur = F.wait && F.units.find((u) => u.uid === F.wait.uid);
-    const order = (ui.bplay ? [] : F.queue).map((uid) => F.units.find((u) => u.uid === uid)).filter((u) => u && !u.dead).slice(0, 8);
-    const ab = cur && (D.ABILITIES[cur.ability] || D.ABILITIES[D.ABILITY_DEFAULT]);
-    const bonus = cur ? Math.floor(Math.max(0, cur.rage - B.RAGE.MAX) / 10) * B.RAGE.SKILL_BONUS : 0;
     const res = F.result && !ui.bplay ? { win: ['Победа', 'Все враги повержены.'], lose: ['Поражение', 'Отряд пал.'], retreat: ['Отступление', `Прошло ${B.ROUNDS} раундов — отряд отходит.`] }[F.result] : null;
-    const hint = ui.bplay ? '' : !w ? '' : mode === 'skill' ? (w.skillTargets.length ? `${esc(ab.text)} — выбери цель` : esc(ab.text)) : 'Выбери цель';
-    const top = `<div class="btop"><span class="bpill">Раунд <b>${F.round}</b>/${B.ROUNDS}</span>
-      <div class="border" aria-label="Очередь ходов">${order.map((u, i) => `<span class="bo s${u.side}${i === 0 && F.wait && F.wait.uid === u.uid ? ' on' : ''}" title="${esc(nameOf(u))}"><img src="${art(u)}" alt=""></span>`).join('')}</div>
+    const st = F.meta && X.campStage(F.meta.stage);
+    const top = `<div class="btop"><span class="bpill">Раунд <b>${ui.bshow ? ui.bshow.round : F.round}</b>/${B.ROUNDS}</span><span class="btitle">${esc(st ? `Этап ${st.n} · ${st.title}` : 'Тренировка')}</span>
       <button type="button" class="bexit" data-act="bexit" aria-label="Выйти из боя">✕</button></div>`;
-    /* низ всегда одной высоты (чтобы сцена не прыгала): во время показа хода кнопки и цели видны, но неактивны */
-    const ww = F.wait || { hit: [], skill: false, skillTargets: [] }, idle = !w;
-    const acts = `<div class="bacts${idle ? ' idle' : ''}">
-        ${round('bmode', 'hit', 'act-hit.webp', 'Удар', { on: !idle && mode === 'hit', dis: idle || !ww.hit.length })}
-        ${round(ww.skill && !ww.skillTargets.length ? 'bskill' : 'bmode', 'skill', 'act-power.webp', ab?.name || 'Способность', { on: !idle && mode === 'skill', dis: idle || !ww.skill, ring: Math.min(100, cur?.rage || 0), badge: bonus ? '+' + Math.round(bonus * 100) + '%' : '', title: ab?.text })}
-        ${round('bauto', '', AUTO, 'Автобой', { dis: idle })}</div>`;
-    const bot = `<div class="bbot">
-        <p class="bhint">${ui.bplay ? `<button type="button" class="bskip" data-act="bskip">Пропустить ▸▸</button>` : cur && w ? `<b class="s${cur.side}">${esc(nameOf(cur))}</b> · ${hint}` : '&nbsp;'}</p>
-        ${picker(F, pick)}${acts}</div>`;
-    const result = res ? `<div class="bres ${F.result}"><div class="bresc"><b>${res[0]}</b><span>${res[1]}</span><div class="bresb"><button type="button" class="btn ok" data-act="bagain">Ещё бой</button><button type="button" class="btn" data-act="bexit">Выйти</button></div></div></div>` : '';
+    const sp = speed();
+    const bot = `<div class="bbot">${ui.bplay ? `<div class="bplayctl"><button type="button" class="bspeed" data-act="bspeed" aria-label="Скорость показа: ×${sp}">×${sp}</button><button type="button" class="bskip" data-act="bskip">Пропустить ▸▸</button></div>` : ''}</div>`;
     return `<div class="bscreen${ui.bplay ? ' playing' : ''}" style="--fbg:url('${bg}')">${top}
-      <div class="bfield"><div class="bstage">${F.units.map((u) => unitHtml(F, u, pick)).join('')}</div><div class="bbanner" aria-live="polite"></div></div>
-      ${bot}${result}</div>`;
+      <div class="bfield"><div class="bstage">${F.units.map((u) => unitHtml(F, u)).join('')}</div><div class="bbanner" aria-live="polite"></div></div>
+      ${bot}${res ? resultHtml(F, res) : ''}</div>`;
   }
   app.field = field;
   /* пока идёт бой — страница под ним не прокручивается */
@@ -4382,29 +4709,36 @@ RITM.defineActions((ctx) => {
   app.afterRender = () => { before?.(); if (typeof document !== 'undefined' && document.body?.classList) document.body.classList.toggle('infight', !!ui.fight && ui.tab === 'trek'); };
   app.fieldPlace = place;
 
-  /* --- тренировочный бой (до похода — этап 9): отряд против трёх врагов главы 1, без наград --- */
+  const stop = () => { if (timer) clearTimeout(timer); timer = null; finish = null; ui.bplay = false; ui.bshow = null; };
+  /* награда этапа — один раз, как только известен итог */
+  function settle(F) {
+    if (!F || !F.result || !F.meta || F.meta.paid) return;
+    F.meta.paid = true; const r = store.actions.trekFinish(F.meta.stage, F.result); F.meta.reward = r.reward || null;
+  }
+  /* бой: считается целиком сразу, потом проигрывается */
+  function begin(setup, meta, title) { stop(); const F = X.fightRun(setup); if (meta) F.meta = meta; ui.fight = F; settle(F); play(F, title); }
+  /* тренировочный бой: отряд против трёх врагов главы 1 (×0,5 — как середина главы), без наград */
   function startTraining() {
     const s = store.state, ch = D.LANDS.find((l) => l.id === 'human').roster.chapters[0];
-    const foes = [{ ...X.fighterFoe(ch.common[0]), pos: 0 }, { ...X.fighterFoe(ch.common[3]), pos: 1 }, { ...X.fighterFoe(ch.common[2]), pos: 3 }];
-    ui.fight = X.fightStart({ allies: X.partyOf(s), foes, pet: X.fighterPet(s), seed: 1 + Math.floor(Math.random() * 2147483645) });
-    ui.bmode = 'hit'; ui.bshow = null; ui.bplay = false;
+    const weak = (id, pos) => { const f = X.fighterFoe(id); for (const k of ['strength', 'intelligence', 'agility', 'endurance']) f.st[k] = Math.round(f.st[k] * 0.5 * 10) / 10; return { ...f, pos }; };
+    begin({ allies: X.partyOf(s), foes: [weak(ch.common[0], 0), weak(ch.common[3], 1), weak(ch.common[2], 3)], pet: X.fighterPet(s), seed: 1 + Math.floor(Math.random() * 2147483645) }, null, 'Тренировка');
   }
-  const stop = () => { if (timer) clearTimeout(timer); timer = null; finish = null; ui.bplay = false; ui.bshow = null; };
+  /* этап похода: попытка повтора тратится сразу (действие trekStart) */
+  function startStage(id) {
+    const r = store.actions.trekStart(id); if (!r.ok) return say(r);
+    const st = X.campStage(id); begin(r.setup, { stage: id, repeat: r.repeat }, `Этап ${st.n} · ${st.title}`);
+  }
   app.startTraining = startTraining;
-  app.on('btrain', () => { startTraining(); app.render(); });
-  app.on('bagain', () => { stop(); startTraining(); app.render(); });
+  app.startStage = startStage;
+  app.on('bstage', (d) => startStage(d.v));
+  app.on('btrain', () => startTraining());
+  app.on('bagain', () => startTraining());
   app.on('bexit', () => { stop(); ui.fight = null; app.render(); });
   app.on('bskip', () => { if (finish) finish(); });
-  app.on('bmode', (d) => { ui.bmode = d.v; app.render(); });
-  const act = (kind, target) => {
-    const F = ui.fight; if (!F || ui.bplay) return;
-    const from = snap(F), res = X.fightAct(F, kind, target);
-    if (!res.ok) return say(res);
-    ui.bmode = 'hit'; play(F, from);
-  };
-  app.on('bpick', (d) => { const F = ui.fight; if (!F?.wait || ui.bplay) return; const list = (ui.bmode || 'hit') === 'skill' ? F.wait.skillTargets : F.wait.hit; if (list.includes(d.v)) act(ui.bmode || 'hit', d.v); });
-  app.on('bskill', () => act('skill'));
-  app.on('bauto', () => { const F = ui.fight; if (!F || ui.bplay) return; const from = snap(F); X.fightAuto(F); play(F, from); });
+  app.on('bspeed', () => {
+    const v = SPEEDS[(SPEEDS.indexOf(speed()) + 1) % SPEEDS.length]; ui.bspeed = v; try { localStorage.setItem('prime_bspeed', String(v)); } catch (e) { /* нет хранилища */ }
+    const b = typeof document !== 'undefined' && document.querySelector?.('.bspeed'); if (b) { b.textContent = '×' + v; b.setAttribute('aria-label', 'Скорость показа: ×' + v); } else app.render();
+  });
 })();
 </script>
 <script>/* js/ui/30-hud.js */
@@ -4720,6 +5054,7 @@ RITM.defineActions((ctx) => {
     const spec = [tile('critical', 'Крит. шанс', pctOf(c.chance), `база ${pctOf(D.CRIT_BASE_CHANCE)} + вещи и питомец`), tile('antiMagic', 'Сила крита', '×' + f2(X.round2(c.mult)), 'во сколько раз крит сильнее'),
       ...D.special.filter(([k]) => !['critical', 'antiMagic'].includes(k)).map(([k, l]) => tile(k, l, (k === 'dmgMod' && p[k] > 0 ? '+' : '') + f1(X.specialPct(k, p[k] || 0)) + '%', HINTS[k]))].join('');
     return `<div class="card hcombat"><h3>Характеристики в бою</h3><p class="sub">Итог с вещами, питомцем, расой и мастерством. Специальные за очки не качаются — их дают вещи и питомцы.</p>
+      ${s.talents.active ? `<p class="sub htal">В бою ещё действует ветка талантов «${esc(X.talentBranch(s.talents.active).name)}» (уровень ${X.talentLevel(s, s.talents.active)}) — её прибавки здесь не учтены. <button type="button" class="btn" data-act="tab" data-v="talents">Таланты →</button></p>` : ''}
       <h4>Основные</h4><div class="hcg">${main}</div><h4>Боевые</h4><div class="hcg fight">${fight}</div><h4>Специальные</h4><div class="hcg spec">${spec}</div></div>`;
   }
 
@@ -4733,10 +5068,53 @@ RITM.defineActions((ctx) => {
   app.screen({ id: 'hero', label: 'Герой', short: 'Герой', icon: '🛡️', render: hero, badge: () => (X.pending(store.state) || X.available(store.state) >= 1 ? 'dot' : 0) }); /* без числа: только точка, если есть что вложить или подтвердить */
   /* на вкладках раздела «Герой» боковая карточка не нужна: всё есть на странице */
   const before = app.afterRender;
-  app.afterRender = () => { before?.(); if (typeof document !== 'undefined' && document.body?.classList) document.body.classList.toggle('herosec', ui.tab === 'hero' || ui.tab === 'look'); };
+  app.afterRender = () => { before?.(); if (typeof document !== 'undefined' && document.body?.classList) document.body.classList.toggle('herosec', ui.tab === 'hero' || ui.tab === 'look' || ui.tab === 'talents'); };
   app.on('stat', (d) => say(store.actions.spend(d.stat, Number(d.d))));
   app.on('confirmstats', () => { if (armed('confirmstats')) say(store.actions.confirm()); });
   app.on('resetstats', () => { if (armed('resetstats')) say(store.actions.reset()); });
+})();
+</script>
+<script>/* js/ui/screens/25-talents.js */
+/* Герой → Таланты (этап 10): осколки от босса недели, три ветки по 7 уровней, ветка в бою, способность в бой, сброс 1-го и 15-го. */
+(function () {
+  'use strict';
+  const R = RITM, app = R.app;
+  const { D, X, store, ui, esc, say, armed } = app;
+  const word = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'осколок' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'осколка' : 'осколков');
+  const shard = '<i class="shard" aria-hidden="true"></i>';
+
+  function talents() {
+    const s = store.state, t = store.today(), free = X.shardsFree(s, t), earned = X.shardsEarned(s, t), act = s.talents.active;
+    const head = `<div class="card tlhead"><div><span class="hkick">Таланты героя</span><h2>Осколки</h2>
+        <p class="sub">Осколки дают боссы недели: повержен — <b>+${D.TALENT_SHARDS.win}</b>, потерял половину здоровья — <b>+${D.TALENT_SHARDS.half}</b>. Уровень N ветки стоит N осколков. В бою действует одна ветка — все её открытые уровни.</p></div>
+      <div class="tlshards"><span class="tlfree${free > 0 ? ' on' : ''}">${shard}<b>${Math.max(0, free)}</b></span><small>свободно · всего ${earned}</small>
+        ${X.canResetTalents(s, t) ? `<button type="button" class="btn" data-act="talreset">${ui.arm === 'talreset' ? 'Ещё раз: сбросить всё' : '↺ Бесплатный сброс'}</button>` : ''}</div></div>`;
+    /* в бой: ветка и способность */
+    const abOpt = (id, abId, lock) => { const A = D.ABILITIES[abId], on = (s.talents.ability || 'race') === id, open = !lock;
+      return `<button type="button" class="tlab${on ? ' on' : ''}${open ? '' : ' lock'}" data-act="talab" data-v="${id}" ${open ? '' : 'disabled'} aria-pressed="${on}"><b>${esc(A?.name || '')}</b><small>${open ? esc(A?.text || '') : lock}</small></button>`; };
+    const raceAb = D.ABILITIES['race:' + s.race] ? 'race:' + s.race : D.ABILITY_DEFAULT;
+    const abs = [abOpt('race', raceAb, ''), ...D.TALENTS.map((b) => { const L = X.talentLevel(s, b.id); return abOpt(b.id, 'tal:' + b.id + (L >= D.TALENT_MAX ? '+' : ''), L >= D.TALENT_ABILITY_AT ? '' : `${app.svgIc('lock')} уровень ${D.TALENT_ABILITY_AT} ветки «${esc(b.name)}»`); })].join('');
+    const fight = `<div class="card tlfight"><h3>В бою</h3>
+      <div class="tlrow"><span class="sub">Ветка</span><div class="tlseg">${D.TALENTS.map((b) => { const L = X.talentLevel(s, b.id); return `<button type="button" class="${act === b.id ? 'on' : ''}" data-act="talact" data-v="${b.id}" ${L ? '' : 'disabled'} aria-pressed="${act === b.id}">${esc(b.name)}<small>${L ? `уровень ${L}` : 'не открыта'}</small></button>`; }).join('')}</div></div>
+      <div class="tlrow"><span class="sub">Способность</span><div class="tlabs">${abs}</div></div></div>`;
+    /* ветки */
+    const branch = (b) => {
+      const L = X.talentLevel(s, b.id), cost = X.talentCost(s, b.id), can = cost !== null && free >= cost;
+      const rows = b.list.map(([name, text], i) => { const n = i + 1, open = n <= L, next = n === L + 1, ab = !!b.list[i][2].ability;
+        return `<li class="tll${open ? ' open' : ''}${next ? ' next' : ''}${ab ? ' ab' : ''}"><span class="tln">${open ? '✓' : n}</span><div><b>${esc(name)}${ab ? ' <em>способность</em>' : ''}</b><small>${esc(text)}</small>
+          ${next ? `<button type="button" class="btn${can ? ' ok' : ''}" data-act="talup" data-v="${b.id}" ${can ? '' : 'disabled'}>Открыть · ${cost} ${shard}</button>${can ? '' : `<span class="tlneed">не хватает ${cost - Math.max(0, free)} ${word(cost - Math.max(0, free))}</span>`}` : ''}</div></li>`; }).join('');
+      return `<div class="card tlb tl-${b.id}${act === b.id ? ' act' : ''}"><div class="tlbh"><div><b>${esc(b.name)}</b><small>${L} / ${D.TALENT_MAX}</small></div>${act === b.id ? '<span class="pill gold">в бою</span>' : L ? `<button type="button" class="btn" data-act="talact" data-v="${b.id}">В бой</button>` : ''}</div>
+        <span class="tlbar"><i style="transform:scaleX(${(L / D.TALENT_MAX).toFixed(3)})"></i></span><ol class="tllist">${rows}</ol></div>`;
+    };
+    return `<div class="stack">${head}${fight}<div class="tlbs">${D.TALENTS.map(branch).join('')}</div></div>`;
+  }
+
+  app.screen({ id: 'talents', label: 'Таланты', short: 'Таланты', icon: '✦', render: talents,
+    badge: () => { const s = store.state, f = X.shardsFree(s, store.today()); return D.TALENTS.some((b) => { const c = X.talentCost(s, b.id); return c !== null && f >= c; }) ? 'dot' : 0; } });
+  app.on('talup', (d) => say(store.actions.talentUp(d.v)));
+  app.on('talact', (d) => say(store.actions.talentActive(d.v)));
+  app.on('talab', (d) => { const r = store.actions.talentAbility(d.v); if (!r.ok) say(r); else app.render(); });
+  app.on('talreset', () => { if (armed('talreset')) say(store.actions.talentReset()); });
 })();
 </script>
 <script>/* js/ui/screens/27-look.js */
@@ -5012,26 +5390,40 @@ RITM.defineActions((ctx) => {
         <div class="mcfr">${bar(have, cost)}<small>${have}/${cost}</small></div>${can ? `<button type="button" class="btn ok" data-act="mhire" data-v="${id}">Нанять</button>` : ''}</div>`;
     };
     const land = (id) => D.LANDS.find((l) => l.id === X.mercEnemy(id).land);
-    return `<div class="card"><h3>Найм</h3><p class="sub">Побеждённый враг оставляет фрагменты: обычный 1–3, редкий и элитный 1–2, босс 1. Найм: обычный ${Q.HIRE.common}, редкий ${Q.HIRE.rare}, элитный ${Q.HIRE.elite}, босс ${Q.HIRE.boss} фрагментов; лишние поднимают ранг. Тень не нанять. Фрагменты начнут падать в походе.</p>
+    return `<div class="card"><h3>Найм</h3><p class="sub">Побеждённый враг оставляет фрагменты: обычный 1–3, редкий и элитный 1–2, босс 1. Найм: обычный ${Q.HIRE.common}, редкий ${Q.HIRE.rare}, элитный ${Q.HIRE.elite}, босс ${Q.HIRE.boss} фрагментов; лишние поднимают ранг. Тень не нанять. Фрагменты падают за победы на этапах похода.</p>
       ${Object.entries(byCh).map(([c, ids]) => { const ready = ids.filter((id) => (sq.frags[id] || 0) >= X.hireCost(id)).length;
         return `<details class="mch"${open[c] ? ' open' : ''}><summary data-act="sqch" data-v="${c}">Глава ${c}: ${esc(land(ids[0])?.chapters[c - 1]?.[0] || '')}${ready ? ` <span class="pill gold">можно нанять: ${ready}</span>` : ''}</summary><div class="rgrid">${ids.map(tile).join('')}</div></details>`; }).join('')}</div>`;
   }
 
   function squad() { const s = store.state; return `<div class="stack">${board(s)}${hired(s)}${recruit(s)}</div>`; }
 
-  /* --- поход --- */
-  const STAGES = [['Этап 1', 'Два на два', 'Герой и наёмник против двух обычных врагов.', 'node-fight'], ['Этап 2', 'Два на два', 'Ещё одна пара обычных врагов.', 'node-fight'],
-    ['Этап 3', 'Три врага', 'Полный строй противника.', 'node-fight'], ['Этап 4', 'Три врага', 'Сильнее и злее.', 'node-fight'], ['Этап 5', 'Страж заставы', 'Босс главы и два телохранителя.', 'node-elite']];
+  /* --- поход (этап 9): глава 1 мира людей — пять этапов по порядку, первая победа — золото и фрагменты, повтор — фрагменты --- */
+  const coin = '<i class="coin" aria-hidden="true"></i>';
+  const dateRu = (d) => new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long' }).format(X.parseKey(d));
   function trek() {
-    const s = store.state, land = D.LANDS.find((l) => l.id === 'human'), ch = land.roster.chapters[0], list = party(s);
-    const head = `<div class="thead" style="--ch:url('${src('ch-human-1.webp')}')"><div class="theadt"><span class="tkick">${esc(land.name)} · Глава 1</span><h2>${esc(land.chapters[0][0])}</h2><p>${esc(land.chapters[0][1])}</p></div></div>`;
+    const s = store.state, t = store.today(), land = D.LANDS.find((l) => l.id === 'human'), ch = land.roster.chapters[0], list = party(s);
+    const stages = X.campStages('human').filter((st) => st.ch === 1), done = stages.filter((st) => X.campDone(s, st.id)).length;
+    const head = `<div class="thead" style="--ch:url('${src('ch-human-1.webp')}')"><div class="theadt"><span class="tkick">${esc(land.name)} · Глава 1</span><h2>${esc(land.chapters[0][0])}</h2><p>${esc(land.chapters[0][1])}</p><span class="tprog"><span class="sqbar"><i style="transform:scaleX(${(done / stages.length).toFixed(3)})"></i></span><b>${done} / ${stages.length}</b></span></div></div>`;
     const team = `<div class="card tteam"><div class="ttop"><div><h3>Твой отряд</h3><small class="sub">Мощь ${list.reduce((a, u) => a + u.power, 0)}</small></div><button type="button" class="btn" data-act="tab" data-v="squad">Изменить</button></div>
       <div class="tfaces">${list.map((u) => `<span class="tface"><img src="${u.img}" alt=""${u.hero ? ' class="hero"' : ''}><small>${esc(u.name)}</small></span>`).join('')}</div>
-      <div class="ttrain"><img src="${src('node-fight.webp')}" alt=""><div><b>Тренировочный бой</b><small class="sub">Против трёх врагов главы. Без наград и последствий — попробовать ряды, ярость и способности.</small></div><button type="button" class="btn ok big" data-act="btrain">В бой</button></div></div>`;
-    const path = `<div class="card"><h3>Этапы главы <span class="sub">0 / 5</span></h3><ol class="tpath">${STAGES.map(([n, t, d, ic], i) => `<li class="tst${i === 4 ? ' boss' : ''}"><img src="${src(ic + '.webp')}" alt=""><div><small>${n}</small><b>${t}</b><span class="sub">${d}</span></div>${i === 4 ? `<img class="tboss" src="${face(ch.boss)}" alt="${esc(X.mercEnemy(ch.boss)?.name || '')}">` : ''}<span class="tlock">скоро</span></li>`).join('')}</ol>
-      <p class="sub">Этапы с наградами и фрагментами наёмников откроются в следующем обновлении похода.</p></div>`;
+      <div class="ttrain"><img src="${src('node-fight.webp')}" alt=""><div><b>Тренировочный бой</b><small class="sub">Без наград и без попыток — попробовать ряды, ярость и способности.</small></div><button type="button" class="btn big" data-act="btrain">Тренировка</button></div></div>`;
+    const stage = (st) => {
+      const S = X.campStatus(s, st.id, t), boss = st.boss, gold = X.campGold(s, st);
+      const faces = st.foes.map(([id, , lv]) => { const e = X.mercEnemy(id); return `<span class="tsf${e?.role === 'boss' ? ' boss' : ''}" title="${esc(e?.name || id)} · уровень ${lv}"><img src="${face(id)}" alt=""><em>${lv}</em></span>`; }).join('');
+      const set = boss ? D.sets[X.chapterSet(st.land, st.ch - 1)] : null;
+      const reward = S.done ? `Повтор: фрагменты врагов${boss ? ` · шанс вещи ${Math.round(D.CAMPAIGN.ITEM_REPEAT * 100)}%` : ''}` : `Первая победа: <b>+${gold}</b> ${coin} и фрагменты${boss && set ? ` · вещь «${esc(set.title)}»` : ''}`;
+      const btn = !S.open ? `<span class="tlock">${app.svgIc('lock')} после этапа ${st.n - 1}</span>`
+        : !S.done ? (S.ok ? `<button type="button" class="btn ok" data-act="bstage" data-v="${st.id}">В бой${S.left !== null ? ` · ${S.left} из ${D.CAMPAIGN.FIRST}` : ''}</button>` : `<span class="tlock why">${esc(S.why)}</span>`)
+        : S.ok ? `<button type="button" class="btn" data-act="bstage" data-v="${st.id}">Повтор · ${S.left} из ${D.CAMPAIGN.TRIES}</button>`
+        : `<span class="tlock why">${esc(S.why)}</span>`;
+      return `<li class="tst${boss ? ' boss' : ''}${S.done ? ' done' : ''}${S.open ? '' : ' lock'}"><img class="tsi" src="${src((boss ? 'node-elite' : 'node-fight') + '.webp')}" alt="">
+        <div class="tsb"><small>Этап ${st.n}${S.done ? ` · пройден ${dateRu(s.trek.done[st.id])}` : ''}</small><b>${esc(st.title)}</b><span class="sub">${esc(st.text)}${st.team < 3 ? ` Бьются ${st.team}: герой и первый наёмник отряда.` : ''}</span>${S.open && !S.done && list.length < (st.team || 3) ? `<span class="tshint">В отряде ${list.length} из ${st.team || 3} — найми бойца: фрагменты дают повторы пройденных этапов.</span>` : ''}
+          <div class="tsfaces">${faces}</div><span class="tsrw">${reward}</span></div><div class="tsbtn">${S.done ? '<span class="tdone" aria-label="Пройден">✓</span>' : ''}${btn}</div></li>`;
+    };
+    const path = `<div class="card"><h3>Этапы главы <span class="sub">${done} / ${stages.length}</span></h3><ol class="tpath">${stages.map(stage).join('')}</ol>
+      <p class="sub">${D.CAMPAIGN.FIRST ? `На новые этапы — ${D.CAMPAIGN.FIRST} попытки в день на все вместе.` : 'Попытки на первую победу не ограничены.'} Повторы — ${D.CAMPAIGN.TRIES} в день, когда день записан в «Деньгах»: за них падают фрагменты наёмников. Попытка тратится в начале боя.</p></div>`;
     const foes = [...ch.common.map((id) => [id, 'common']), ...ch.rare.map((id) => [id, 'rare']), [ch.elite, 'elite'], [ch.boss, 'boss']];
-    const enemies = `<div class="card"><h3>Враги главы</h3><div class="tfoes">${foes.map(([id, r]) => { const e = X.mercEnemy(id); return `<span class="tfoe"><img src="${face(id)}" alt=""><b>${esc(e?.name || id)}</b><span class="mcrole ${r}">${ROLE[r]}</span></span>`; }).join('')}</div></div>`;
+    const enemies = `<div class="card"><h3>Враги главы</h3><div class="tfoes">${foes.map(([id, r]) => { const e = X.mercEnemy(id); const ab = D.ABILITIES[e?.ability]; return `<span class="tfoe" title="${esc(ab ? ab.name + ': ' + ab.text : '')}"><img src="${face(id)}" alt=""><b>${esc(e?.name || id)}</b><span class="mcrole ${r}">${ROLE[r]}</span>${ab ? `<small>${esc(ab.name)}</small>` : ''}</span>`; }).join('')}</div></div>`;
     return `<div class="stack">${head}${team}${path}${enemies}</div>`;
   }
 
@@ -5137,7 +5529,7 @@ RITM.defineActions((ctx) => {
   const SECTIONS = [
     { label: 'Деньги', icon: '💶', art: 'tab-money.webp', tabs: [['money', 'Деньги']] },
     { label: 'Поход', icon: '🗺️', art: 'tab-trek.webp', tabs: [['trek', 'Поход'], ['squad', 'Отряд']] },
-    { label: 'Герой', icon: '🛡️', art: 'tab-hero.webp', tabs: [['hero', 'Прокачка'], ['look', 'Облик']] },
+    { label: 'Герой', icon: '🛡️', art: 'tab-hero.webp', tabs: [['hero', 'Прокачка'], ['talents', 'Таланты'], ['look', 'Облик']] },
     { label: 'Арсенал', icon: '🎒', art: 'tab-arsenal.webp', tabs: [['gear', 'Вещи'], ['forge', 'Кузница'], ['pets', 'Звери']] }
   ];
   const listed = SECTIONS.flatMap((x) => x.tabs.map(([id]) => id));
