@@ -348,6 +348,26 @@ body.infight{overflow:hidden}
 .bx b:nth-child(3){--dx:-900%;--dy:-500%}.bx b:nth-child(4){--dx:800%;--dy:-700%}.bx b:nth-child(5){--dx:-700%;--dy:600%}.bx b:nth-child(6){--dx:950%;--dy:400%}.bx b:nth-child(7){--dx:150%;--dy:-1000%}.bx b:nth-child(8){--dx:-200%;--dy:900%}
 .motion .bx b{animation:bxd calc(.5s / var(--sp,1)) ease-out calc(.06s / var(--sp,1)) forwards}
 @keyframes bxd{0%{transform:translate(0,0) scale(1.2);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.5);opacity:0}}
+/* знаменосец (17.12). «Знамя-рывок»: алый шлейф ткани от места ухода к месту появления (рваный хвост), красная дымка */
+.bpuff.red{background:radial-gradient(#ffc2aa99,#d0402a66 42%,#0000 70%)}
+.brib{position:absolute;translate:0 -50%;transform-origin:0 50%;pointer-events:none;z-index:57;opacity:0}
+.brib.banner{background:linear-gradient(90deg,#8c1c1600,#9e2218cc 18%,#c43424e6 62%,#e8664a 100%);clip-path:polygon(0 35%,5% 0,10% 38%,16% 6%,100% 18%,100% 82%,16% 94%,10% 62%,5% 100%,0 65%)}
+.motion .brib.banner{animation:brib calc(.62s / var(--sp,1)) ease-out forwards}
+@keyframes brib{0%{transform:scaleX(0);opacity:1}24%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+/* «Знамя сбора»: золотисто-зелёная светящаяся лента от знамени к союзнику, по ней бегут три искры */
+.brib.heal{border-radius:50%;background:linear-gradient(90deg,#7fe0a000,#a6f2bfcc 18%,#fff2b0ee 55%,#a6f2bfcc 85%,#7fe0a000);box-shadow:0 0 10px #a6f2bf99}
+.brib.heal i{position:absolute;top:50%;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(#fff,#fff6c0 40%,#fff6c000 70%);opacity:0}
+.motion .brib.heal{animation:bribh calc(.74s / var(--sp,1)) ease-out forwards}
+.motion .brib.heal i{animation:bribdot calc(.5s / var(--sp,1)) ease-in-out forwards}
+.motion .brib.heal i:nth-child(2){animation-delay:calc(.08s / var(--sp,1))}.motion .brib.heal i:nth-child(3){animation-delay:calc(.16s / var(--sp,1))}
+@keyframes bribh{0%{transform:scaleX(0);opacity:1}30%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes bribdot{0%{transform:translateX(0);opacity:1}100%{transform:translateX(var(--len));opacity:0}}
+/* клин: красная ударная волна от наконечника, раскрывается в цель и гаснет */
+.bwedge{position:absolute;left:50%;bottom:44%;width:78%;aspect-ratio:1;translate:-62% 50%;pointer-events:none;z-index:3;opacity:0}
+.bwedge.rl{translate:-38% 50%;scale:-1 1}
+.bwedge svg{display:block;width:100%;height:100%}
+.motion .bwedge{animation:bwedge calc(.5s / var(--sp,1)) ease-out forwards}
+@keyframes bwedge{0%{transform:scale(.35);opacity:1}35%{transform:translateX(8%) scale(1.05);opacity:1}100%{transform:translateX(16%) scale(1.3);opacity:0}}
 /* Отряд и поход (редизайн 16.12) */
 /* доска отряда: строй + выбранный/состав + запас */
 .sqtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.sqtop h2{margin:0}
@@ -3481,7 +3501,7 @@ RITM.definePet({
       for (let h = 0; h < (A.hits || 1); h++) for (const t of targets) if (!t.dead && !F.result) strike(F, u, t, { mult: A.mult, skill: true, ef: onTarget, bonus });
     } else for (const t of targets) applyFx(F, u, t, onTarget);
     const support = supportTarget(A) ? targets : [u];
-    for (const t of support) { if (A.heal || A.healAtk) { const v = heal(t, A.heal ? A.heal * t.max : A.healAtk * attackOf(u)); if (v) log(F, { t: 'heal', u: t.uid, v, hp: t.hp }); } if (A.shield) addFx(F, u, t, { k: 'shield', v: A.shield }); if (A.rage) gainRage(t, A.rage); }
+    for (const t of support) { if (A.heal || A.healAtk) { const v = heal(t, A.heal ? A.heal * t.max : A.healAtk * attackOf(u)); if (v) log(F, { t: 'heal', u: t.uid, v, hp: t.hp, a: u.uid }); } if (A.shield) addFx(F, u, t, { k: 'shield', v: A.shield }); if (A.rage) gainRage(t, A.rage); }
     applyFx(F, u, null, other);
     /* ярость после способности (таланты героя): себе и своим — сверх 100 можно */
     if (A.rageSelf && !u.dead) { gainRage(u, A.rageSelf); log(F, { t: 'rage', u: u.uid, v: A.rageSelf, r: u.rage }); }
@@ -4885,7 +4905,10 @@ RITM.defineActions((ctx) => {
   const SHOT = { archer: 'arrow' };
   /* свои эффекты (17.12; правило: редкий — свой телепорт и свой удар, элита — + своя способность, босс — + появление и аура):
      tp — вид телепорта (smoke — дымовая шашка: клубы тёмного дыма и две тени по пути), hit — эффект попадания (cross — крест кинжалов с брызгами) */
-  const STYLE = { smuggler: { tp: 'smoke', hit: 'cross' } };
+  const STYLE = { smuggler: { tp: 'smoke', hit: 'cross' }, bannerman: { tp: 'banner', hit: 'wedge', heal: 'link' } };
+  /* знаменосец: tp banner — «Знамя-рывок» (алый шлейф ткани по пути, красная дымка); hit wedge — красная ударная волна-клин от наконечника;
+     heal link — золотисто-зелёная лента от знамени к союзнику, которого лечит «Знамя сбора», по ней бегут искры */
+  const WEDGE = '<span class="bwedge" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M8 22L66 50 8 78 26 50z" fill="#c8321e" opacity=".9"/><path d="M34 30L84 50 34 70 48 50z" fill="#ff9a62"/><path d="M58 16A40 40 0 0 1 58 84" fill="none" stroke="#ffd7b8" stroke-width="5" stroke-linecap="round"/><path d="M70 26A30 30 0 0 1 70 74" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/></svg></span>';
   const XS = '<span class="bx" aria-hidden="true"><i class="s1"><u></u></i><i class="s2"><u></u></i><b></b><b></b><b></b><b></b><b></b><b></b></span>';
   const ARROW_G = '<path d="M26 12H113" stroke="#5e3f24" stroke-width="3.2" stroke-linecap="round"/><path d="M28 11.2H110" stroke="#a07a4e" stroke-width="1"/><path d="M8 12L19 3.5H33L27 12z" fill="#cdb98e"/><path d="M8 12L19 20.5H33L27 12z" fill="#ad9468"/><path d="M12 12H30" stroke="#7c6646" stroke-width="1"/><path d="M3 12H10" stroke="#3a2a1a" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="114.5" cy="12" rx="3.4" ry="5.2" fill="#5a1410" opacity=".85"/><path d="M114 12l6-7M114 12l7.5 1M114 12l5 7" stroke="#eadfcb" stroke-width="1.3" stroke-linecap="round"/>';
   const ARROW = { lr: `<svg viewBox="0 0 122 24" aria-hidden="true">${ARROW_G}</svg>`, rl: `<svg viewBox="0 0 122 24" aria-hidden="true"><g transform="translate(122 0) scale(-1 1)">${ARROW_G}</g></svg>` };
@@ -4925,9 +4948,9 @@ RITM.defineActions((ctx) => {
        Дымка на месте ухода и появления; во время визита боец поверх всех. Позиция — сдвигом (transform) поверх якоря .bu */
     const T = { out: 90, in: 90, pre: 110, imp: 190, hold: 300, tail: 90, pre2: 100 };
     const ms = (k, sp) => Math.round(T[k] / sp);
-    const puff = (el) => {
+    const puff = (el, tone) => {
       const st = stage(); if (!el || !st) return; const r = el.getBoundingClientRect(), q = st.getBoundingClientRect();
-      const p = document.createElement('span'); p.className = 'bpuff';
+      const p = document.createElement('span'); p.className = 'bpuff' + (tone ? ' ' + tone : '');
       p.style.cssText = `left:${(r.left + r.width / 2 - q.left).toFixed(1)}px;top:${(r.bottom - q.top).toFixed(1)}px;width:${(r.width * 0.9).toFixed(1)}px`;
       st.appendChild(p); setTimeout(() => p.remove(), Math.round(420 / speed()));
     };
@@ -4950,9 +4973,30 @@ RITM.defineActions((ctx) => {
       });
     };
     const blink = (el, sp, move, tp) => {
-      const cloud = tp === 'smoke' ? smoke : puff, from = tp === 'smoke' ? feetOf(el) : null;
+      const cloud = tp === 'smoke' ? smoke : tp === 'banner' ? (x) => puff(x, 'red') : puff;
+      const from = tp === 'smoke' ? feetOf(el) : tp === 'banner' ? chestOf(el, 0.55) : null;
       el.style.transition = `opacity ${ms('out', sp)}ms ease-in`; el.style.opacity = '0'; cloud(el);
-      later(() => { el.style.transition = 'none'; move(); void el.offsetWidth; el.style.transition = `opacity ${ms('in', sp)}ms ease-out`; el.style.opacity = '1'; cloud(el); if (from) ghosts(el, from, feetOf(el), sp); }, ms('out', sp));
+      later(() => {
+        el.style.transition = 'none'; move(); void el.offsetWidth; el.style.transition = `opacity ${ms('in', sp)}ms ease-out`; el.style.opacity = '1'; cloud(el);
+        if (tp === 'smoke') ghosts(el, from, feetOf(el), sp);
+        if (tp === 'banner') { const to = chestOf(el, 0.55); ribbon(from, to, 'banner', to.w * 0.3, sp); }
+      }, ms('out', sp));
+    };
+    /* лента между двумя точками сцены (шлейф знамени, лента лечения): растёт от начала к концу и гаснет */
+    const ribbon = (a, b, cls, w, sp) => {
+      const st = stage(); if (!st || !a || !b) return; const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy); if (len < 4) return;
+      const r = document.createElement('span'); r.className = 'brib ' + cls; r.innerHTML = cls === 'heal' ? '<i></i><i></i><i></i>' : '';
+      r.style.cssText = `left:${a.x.toFixed(1)}px;top:${a.y.toFixed(1)}px;width:${len.toFixed(1)}px;height:${w.toFixed(1)}px;rotate:${(Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1)}deg;--len:${len.toFixed(1)}px`;
+      st.appendChild(r); setTimeout(() => r.remove(), Math.round(760 / sp));
+    };
+    /* точка груди бойца на сцене: середина по ширине, половина роста фигуры над землёй */
+    const chestOf = (el, k = 0.5) => { const f = feetOf(el), fig = el.querySelector('.bfig'); const h = fig ? fig.getBoundingClientRect().height : f.w; return { x: f.x, y: f.y - h * k, w: f.w }; };
+    /* клин: красная ударная волна от наконечника в цель (со стороны атакующего) */
+    const wedgeAt = (tgt, from) => {
+      const fig = tgt?.querySelector('.bfig'); if (!fig) return;
+      fig.insertAdjacentHTML('beforeend', WEDGE); const x = fig.lastElementChild;
+      if (from && from.getBoundingClientRect().left > tgt.getBoundingClientRect().left) x.classList.add('rl');
+      setTimeout(() => x.remove(), Math.round(620 / speed()));
     };
     /* крест кинжалов: два росчерка крест-накрест (со стороны атакующего) и красные брызги */
     const crossAt = (tgt, from) => {
@@ -4998,7 +5042,12 @@ RITM.defineActions((ctx) => {
     const show = (e) => {
       const sp = speed(), gap = 460 / sp;
       if (e.t === 'dot') { setHp(e.u, e.hp); float(e.u, `−${f1(e.v)}`, 'dot', e.k); app.anim.play(unit(e.u), 'hurt', sp); return gap; }
-      if (['regen', 'heal', 'void'].includes(e.t)) { setHp(e.u, e.hp); float(e.u, '+' + f1(e.v), 'good'); return gap; }
+      if (['regen', 'heal', 'void'].includes(e.t)) {
+        setHp(e.u, e.hp); float(e.u, '+' + f1(e.v), 'good');
+        const hu = e.t === 'heal' && e.a && e.a !== e.u ? F.units.find((x) => x.uid === e.a) : null;
+        if (hu && STYLE[hu.id]?.heal === 'link') { const fu = unit(hu.uid), tu = unit(e.u); if (fu && tu) { const a = chestOf(fu, 0.9), b = chestOf(tu, 0.5); ribbon(a, b, 'heal', b.w * 0.16, sp); } }
+        return gap;
+      }
       if (e.t === 'ef') { const up = e.k === 'mod' ? e.v >= 0 : GOOD.includes(e.k); float(e.u, e.k === 'mod' ? modText({ s: e.s, v: e.v }) : EFN[e.k] || e.k, up ? 'buff' : 'debuff', e.k === 'mod' ? (e.v >= 0 ? '+' : '-') + e.s : e.k); setEf(e.u, e.l); return gap * 0.5; }
       if (e.t === 'efs') { setEf(e.u, e.l); return 0; }
       if (e.t === 'rage') { setRage(e.u, e.r); float(e.u, `+${e.v} ярости`, 'buff'); return gap * 0.5; }
@@ -5048,6 +5097,7 @@ RITM.defineActions((ctx) => {
             pulse(fig, 'bhit', 320 / sp); app.anim.play(tgt, 'hurt', sp);
             if (a && h.t === 'hit' && SHOT[a.id] === 'arrow') arrowIn(tgt, ael);
             if (a && h.t === 'hit' && sty.hit === 'cross') crossAt(tgt, ael);
+            if (a && h.t === 'hit' && sty.hit === 'wedge') wedgeAt(tgt, ael);
             if (tgt) { const sk = document.createElement('span'); sk.className = 'bspark' + (h.crit ? ' big' : ''); tgt.appendChild(sk); setTimeout(() => sk.remove(), 450); }
             if (h.crit) pulse(stage(), 'bshake', 320);
             if (h.assist) { setHp(h.assist.u, h.assist.hp); float(h.assist.u, '−' + f1(h.assist.v) + ' помощь', 'assist'); }
