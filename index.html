@@ -4710,7 +4710,7 @@ RITM.defineActions((ctx) => {
     const sp = speed();
     const bot = `<div class="bbot">${ui.bplay ? `<div class="bplayctl"><button type="button" class="bspeed" data-act="bspeed" aria-label="Скорость показа: ×${sp}">×${sp}</button><button type="button" class="bskip" data-act="bskip">Пропустить ▸▸</button></div>` : ''}</div>`;
     /* фон этапа: field-<id>.webp — широкий, field-<id>-tall.webp — для вертикального экрана (CSS берёт его при portrait); нет своего — заглушка */
-    const sid = F.meta && F.meta.stage, own = (f) => (sid && R.assets?.[f] ? src(f) : null);
+    const sid = (F.meta && F.meta.stage) || 'human-1-1' /* тренировка — враги главы 1, фон её первого этапа */, own = (f) => (sid && R.assets?.[f] ? src(f) : null);
     const wide = own(`field-${sid}.webp`) || bg, tall = own(`field-${sid}-tall.webp`);
     return `<div class="bscreen${ui.bplay ? ' playing' : ''}" style="--fbg:url('${wide}')${tall ? `;--fbgt:url('${tall}')` : ''}">${top}
       <div class="bfield"><div class="bstage">${F.units.map((u) => unitHtml(F, u)).join('')}</div><div class="bbanner" aria-live="polite"></div></div>
