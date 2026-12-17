@@ -4914,11 +4914,6 @@ RITM.defineActions((ctx) => {
     const i = pos % 3, back = pos >= 3, d = back ? 36 : 13;
     return { x: side === 'b' ? 50 + d : 50 - d, r: i - 1, y: 31 + i * 33 };
   }
-  const GOOD = ['regen', 'clarity', 'shield']; /* наложение — зелёной подписью */
-  const EFN = { shield: 'щит', burn: 'поджог', bleed: 'кровотечение', trauma: 'травма', poison: 'яд', freeze: 'заморозка', stun: 'оглушение', silence: 'молчание', betray: 'предательство', paralyze: 'паралич', disarm: 'разоружение', calm: 'покой', void: 'пустофикация', regen: 'регенерация', clarity: 'ясность', shield: 'щит', mod: 'бафф' };
-  /* баффы и дебаффы (эффект mod): подпись характеристики и величина */
-  const MODN = { atk: 'урон', def: 'защита', pdef: 'физ. защита', mdef: 'маг. защита', spd: 'скорость', heal: 'лечение', block: 'блок', counter: 'контратака', combo: 'комбо', dodge: 'уклон', critical: 'крит', accuracy: 'меткость', pierce: 'пробой', critRes: 'антикрит', assist: 'помощь', absorb: 'поглощение', dmgMod: 'мод. урона' };
-  const modText = (e) => `${MODN[e.s] || e.s} ${e.v > 0 ? '+' : '−'}${e.p !== undefined ? Math.round(Math.abs(e.p) * 100) : ['atk', 'def', 'pdef', 'mdef', 'spd', 'heal'].includes(e.s) ? Math.round(Math.abs(e.v) * 100) : Math.round(Math.abs(e.v) * (D.SPECIAL_PCT[e.s] || 0.001) * 100)}%${e.t ? ' · ' + e.t + ' р.' : ''}`;
   const WHY = { stun: 'оглушён', freeze: 'заморожен', disarm: 'разоружён' };
   const heroArt = () => app.heroImg(X.heroStageIndex(X.powerRecord(store.state)), store.state.race);
   const art = (u) => (u.kind === 'hero' ? heroArt() : src('enemy-' + u.id + '.webp'));
@@ -5135,7 +5130,7 @@ RITM.defineActions((ctx) => {
         if (hu && STYLE[hu.id]?.heal === 'link') { const fu = unit(hu.uid), tu = unit(e.u); if (fu && tu) { const a = chestOf(fu, 0.9), b = chestOf(tu, 0.5); ribbon(a, b, 'heal', b.w * 0.16, sp); } }
         return gap;
       }
-      if (e.t === 'ef') { const up = e.k === 'mod' ? e.v >= 0 : GOOD.includes(e.k); float(e.u, e.k === 'mod' ? modText({ s: e.s, v: e.v }) : EFN[e.k] || e.k, up ? 'buff' : 'debuff', e.k === 'mod' ? (e.v >= 0 ? '+' : '-') + e.s : e.k); setEf(e.u, e.l); return gap * 0.5; }
+      if (e.t === 'ef') { setEf(e.u, e.l); return gap * 0.3; } /* подписей эффектов нет (17.12): эффект виден значком за спиной */
       if (e.t === 'efs') { setEf(e.u, e.l); return 0; }
       if (e.t === 'rage') { setRage(e.u, e.r); float(e.u, `+${e.v} ярости`, 'buff'); return gap * 0.5; }
       if (e.t === 'last') { const u = F.units.find((x) => x.uid === e.u); banner(`${u ? nameOf(u) : ''}: последний удар`, u?.side); return gap * 0.6; }
@@ -5194,10 +5189,10 @@ RITM.defineActions((ctx) => {
           }, imp);
           if (h.t === 'hit') later(() => { setRage(h.a, h.ra); setRage(h.d, h.rd); }, imp);
         }
-        /* наложенные эффекты — следом за попаданием, по очереди (подписи не наезжают), падения — после них */
-        let k = 0;
-        for (const x of extra) later(() => show(x), x.t === 'die' ? imp + ms('hold', sp) * 0.5 : imp + Math.round((140 + 160 * k++) / sp));
-        const more = Math.round(160 * Math.max(0, k - 1) / sp);
+        /* наложенные эффекты — следом за попаданием: значки выскакивают по очереди (через 60 мс), подпись «иммунитет» — с запасом, чтобы не наезжала; падения — после них */
+        let off = 140, last = 140;
+        for (const x of extra) { if (x.t === 'die') { later(() => show(x), imp + ms('hold', sp) * 0.5); continue; } const at = off; last = at; later(() => show(x), imp + Math.round(at / sp)); off += x.t === 'immune' ? 160 : 60; }
+        const more = Math.round((last - 140) / sp);
         if (a && kind === 'ability') { later(() => pulse(ael?.querySelector('.bglow'), 'flash', Math.round(450 / sp)), imp); later(() => glowOff(a.uid), imp + ms('hold', sp) + more); }
         if (a && e.t === 'hit' && kind === 'ability' && sty.ab === 'bash') { later(() => coins(ael), imp); later(() => aegis(ael), imp + ms('hold', sp) + more + (melee ? ms('out', sp) + ms('in', sp) : 0)); }
         if (melee) later(() => back(ael, sp, sty.tp), imp + ms('hold', sp) + more);
