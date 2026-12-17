@@ -272,7 +272,7 @@ body.infight{overflow:hidden}
 .bspark.blk{left:82%;width:36%;background:radial-gradient(#fff 0,#cfe6ff 25%,#5aa8ff66 48%,#0000 70%)}
 .sb .bspark.blk{left:18%}
 /* телепорт ближнего боя (17.12): дымка на месте ухода и появления; на месте удара — короткий рывок на полшага */
-.bpuff{position:absolute;aspect-ratio:2/1;translate:-50% -60%;border-radius:50%;background:radial-gradient(#e4ecff99,#9fb6d855 42%,#0000 70%);pointer-events:none;z-index:59;opacity:0}
+.bpuff{position:absolute;aspect-ratio:2/1;translate:-50% -60%;border-radius:50%;background:radial-gradient(#e4ecff99,#9fb6d855 42%,#0000 70%);pointer-events:none;z-index:108;opacity:0}
 .motion .bpuff{animation:bpuff calc(.4s / var(--sp,1)) ease-out forwards}
 @keyframes bpuff{0%{transform:scale(.35);opacity:.95}100%{transform:scale(1.5,1.25);opacity:0}}
 .motion .bfig.bstrike{animation:bstrike calc(.3s / var(--sp,1)) ease-out}.motion .sb .bfig.bstrike{animation-name:bstrikeb}
@@ -325,13 +325,13 @@ body.infight{overflow:hidden}
 @keyframes barrowl{0%{transform:translateX(-45%);opacity:0}16%{transform:translateX(3%);opacity:1}30%{transform:rotate(6deg)}45%{transform:rotate(-4deg)}60%{transform:rotate(2.5deg)}78%{transform:rotate(-1deg)}100%{transform:none}}
 @keyframes barrowr{0%{transform:translateX(45%);opacity:0}16%{transform:translateX(-3%);opacity:1}30%{transform:rotate(-6deg)}45%{transform:rotate(4deg)}60%{transform:rotate(-2.5deg)}78%{transform:rotate(1deg)}100%{transform:none}}
 /* свои эффекты редких (17.12). Дымовая шашка: клубы тёмного дыма поверх бойца при уходе и появлении, две тени по пути */
-.bsmoke{position:absolute;aspect-ratio:1.4/1;translate:-50% -80%;pointer-events:none;z-index:61}
+.bsmoke{position:absolute;aspect-ratio:1.4/1;translate:-50% -80%;pointer-events:none;z-index:111}
 .bsmoke i{position:absolute;width:58%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#3b322cdd,#2a221e99 55%,#2a221e00);opacity:0}
 .bsmoke i:nth-child(1){left:22%;top:30%}.bsmoke i:nth-child(2){left:-2%;top:46%;width:48%}.bsmoke i:nth-child(3){left:52%;top:44%;width:50%}.bsmoke i:nth-child(4){left:14%;top:0;width:46%}.bsmoke i:nth-child(5){left:44%;top:8%;width:44%}
 .motion .bsmoke i{animation:bsmk calc(.62s / var(--sp,1)) ease-out forwards}
 .motion .bsmoke i:nth-child(2){animation-delay:calc(.04s / var(--sp,1))}.motion .bsmoke i:nth-child(3){animation-delay:calc(.06s / var(--sp,1))}.motion .bsmoke i:nth-child(4){animation-delay:calc(.09s / var(--sp,1))}.motion .bsmoke i:nth-child(5){animation-delay:calc(.12s / var(--sp,1))}
 @keyframes bsmk{0%{transform:scale(.3);opacity:0}25%{opacity:.95}100%{transform:translateY(-22%) scale(1.35);opacity:0}}
-.bghost{position:absolute;translate:-50% -100%;pointer-events:none;z-index:59;filter:brightness(.16) sepia(.6);opacity:0}
+.bghost{position:absolute;translate:-50% -100%;pointer-events:none;z-index:108;filter:brightness(.16) sepia(.6);opacity:0}
 .bghost.mir{scale:-1 1}
 .motion .bghost{animation:bghost calc(.46s / var(--sp,1)) ease-out forwards}
 @keyframes bghost{0%{opacity:.62;transform:scale(1)}100%{opacity:0;transform:scale(.94)}}
@@ -350,7 +350,7 @@ body.infight{overflow:hidden}
 @keyframes bxd{0%{transform:translate(0,0) scale(1.2);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.5);opacity:0}}
 /* знаменосец (17.12). «Знамя-рывок»: алый шлейф ткани от места ухода к месту появления (рваный хвост), красная дымка */
 .bpuff.red{background:radial-gradient(#ffc2aa99,#d0402a66 42%,#0000 70%)}
-.brib{position:absolute;translate:0 -50%;transform-origin:0 50%;pointer-events:none;z-index:57;opacity:0}
+.brib{position:absolute;translate:0 -50%;transform-origin:0 50%;pointer-events:none;z-index:108;opacity:0}
 .brib.banner{background:linear-gradient(90deg,#8c1c1600,#9e2218cc 18%,#c43424e6 62%,#e8664a 100%);clip-path:polygon(0 35%,5% 0,10% 38%,16% 6%,100% 18%,100% 82%,16% 94%,10% 62%,5% 100%,0 65%)}
 .motion .brib.banner{animation:brib calc(.62s / var(--sp,1)) ease-out forwards}
 @keyframes brib{0%{transform:scaleX(0);opacity:1}24%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
@@ -370,7 +370,7 @@ body.infight{overflow:hidden}
 @keyframes bwedge{0%{transform:scale(.35);opacity:1}35%{transform:translateX(8%) scale(1.05);opacity:1}100%{transform:translateX(16%) scale(1.3);opacity:0}}
 /* сержант (элита, 17.12). «Строевой рывок»: пыль на месте ухода и прихода, по пути три шеврона (как на его щите) вспыхивают по очереди */
 .bpuff.dust{background:radial-gradient(#e2cfae99,#8f714c66 42%,#0000 70%)}
-.bchev{position:absolute;aspect-ratio:1;translate:-50% -50%;pointer-events:none;z-index:58;opacity:0}
+.bchev{position:absolute;aspect-ratio:1;translate:-50% -50%;pointer-events:none;z-index:108;opacity:0}
 .bchev svg{display:block;width:100%;height:100%}
 .motion .bchev{animation:bchev calc(.5s / var(--sp,1)) ease-out forwards}
 @keyframes bchev{0%{transform:scale(.5);opacity:0}30%{transform:scale(1.05);opacity:1}100%{transform:translateX(40%) scale(1.15);opacity:0}}
@@ -393,7 +393,7 @@ body.infight{overflow:hidden}
 .bquake::after{content:'';position:absolute;inset:14%;border-radius:50%;border:2px solid #fff1c8;opacity:.8}
 .motion .bquake{animation:bquake calc(.56s / var(--sp,1)) ease-out forwards}
 @keyframes bquake{0%{transform:scale(.25);opacity:1}100%{transform:scale(1.2);opacity:0}}
-.bcoins{position:absolute;aspect-ratio:1;translate:-50% -50%;pointer-events:none;z-index:61}
+.bcoins{position:absolute;aspect-ratio:1;translate:-50% -50%;pointer-events:none;z-index:111}
 .bcoins.rl{scale:-1 1}
 .bcoins i,.bcoins u{position:absolute;inset:0}
 .bcoins i{opacity:0}
@@ -411,8 +411,10 @@ body.infight{overflow:hidden}
 .baegis svg{display:block;width:100%;height:100%}
 .motion .baegis{animation:baegis calc(.8s / var(--sp,1)) ease-out forwards}
 @keyframes baegis{0%{transform:scale(.55);opacity:0}22%{transform:scale(1.06);opacity:.95}60%{transform:scale(1);opacity:.85}100%{transform:translateY(-8%) scale(1.04);opacity:0}}
+/* глубина на сцене: ряды бойцов 41 / 74 / 107; телепортировавшийся боец — 110; шлейфы, дымка, шевроны — 108; дым и монеты — 111;
+   покадровые эффекты — 115, лев — 120, столб телепорта — 125, страж у цели во время льва — 130 */
 /* покадровые эффекты (17.12; страж): рамка кадра с лентой, кадр — сдвигом ленты; одноразовый держит последний кадр, цикл (аура) — по кругу */
-.bvx{position:absolute;overflow:hidden;pointer-events:none;z-index:62}
+.bvx{position:absolute;overflow:hidden;pointer-events:none;z-index:115}
 .bvx img{position:absolute;left:0;top:0;width:calc(var(--n) * 100%);height:100%;max-width:none;display:block}
 .bvx.mir{scale:-1 1}
 .bvx.baura{z-index:0}
@@ -4897,6 +4899,12 @@ RITM.defineActions((ctx) => {
     if (!(a[kind] > 1)) kind = 'attack'; if (!(a[kind] > 1)) return null;
     return Math.round(((a.hit?.[kind] || HIT[kind]) - 1) * ftOf(el, kind) / (sp || 1));
   }
+  /* сколько мс вид ещё идёт после кадра попадания (с ним самим) — чтобы доиграть замах до ухода */
+  function restMs(el, kind, sp) {
+    const a = regOf(el); if (!a) return null;
+    if (!(a[kind] > 1)) kind = 'attack'; if (!(a[kind] > 1)) return null;
+    return Math.round((a[kind] - (a.hit?.[kind] || HIT[kind]) + 1) * ftOf(el, kind) / (sp || 1));
+  }
   /* статичная фигура прячется, когда лента стойки загрузилась (иначе боец на миг пропал бы) */
   if (typeof document !== 'undefined' && document.addEventListener) {
     document.addEventListener('load', (e) => { const t = e.target; if (t && t.closest && t.closest('.bsw.idle')) t.closest('.bfig')?.classList.add('bsrdy'); }, true);
@@ -4911,7 +4919,7 @@ RITM.defineActions((ctx) => {
     'guardian-aura': { n: 8, w: 309, h: 261, ax: 0.495, ay: 0.704, ms: 120, loop: true },
     'guardian-tp': { n: 6, w: 244, h: 290, ax: 0.514, ay: 0.857, ms: 60 },
     'guardian-hit': { n: 6, w: 236, h: 239, ax: 0.465, ay: 0.504, ms: 55 },
-    'guardian-lion': { n: 10, w: 381, h: 379, ax: 0.496, ay: 0.894, ms: 70 },
+    'guardian-lion': { n: 10, w: 381, h: 379, ax: 0.496, ay: 0.894, ms: 110 },
   };
   /* разметка эффекта: рамка кадра с лентой внутри, точка привязки — в left/top вызывающего (style); rev — задом наперёд, mir — отражён */
   function vfx(id, { style = '', rev = false, mir = false, cls = '' } = {}) {
@@ -4925,7 +4933,7 @@ RITM.defineActions((ctx) => {
     if (kept[id] || !VFX[id] || !has(`vfx-${id}.webp`) || typeof Image === 'undefined') return;
     const i = new Image(); i.src = src(`vfx-${id}.webp`); if (i.decode) i.decode().catch(() => {}); kept[id] = i;
   }
-  app.anim = { ANIM, html, play, of, warm, hitMs, keyOf, VFX, vfx, preload };
+  app.anim = { ANIM, html, play, of, warm, hitMs, restMs, keyOf, VFX, vfx, preload };
 })();
 </script>
 <script>/* js/ui/24-field.js */
@@ -5057,13 +5065,13 @@ RITM.defineActions((ctx) => {
     /* покадровый эффект на сцене: точка привязки — в p (px сцены), ширина w; вернёт длительность, мс */
     const vfxAt = (id, p, w, o = {}) => {
       const st = stage(), v = app.anim.VFX[id]; if (!st || !v || !p) return 0;
-      const h = app.anim.vfx(id, { ...o, style: `left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;width:${w.toFixed(1)}px` }); if (!h) return 0;
+      const h = app.anim.vfx(id, { ...o, style: `left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;width:${w.toFixed(1)}px${o.z ? ';z-index:' + o.z : ''}` }); if (!h) return 0;
       st.insertAdjacentHTML('beforeend', h); const x = st.lastElementChild, ms = Math.round(v.n * v.ms / speed());
       setTimeout(() => x.remove(), ms + 60); return ms;
     };
     const figH = (el) => { const fig = el?.querySelector('.bfig'); return fig ? fig.getBoundingClientRect().height : el.getBoundingClientRect().width * 1.25; };
     /* столб света телепорта (свой эффект босса): у ног, выше бойца; уход — вперёд, появление — задом наперёд */
-    const pillar = (id) => (el, rev) => { const v = app.anim.VFX[id], f = feetOf(el), hh = figH(el) * 1.25; vfxAt(id, f, hh * v.w / v.h, { rev }); };
+    const pillar = (id) => (el, rev) => { const v = app.anim.VFX[id], f = feetOf(el), hh = figH(el) * 1.25; vfxAt(id, f, hh * v.w / v.h, { rev, z: 125 }); };
     const blink = (el, sp, move, tp) => {
       const cloud = app.anim.VFX[tp] ? pillar(tp) : tp === 'smoke' ? smoke : tp === 'banner' ? (x) => puff(x, 'red') : tp === 'chevron' ? (x) => puff(x, 'dust') : (x) => puff(x);
       const from = tp === 'smoke' ? feetOf(el) : tp === 'banner' ? chestOf(el, 0.55) : tp === 'chevron' ? chestOf(el, 0.4) : null;
@@ -5132,8 +5140,9 @@ RITM.defineActions((ctx) => {
       const r = fig.getBoundingClientRect(), q = st.getBoundingClientRect(), rl = !!from && from.getBoundingClientRect().left > tgt.getBoundingClientRect().left;
       vfxAt(id, { x: r.left - q.left + r.width * (rl ? 0.62 : 0.38), y: r.top - q.top + r.height * 0.48 }, r.width * 1.15, { mir: rl });
     };
-    /* «Карающий удар» стража: голова льва над целью (вдвое выше бойца), пасть — у груди цели */
-    const lionAt = (id, tgt) => { const v = app.anim.VFX[id]; if (!tgt || !v) return; const c = chestOf(tgt, 0.45), hh = figH(tgt) * 2; vfxAt(id, c, hh * v.w / v.h); };
+    /* «Карающий удар» стража: голова льва над целью (вдвое выше бойца), пасть — у груди цели; поверх всех бойцов, но под самим стражем */
+    const lionAt = (id, tgt) => { const v = app.anim.VFX[id]; if (!tgt || !v) return; const c = chestOf(tgt, 0.45), hh = figH(tgt) * 2; vfxAt(id, c, hh * v.w / v.h, { z: 120 }); };
+    const spark = (tgt, big) => { if (!tgt) return; const sk = document.createElement('span'); sk.className = 'bspark' + (big ? ' big' : ''); tgt.appendChild(sk); setTimeout(() => sk.remove(), 450); };
     /* крест кинжалов: два росчерка крест-накрест (со стороны атакующего) и красные брызги */
     const crossAt = (tgt, from) => {
       const fig = tgt?.querySelector('.bfig'); if (!fig) return;
@@ -5148,11 +5157,11 @@ RITM.defineActions((ctx) => {
       const my = rs.reduce((t, x) => t + x.bottom, 0) / rs.length, q = rs.reduce((b, x) => (Math.abs(x.bottom - my) < Math.abs(b.bottom - my) ? x : b));
       const qc = q.left + q.width / 2, rc = r.left + r.width / 2, dir = qc > rc ? -1 : 1;
       const dx = qc + dir * q.width * 0.62 - rc, dy = q.bottom - r.bottom + 2;
-      blink(el, sp, () => { el.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`; el.style.zIndex = '60'; el.classList.add('btp'); }, tp);
+      blink(el, sp, () => { el.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`; if (!el.classList.contains('btp')) el.dataset.z = el.style.zIndex; el.style.zIndex = '110'; el.classList.add('btp'); }, tp);
       return ms('out', sp) + ms('in', sp) + ms('pre', sp);
     };
     const back = (el, sp, tp) => {
-      if (!el) return; blink(el, sp, () => { el.style.transform = ''; el.style.zIndex = ''; el.classList.remove('btp'); }, tp);
+      if (!el) return; blink(el, sp, () => { el.style.transform = ''; el.style.zIndex = el.dataset.z || ''; el.classList.remove('btp'); }, tp); /* свой ряд — свой порядок по глубине */
       later(() => { el.style.transition = ''; el.style.opacity = ''; }, ms('out', sp) + ms('in', sp) + 30);
     };
     const arrowIn = (tgt, from) => {
@@ -5222,10 +5231,27 @@ RITM.defineActions((ctx) => {
         if (a) later(() => { if (!melee && e.t === 'hit' && !ael?.querySelector('.bspr')) pulse(ael?.querySelector('.bfig'), 'blunge', 360 / sp); if (melee) pulse(ael?.querySelector('.bfig'), 'bstrike', 300 / sp); app.anim.play(ael, kind, sp); }, t0);
         /* попадание — на третьем кадре удара (пик выпада), уклон — чуть раньше */
         const imp = a ? t0 + (app.anim.hitMs(ael, kind, sp) ?? ms('imp', sp)) : 0;
+        /* «Карающий удар» стража (17.12, по просьбе пользователя): лев появляется в момент удара мечом (после 5-го кадра способности),
+           страж доигрывает замах и возвращается на место; пасть (6-й кадр льва) захлопывается, когда он уже стоит у себя.
+           Урон — двумя тиками: четверть — от меча, три четверти — от укуса; эффекты и падение цели — после укуса */
+        const lion = !!(a && e.t === 'hit' && kind === 'ability' && sty.abv && app.anim.VFX[sty.abv]);
+        const L = lion ? app.anim.VFX[sty.abv].ms / sp : 0, bite = lion ? imp + Math.round(5 * L) : imp;
+        const away = lion && melee ? Math.min(imp + (app.anim.restMs(ael, kind, sp) ?? ms('hold', sp)), bite - ms('out', sp) - ms('in', sp) - Math.round(40 / sp)) : 0;
         for (const h of grp) {
           const tgt = unit(h.d), fig = tgt?.querySelector('.bfig');
           if (h.dodge) later(() => { float(h.d, 'Уклон', 'miss'); pulse(fig, 'bdodge', 420 / sp); }, Math.max(0, imp - Math.round(90 / sp)));
           else if (h.block) later(() => { float(h.d, 'Блок', 'block'); pulse(fig, 'bguard', 320 / sp); shield(tgt); }, imp);
+          else if (lion) later(() => {
+            const v = h.dmg, was = ui.bshow.hp[h.d] ?? h.hp, v1 = Math.round(v * 2.5) / 10;
+            setHp(h.d, Math.max(h.hp, was - (was - h.hp) * 0.25)); float(h.d, '−' + f1(v1), '');
+            pulse(fig, 'bhit', 320 / sp); app.anim.play(tgt, 'hurt', sp); spark(tgt, false);
+            if (h.assist) { setHp(h.assist.u, h.assist.hp); float(h.assist.u, '−' + f1(h.assist.v) + ' помощь', 'assist'); }
+            later(() => {
+              setHp(h.d, h.hp); float(h.d, (h.crit ? 'Крит ' : '') + '−' + f1(Math.round((v - v1) * 10) / 10), h.crit ? 'crit' : '');
+              pulse(fig, 'bhit', 320 / sp); app.anim.play(tgt, 'hurt', sp); spark(tgt, true); pulse(stage(), 'bshake', 320);
+              if (h.l) setEf(h.d, h.l);
+            }, bite - imp);
+          }, imp);
           else later(() => {
             const v = h.t === 'counter' ? h.v : h.dmg;
             setHp(h.d, h.hp);
@@ -5237,7 +5263,7 @@ RITM.defineActions((ctx) => {
             if (a && h.t === 'hit' && kind === 'ability' && sty.ab === 'bash') bashAt(tgt, ael);
             else if (a && h.t === 'hit' && sty.hit === 'slash') slashAt(tgt, ael);
             if (a && h.t === 'hit' && sty.hitv && !(kind === 'ability' && sty.abv)) hitvAt(sty.hitv, tgt, ael);
-            if (tgt) { const sk = document.createElement('span'); sk.className = 'bspark' + (h.crit ? ' big' : ''); tgt.appendChild(sk); setTimeout(() => sk.remove(), 450); }
+            spark(tgt, h.crit);
             if (h.crit) pulse(stage(), 'bshake', 320);
             if (h.assist) { setHp(h.assist.u, h.assist.hp); float(h.assist.u, '−' + f1(h.assist.v) + ' помощь', 'assist'); }
             if (h.l) setEf(h.d, h.l); /* лёд растаял от удара */
@@ -5246,17 +5272,14 @@ RITM.defineActions((ctx) => {
         }
         /* наложенные эффекты — следом за попаданием: значки выскакивают по очереди (через 60 мс), подпись «иммунитет» — с запасом, чтобы не наезжала; падения — после них */
         let off = 140, last = 140;
-        for (const x of extra) { if (x.t === 'die') { later(() => show(x), imp + ms('hold', sp) * 0.5); continue; } const at = off; last = at; later(() => show(x), imp + Math.round(at / sp)); off += x.t === 'immune' ? 160 : 60; }
+        for (const x of extra) { if (x.t === 'die') { later(() => show(x), bite + ms('hold', sp) * 0.5); continue; } const at = off; last = at; later(() => show(x), bite + Math.round(at / sp)); off += x.t === 'immune' ? 160 : 60; }
         const more = Math.round((last - 140) / sp);
-        if (a && kind === 'ability') { later(() => pulse(ael?.querySelector('.bglow'), 'flash', Math.round(450 / sp)), imp); later(() => glowOff(a.uid), imp + ms('hold', sp) + more); }
-        /* лев стража: пасть (6-й кадр эффекта) захлопывается ровно в момент удара */
-        if (a && e.t === 'hit' && kind === 'ability' && sty.abv && app.anim.VFX[sty.abv]) {
-          const lead = Math.round(5 * app.anim.VFX[sty.abv].ms / sp);
-          for (const d of [...new Set(grp.map((h) => h.d))]) later(() => lionAt(sty.abv, unit(d)), Math.max(0, imp - lead));
-        }
+        if (a && kind === 'ability') { later(() => pulse(ael?.querySelector('.bglow'), 'flash', Math.round(450 / sp)), imp); later(() => glowOff(a.uid), lion && away ? away : imp + ms('hold', sp) + more); }
+        /* лев стража — с момента удара мечом; страж, пока он у цели, — поверх льва */
+        if (lion) for (const d of [...new Set(grp.map((h) => h.d))]) later(() => { lionAt(sty.abv, unit(d)); if (melee && ael?.classList.contains('btp')) ael.style.zIndex = '130'; }, imp);
         if (a && e.t === 'hit' && kind === 'ability' && sty.ab === 'bash') { later(() => coins(ael), imp); later(() => aegis(ael), imp + ms('hold', sp) + more + (melee ? ms('out', sp) + ms('in', sp) : 0)); }
-        if (melee) later(() => back(ael, sp, sty.tp), imp + ms('hold', sp) + more);
-        wait = melee ? imp + ms('hold', sp) + more + ms('out', sp) + ms('in', sp) + ms('tail', sp) : a && e.t === 'hit' ? imp + ms('hold', sp) + more + ms('tail', sp) : gap + Math.round(70 * (grp.length - 1) / sp) + more;
+        if (melee) later(() => back(ael, sp, sty.tp), lion ? away : imp + ms('hold', sp) + more);
+        wait = lion ? bite + Math.max(Math.round(4 * L), ms('hold', sp) + more) + ms('tail', sp) : melee ? imp + ms('hold', sp) + more + ms('out', sp) + ms('in', sp) + ms('tail', sp) : a && e.t === 'hit' ? imp + ms('hold', sp) + more + ms('tail', sp) : gap + Math.round(70 * (grp.length - 1) / sp) + more;
       }
       else if (e.t === 'skill') { const u = F.units.find((x) => x.uid === e.u); actor(e.u); skilled = e.u; setRage(e.u, 0); banner(`${u ? nameOf(u) : ''}: ${D.ABILITIES[e.id]?.name || 'способность'}${e.bonus ? ` +${Math.round(e.bonus * 100)}%` : ''}`, u?.side); glowOthers(e.u); glowOn(e.u); later(() => glowOff(e.u), Math.round(3200 / speed())); wait = gap + 200 / speed(); }
       else wait = show(e);
