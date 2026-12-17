@@ -272,6 +272,14 @@ body.infight{overflow:hidden}
 @keyframes bshield{0%{transform:scale(.4,.75);opacity:0}18%{transform:scale(1.08,1.02);opacity:1}42%{transform:scale(1);opacity:1}100%{transform:scale(1.14,1.06);opacity:0}}
 .bspark.blk{left:82%;width:36%;background:radial-gradient(#fff 0,#cfe6ff 25%,#5aa8ff66 48%,#0000 70%)}
 .sb .bspark.blk{left:18%}
+/* телепорт ближнего боя (17.12): дымка на месте ухода и появления; на месте удара — короткий рывок на полшага */
+.bpuff{position:absolute;aspect-ratio:2/1;translate:-50% -60%;border-radius:50%;background:radial-gradient(#e4ecff99,#9fb6d855 42%,#0000 70%);pointer-events:none;z-index:59;opacity:0}
+.motion .bpuff{animation:bpuff calc(.4s / var(--sp,1)) ease-out forwards}
+@keyframes bpuff{0%{transform:scale(.35);opacity:.95}100%{transform:scale(1.5,1.25);opacity:0}}
+.motion .bfig.bstrike{animation:bstrike calc(.3s / var(--sp,1)) ease-out}.motion .sb .bfig.bstrike{animation-name:bstrikeb}
+@keyframes bstrike{45%{transform:translateX(9%)}}
+@keyframes bstrikeb{45%{transform:translateX(-9%)}}
+.bu.btp .bplate{opacity:0} /* у цели своя плашка — у пришедшего бойца её прячем, чтобы не наезжали */
 /* Отряд и поход (редизайн 16.12) */
 /* доска отряда: строй + выбранный/состав + запас */
 .sqtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.sqtop h2{margin:0}
@@ -4720,6 +4728,34 @@ RITM.defineActions((ctx) => {
       const k = document.createElement('span'); k.className = 'bspark blk'; el.appendChild(k);
       setTimeout(() => { s.remove(); k.remove(); }, Math.round(700 / speed()));
     };
+    /* телепорт бойца ближнего боя (17.12): исчез — возник вплотную к цели (со стороны атакующего, на её земле) — удар — исчез — вернулся.
+       Дымка на месте ухода и появления; во время визита боец поверх всех. Позиция — сдвигом (transform) поверх якоря .bu */
+    const T = { out: 90, in: 90, pre: 110, imp: 190, hold: 300, tail: 90, pre2: 100 };
+    const ms = (k, sp) => Math.round(T[k] / sp);
+    const puff = (el) => {
+      const st = stage(); if (!el || !st) return; const r = el.getBoundingClientRect(), q = st.getBoundingClientRect();
+      const p = document.createElement('span'); p.className = 'bpuff';
+      p.style.cssText = `left:${(r.left + r.width / 2 - q.left).toFixed(1)}px;top:${(r.bottom - q.top).toFixed(1)}px;width:${(r.width * 0.9).toFixed(1)}px`;
+      st.appendChild(p); setTimeout(() => p.remove(), Math.round(420 / speed()));
+    };
+    const blink = (el, sp, move) => {
+      el.style.transition = `opacity ${ms('out', sp)}ms ease-in`; el.style.opacity = '0'; puff(el);
+      later(() => { el.style.transition = 'none'; move(); void el.offsetWidth; el.style.transition = `opacity ${ms('in', sp)}ms ease-out`; el.style.opacity = '1'; puff(el); }, ms('out', sp));
+    };
+    /* к цели группы, что ближе к середине группы по высоте; вернёт, через сколько мс боец на месте и готов бить */
+    const teleport = (el, grp, sp) => {
+      const tg = grp.map((h) => unit(h.d)).filter(Boolean); if (!el || !tg.length) return 0;
+      const r = el.getBoundingClientRect(), rs = tg.map((x) => x.getBoundingClientRect());
+      const my = rs.reduce((t, x) => t + x.bottom, 0) / rs.length, q = rs.reduce((b, x) => (Math.abs(x.bottom - my) < Math.abs(b.bottom - my) ? x : b));
+      const qc = q.left + q.width / 2, rc = r.left + r.width / 2, dir = qc > rc ? -1 : 1;
+      const dx = qc + dir * q.width * 0.62 - rc, dy = q.bottom - r.bottom + 2;
+      blink(el, sp, () => { el.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`; el.style.zIndex = '60'; el.classList.add('btp'); });
+      return ms('out', sp) + ms('in', sp) + ms('pre', sp);
+    };
+    const back = (el, sp) => {
+      if (!el) return; blink(el, sp, () => { el.style.transform = ''; el.style.zIndex = ''; el.classList.remove('btp'); });
+      later(() => { el.style.transition = ''; el.style.opacity = ''; }, ms('out', sp) + ms('in', sp) + 30);
+    };
     let i = 0, skilled = null;
     const end = () => { clearTimeout(timer); timer = null; finish = null; cur = null; ui.bplay = false; ui.bshow = null; app.render(); };
     finish = end;
@@ -4734,16 +4770,16 @@ RITM.defineActions((ctx) => {
         /* удары одного бойца подряд (способность по ряду, питомец по всем) — один замах, попадания вместе */
         const sp = speed(), grp = [e];
         while (evs[i] && evs[i].t === e.t && (e.t === 'pet' || evs[i].a === e.a)) grp.push(evs[i++]);
-        const a = e.t === 'pet' ? null : F.units.find((x) => x.uid === e.a);
+        const a = e.t === 'pet' ? null : F.units.find((x) => x.uid === e.a), ael = a && unit(a.uid);
         if (e.t === 'pet') banner(`${F.pet?.name || 'Питомец'} атакует`, 'a');
-        if (a) {
-          const ael = unit(a.uid);
-          if (e.t === 'hit') { actor(a.uid); pulse(ael?.querySelector('.bfig'), 'blunge', 360 / sp); }
-          app.anim.play(ael, skilled === a.uid ? 'ability' : 'attack', sp);
-        }
-        skilled = null;
-        /* попадание — на пике выпада (третий кадр удара), уклон — чуть раньше */
-        const imp = a ? Math.round(180 / sp) : 0;
+        const kind = a && skilled === a.uid ? 'ability' : 'attack'; skilled = null;
+        /* ближний бой — телепорт к цели; дальний — короткая пауза и выстрел с места; ответный удар — сразу, с места */
+        const melee = !!(a && e.t === 'hit' && a.range !== 'far' && ael);
+        if (a && e.t === 'hit') actor(a.uid);
+        const t0 = melee ? teleport(ael, grp, sp) : a && e.t === 'hit' ? ms('pre2', sp) : 0;
+        if (a) later(() => { if (!melee && e.t === 'hit') pulse(ael?.querySelector('.bfig'), 'blunge', 360 / sp); if (melee) pulse(ael?.querySelector('.bfig'), 'bstrike', 300 / sp); app.anim.play(ael, kind, sp); }, t0);
+        /* попадание — на третьем кадре удара (пик выпада), уклон — чуть раньше */
+        const imp = a ? t0 + ms('imp', sp) : 0;
         for (const h of grp) {
           const tgt = unit(h.d), fig = tgt?.querySelector('.bfig');
           if (h.dodge) later(() => { float(h.d, 'Уклон', 'miss'); pulse(fig, 'bdodge', 420 / sp); }, Math.max(0, imp - Math.round(90 / sp)));
@@ -4759,7 +4795,8 @@ RITM.defineActions((ctx) => {
           }, imp);
           if (h.t === 'hit') later(() => { setRage(h.a, h.ra); setRage(h.d, h.rd); }, imp);
         }
-        wait = gap + Math.round(70 * (grp.length - 1) / sp);
+        if (melee) later(() => back(ael, sp), imp + ms('hold', sp));
+        wait = melee ? imp + ms('hold', sp) + ms('out', sp) + ms('in', sp) + ms('tail', sp) : a && e.t === 'hit' ? imp + ms('hold', sp) + ms('tail', sp) : gap + Math.round(70 * (grp.length - 1) / sp);
       } else if (e.t === 'dot') { setHp(e.u, e.hp); float(e.u, `${EF[e.k] || ''} −${f1(e.v)}`, 'dot'); app.anim.play(unit(e.u), 'hurt', speed()); }
       else if (['regen', 'heal', 'void'].includes(e.t)) { setHp(e.u, e.hp); float(e.u, '+' + f1(e.v), 'good'); }
       else if (e.t === 'skill') { const u = F.units.find((x) => x.uid === e.u); actor(e.u); skilled = e.u; setRage(e.u, 0); banner(`${u ? nameOf(u) : ''}: ${D.ABILITIES[e.id]?.name || 'способность'}${e.bonus ? ` +${Math.round(e.bonus * 100)}%` : ''}`, u?.side); pulse(unit(e.u), 'bcast', 600); wait = gap + 200 / speed(); }
