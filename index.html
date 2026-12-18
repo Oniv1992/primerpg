@@ -572,6 +572,46 @@ body.inpick{overflow:hidden}
   .lmpath.wide{display:none}.lmpath.tall{display:block}
   .lmn{left:var(--xp);top:var(--yp);width:84px}.lmn.boss{width:104px}
 }
+/* окно перед боем (18.12): строй отряда и строй врагов портретами (как во вкладке «Отряд»), подсказка с характеристиками и способностью */
+.pf{position:fixed;inset:0;z-index:970;display:flex;align-items:center;justify-content:center;padding:16px}
+.pfbg{position:absolute;inset:0;background:#000b}
+.pfpanel{position:relative;width:min(820px,100%);max-height:100%;overflow:visible;display:flex;flex-direction:column;gap:10px;padding:14px 18px 18px;border-radius:14px;border:2px solid #3a332e;background:linear-gradient(#1b1715,#120f0e);box-shadow:0 0 0 1px #000,inset 0 0 0 1px #ffffff0d,0 20px 60px #000c}
+.pfh{display:flex;align-items:center;gap:10px}.pfh>div{flex:1;display:grid}.pfh b{font-size:17px}.pfh small{color:var(--mute);font-size:13px}.pfh .bexit{position:static}
+.pfsides{display:flex;align-items:flex-start;justify-content:center;gap:14px}
+.pfside{display:grid;gap:6px;justify-items:center}.pfside h4{margin:0;font-size:14px}.pfside h4 span{margin-left:6px;font-weight:600;font-size:12px;color:var(--gold)}
+.pfside.b h4{color:#ffb0a2}
+.pfvs{align-self:center;font-weight:900;font-size:20px;letter-spacing:.06em;color:#cf9b48;text-shadow:0 2px 6px #000}
+.pfgrid{grid-template-columns:repeat(2,min(18vw,104px))}
+.pfslot{position:relative;min-width:0}
+.pfslot>.pcell{display:block;width:100%}
+.pcell.foe{border-color:#4a2a26}.pcell.r-rare{border-color:#2f5b86}.pcell.r-elite{border-color:#6f3c8c}.pcell.r-boss{border-color:#a8483b;box-shadow:inset 0 0 0 2px #000,0 0 0 1px #000,0 0 14px #a8483b88}
+.pfslot .pcell.foe img{transform:scaleX(-1)}
+.pfboss{position:absolute;right:3px;top:3px;padding:0 6px;border-radius:9px;background:#45100bee;border:1px solid #cf9b48aa;color:#ffd38a;font-style:normal;font-size:10px;font-weight:700;line-height:16px;text-transform:uppercase}
+.pfpet{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}.pfpet img{width:26px;height:26px;object-fit:contain}
+.pfhint{margin:0;font-size:12px;color:var(--mute);text-align:center}
+.pfnote{margin:0;font-size:13px;text-align:center}.pfnote.no{color:#ff9a8a}
+.pfb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.pfb .btn.big{min-width:180px}
+/* подсказка: на ПК — у бойца (к середине окна), на телефоне — внизу экрана */
+.pftip{display:none;position:absolute;z-index:5;top:0;width:280px;padding:10px 12px;border-radius:10px;border:1px solid #5a4a40;background:#15110fF7;box-shadow:0 10px 30px #000c;text-align:left;pointer-events:none}
+.pfside.a .pftip{left:calc(100% + 8px)}.pfside.b .pftip{right:calc(100% + 8px)}
+.pfslot.low .pftip{top:auto;bottom:0}
+@media(hover:hover){.pfslot:hover .pftip{display:block}}
+.pfslot.tipon .pftip{display:block}
+.pfth{display:grid;margin-bottom:6px}.pfth b{font-size:15px}.pfth small{font-size:12px;color:var(--mute)}
+.pftg{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-size:12px}.pftg span{display:flex;align-items:center;gap:5px;color:#d9cdbd}.pftg span b{margin-left:auto;color:var(--text)}.pftg .ic{width:14px;height:14px}
+.pfts{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:6px;font-size:12px;color:#d9cdbd}.pfts span{display:inline-flex;align-items:center;gap:4px}.pfts .ic{width:13px;height:13px}
+.pfta{margin-top:8px;padding-top:6px;border-top:1px solid #ffffff14}.pfta b{font-size:13px;color:var(--gold)}.pfta p{margin:2px 0 0;font-size:12px;line-height:1.35;color:#e2d6c5}
+@media(max-width:700px){
+  .pf{padding:0;align-items:stretch}
+  .pfpanel{border-radius:0;border:0;padding:12px 10px 16px;justify-content:center}
+  .pfsides{gap:6px}.pfvs{font-size:15px}
+  .pfgrid{grid-template-columns:repeat(2,min(19vw,84px));gap:6px;padding:7px}
+  .pfgrid .phead{font-size:9px}
+  .pfside .pftip,.pfside.a .pftip,.pfside.b .pftip,.pfslot.low .pftip{position:fixed;left:10px;right:10px;top:auto;bottom:12px;width:auto;pointer-events:auto}
+}
+.pfstars{display:grid;gap:2px;margin-top:6px;font-size:12px;color:#ffd38a}
+.pfstar{position:absolute;left:3px;bottom:17px;font-style:normal;font-size:11px;letter-spacing:-1px;color:#ffd38a;text-shadow:0 1px 2px #000,0 0 4px #000}
+.mcstar{display:block;color:#ffd38a;font-size:12px}
 /* Поход: полноэкранные окна (карта мира, карта главы, вылазка). Слой #trekLayer поверх игры (z 15; бой — 20, подсказки — 30).
    Движение (свечение текущей главы, пульс доступных узлов) — только под html.motion. */
 #trekLayer{position:fixed;inset:0;z-index:15}
@@ -865,6 +905,11 @@ body.insheet{overflow:hidden}
 .pcard .pchip{display:grid;gap:0;padding:6px 8px;border-radius:8px;background:var(--raise)}.pcard .pchip small{font-size:11px;color:var(--mute);line-height:1.2}.pcard .pchip b{font-size:17px;font-variant-numeric:tabular-nums}
 .pcard .prow{grid-template-columns:1fr 1fr}.pcard .prow small{font-size:11px}.pcard .prow b{font-size:18px}
 .mweek>.btn{width:calc(100% - 28px)!important}
+
+/* «−» у стартового баланса (17.12): в минусе — кредитка */
+.msign{min-width:48px;font-size:22px;font-weight:800;line-height:1;justify-content:center}.mset .msign{min-width:40px;font-size:18px}
+.chip.msign.on{background:#7a2a20;border-color:#d0695a;color:#fff}
+.msignhint{margin:-4px 0 8px;font-size:12px}
 /* Герой (редизайн 16.12): страница героя и облик. Боковая карточка на вкладках героя скрыта. */
 body.herosec .hud{display:none}
 @media(min-width:601px){body.herosec .app{grid-template-columns:minmax(0,1fr)}}
@@ -1545,17 +1590,6 @@ details.card>summary{cursor:pointer}
 
 /* Пергамент под подсказками «что сделать»: сильно притемнён, чтобы светлый текст читался. */
 .hintcard{background:linear-gradient(#2a211ad1,#2a211ae0),var(--tex-parch,none) 0 0/384px repeat,#2a211a}
-/* Этап 5 анимаций: «дыхание» бойцов. Только в полной графике (html.motion; в «Лёгкой графике» его нет)
-   и только transform. Герой нарисован отдельно от фона — дышит одна фигура, фон стоит.
-   У врагов фон впечатан в картинку, поэтому у них амплитуда вдвое меньше (около 0,4%), чтобы фон не «плавал».
-   Опора — низ картинки: ноги стоят на месте, поднимаются плечи. Маленькие портреты (шапка на телефоне, карточки) не дышат:
-   на 88 px движения не видно, а батарею оно тратит. */
-.motion .stage .hsprite img,.motion .portrait.big .hsprite img{transform-origin:50% 100%;animation:fx-breathe var(--fx-breathe) ease-in-out infinite}
-@media(min-width:601px){.motion .hud .portrait .hsprite img{transform-origin:50% 100%;animation:fx-breathe var(--fx-breathe) ease-in-out infinite}}
-.motion .foe .stage .actor>.body{transform-origin:50% 100%;animation:fx-breathe-foe calc(var(--fx-breathe) * 1.16) ease-in-out calc(var(--fx-breathe) * -.4) infinite}
-.motion .fighter.down .stage img{animation:none}
-@keyframes fx-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.003,1.008)}}
-@keyframes fx-breathe-foe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.0015,1.004)}}
 /* Этап 6 анимаций: ауры облика и свечение закалённых вещей.
    Движение — только под html.motion и только transform/opacity. В «Лёгкой графике» остаётся неподвижный цветной отсвет,
    частиц нет. Частица — это прозрачная колонна во всю высоту портрета (сдвиг на −100% = на всю высоту), точка рисуется её ::before. */
@@ -1718,12 +1752,12 @@ details.card>summary{cursor:pointer}
 
   // Враг новой системы (мир людей, 13.12): вместо stats — land, chapter, role, profile; характеристики считаются по уровню (rules/71-foes.js).
   /* этап 7: у врагов нет звёзд и прежней ярости; ability — id способности из D.ABILITIES (пишет пользователь), range — near | far */
-  R.defineEnemy = ({ stats, set, id, name, stage, gold, land, chapter, role, profile, title, ability, range }) => {
+  R.defineEnemy = ({ stats, set, id, name, stage, gold, land, chapter, role, profile, title, ability, range, stars }) => {
     if (R.data.enemies.some((e) => e.id === id)) throw new Error('Враг объявлен дважды: ' + id);
     let e;
     if (role) {
       const M = R.data.ENEMY_MODEL, P = M.PROFILES[profile]; if (!P) throw new Error('Нет профиля врага: ' + profile);
-      e = { id, name, title, land, chapter, role, profile, critChance: P[4]?.crit || 0, absorb: P[4]?.absorb || 0, ability: ability || null, range: range || null };
+      e = { id, name, title, land, chapter, role, profile, critChance: P[4]?.crit || 0, absorb: P[4]?.absorb || 0, ability: ability || null, range: range || null, ...(Array.isArray(stars) && stars.length ? { stars } : {}) }; /* stars — звёзды (18.12): особенности врага и его наёмника */
       const L = role === 'boss' ? chapter * 5 : role === 'shadow' ? 25 : (chapter - 1) * 5 + 1, S = M.BASE * M.GROW ** (L - 1), b = S * M.ROLE[role];
       Object.assign(e, { level: L, strength: Math.round(b * P[0]), intelligence: Math.round(b * P[1]), agility: Math.round(b * P[2]), endurance: Math.round(b * P[3]), charisma: Math.round(S * M.CHA), gold: Math.round(M.GOLD.BASE * M.GOLD.GROW ** (L - 1) * M.GOLD.ROLE[role]) });
     } else {
@@ -1760,7 +1794,7 @@ details.card>summary{cursor:pointer}
     LIMIT: { HP: 600, HIT: 100, HIT_BONUS: 50, HEAL: 50, HEAL_MAX: 100, EDIT_DAYS: 7, FIRST_WEEK: '2026-12-14',
       list: [{ id: 'eclipse', name: 'Повелитель затмения' }, { id: 'shade', name: 'Семиликий морок' }, { id: 'chrono', name: 'Пожиратель времени' }, { id: 'king', name: 'Король пепельного трона' }] },
     /* Очки за деньги (этап 4): см. rules/45-points.js. CHEST_GOLD — сундук за побеждённого босса недели (выдаётся один раз). */
-    POINTS: { DAY: 1, LIMIT_DAY: 1, BOSS: 5, SAVE_STEP: 0.05, SAVE_PTS: 2, RECORD: 3, RECORD_ABS: 1000, RECORD_REL: 0.005, CHEST_GOLD: 60 },
+    POINTS: { START: 10, /* стартовые очки (18.12): каждому игроку сразу — распределить на «Прокачке» */ DAY: 1, LIMIT_DAY: 1, BOSS: 5, SAVE_STEP: 0.05, SAVE_PTS: 2, RECORD: 3, RECORD_ABS: 1000, RECORD_REL: 0.005, CHEST_GOLD: 60 },
     /* Наёмники (этап 6): враг за героя. Характеристики — как у врага на его уровне; ранг r — +LEVELS_PER_RANK уровней за ступень (до MAX_RANK).
        HIRE — фрагментов на найм по роли; повысить ранг r → r+1 стоит HIRE × r. DROP — фрагментов за победу (min, max) — начислять будет бой (этапы 7–9).
        TEAM — сколько наёмников рядом с героем (поле 3 на 3). STARTER — наёмник, выданный сразу. */
@@ -1838,7 +1872,7 @@ details.card>summary{cursor:pointer}
         ['Отчаянный рывок II', 'Способность сильнее: как прежде и +25 ярости союзникам.', { ability: true }]] }
     ],
     /* Поход по главам (этап 9, решения 16.12). Этап: title, text, team — сколько бойцов игрока (герой + первые наёмники отряда), gold — золото за первую победу,
-       foes: [id врага, место 0–5, уровень]. Первая победа — золото и фрагменты; повтор (только при записанном в «Деньгах» дне, TRIES в день) — фрагменты.
+       foes: [id врага, место 0–5, уровень]. Первая победа — золото и фрагменты; повтор (только при записанном в «Деньгах» дне, TRIES в день) — фрагменты и REPEAT_GOLD золота первой победы.
        FIRST — попыток в день на ещё не пройденные этапы (все вместе; этап 10: без этого автобой позволял жать «Ещё раз», пока не повезёт, и темп не держался;
        0 — без ограничения). Попытка (и новая, и повтор) тратится в начале боя. Босс главы: первая победа — вещь его комплекта наверняка, повтор — с шансом ITEM_REPEAT.
        k — множитель основных характеристик врагов этапа. Темп (решение пользователя 13.12: мир ≈ 2 месяца, глава 1 ≈ неделя, «быстрый старт»):
@@ -1846,22 +1880,22 @@ details.card>summary{cursor:pointer}
        на 1-й, 2-й, 3-й, 4-й и 7-й день (80% игроков — Стража к 8-му); записывает всё — за ~6 дней; слабый (60% дней) — медиана 9, 80% — к 12-му.
        Главный порог главы — второй наёмник (этапы 3–5 — отряд из трёх): обычно на 3-й день, из фрагментов повторов. Первый бой выигрывается почти всегда.
        Золото растёт с харизмой (CHA_GOLD за очко) и чертой расы. */
-    CAMPAIGN: { TRIES: 3, FIRST: 12, /* FIRST — попыток на новые уровни в день на все вместе; темп главы (≈ неделя) — tools/sim11.js */ ITEM_REPEAT: 0.25, CHA_GOLD: 0.005,
+    CAMPAIGN: { TRIES: 12, FIRST: 12, REPEAT_GOLD: 0.5, /* 18.12: и новых, и повторов — по 12 в день; повтор даёт половину золота первой победы. FIRST — попыток на новые уровни в день на все вместе; темп главы (≈ неделя) — tools/sim11.js */ ITEM_REPEAT: 0.25, CHA_GOLD: 0.005,
       /* Этап — 8–13 уровней (решение 17.12): каждый уровень — бой с отрядом врагов, последний — босс этапа (главный враг этапа, первый в списке).
          lv — уровень врагов этапа; k — множитель их основных характеристик, растёт от k[0] на первом уровне до k[1] у босса;
          gold — [за уровень, за босса] (первая победа); levels — враги уровня (первый — главный: его фигура на карте), места — сами (ближний бой спереди, дальний сзади). */
       human: [[
-        { title: 'Брошенный пост', text: 'Дезертир и сторожевой пёс у пустой будки.', team: 2, lv: 1, k: [0.5, 0.78], gold: [6, 20], levels: [
+        { title: 'Брошенный пост', text: 'Дезертир и сторожевой пёс у пустой будки.', team: 2, lv: 1, k: [0.45, 0.85], gold: [6, 20], levels: [
           'deserter', 'watchdog', 'deserter watchdog', 'militia', 'watchdog watchdog', 'militia deserter', 'militia watchdog', 'deserter watchdog'] },
-        { title: 'Двор заставы', text: 'Ополченец грабит склад, лучник прикрывает с вышки.', team: 2, lv: 2, k: [0.7, 0.98], gold: [7, 25], levels: [
+        { title: 'Двор заставы', text: 'Ополченец грабит склад, лучник прикрывает с вышки.', team: 2, lv: 2, k: [0.7, 1.05], gold: [7, 25], levels: [
           'militia', 'archer', 'militia watchdog', 'archer deserter', 'deserter militia', 'watchdog archer', 'militia archer', 'deserter archer', 'militia archer'] },
-        { title: 'Казарма', text: 'Контрабандист привёл своих: трое против отряда.', team: 3, lv: 3, k: [0.47, 0.6], gold: [8, 35], levels: [
+        { title: 'Казарма', text: 'Контрабандист привёл своих: трое против отряда.', team: 3, lv: 3, k: [0.7, 0.92], gold: [8, 35], levels: [
           'deserter archer', 'smuggler', 'militia watchdog', 'smuggler archer', 'deserter militia watchdog', 'deserter archer archer', 'smuggler deserter',
           'militia smuggler archer', 'watchdog deserter archer', 'smuggler deserter archer'] },
-        { title: 'Стена', text: 'Сержант, продавший ворота, и знаменосец, который его лечит.', team: 3, lv: 4, k: [0.48, 0.64], gold: [9, 45], levels: [
+        { title: 'Стена', text: 'Сержант, продавший ворота, и знаменосец, который его лечит.', team: 3, lv: 4, k: [0.72, 0.95], gold: [9, 45], levels: [
           'militia archer', 'bannerman deserter', 'sergeant', 'militia bannerman watchdog', 'smuggler archer', 'sergeant militia', 'deserter bannerman archer',
           'sergeant watchdog', 'militia smuggler bannerman', 'sergeant deserter archer', 'sergeant militia bannerman'] },
-        { title: 'Страж заставы', text: 'Страж в тяжёлых латах и два телохранителя.', team: 3, lv: 5, k: [0.52, 0.7], gold: [10, 80], boss: true, levels: [
+        { title: 'Страж заставы', text: 'Страж в тяжёлых латах и два телохранителя.', team: 3, lv: 5, k: [0.78, 1.05], gold: [10, 80], boss: true, levels: [
           'deserter archer', 'bannerman militia', 'smuggler watchdog', 'sergeant archer', 'deserter militia archer', 'bannerman smuggler', 'sergeant deserter',
           'watchdog militia archer', 'sergeant bannerman', 'smuggler deserter archer', 'sergeant militia bannerman', 'sergeant smuggler archer', 'guardian deserter archer'] }
       ]] },
@@ -1878,8 +1912,6 @@ details.card>summary{cursor:pointer}
       lead: 300, hit: 620, note: 650, quiet: 160, self: 850, petIn: 380, petOut: 420, strike: 560, float: 1000, hpbar: 420, quake: 260,
       /* награды и ежедневное: party — лучи и искры, count — досчёт золота, bar — полоска серии/босса, flip — переворот вещи, evo — смена облика */
       party: 1100, count: 700, bar: 700, flip: 520, evo: 1400,
-      /* «дыхание» бойцов и портрета героя (этап 5): один вдох-выдох; враг дышит на 16% медленнее, чтобы не в такт с героем */
-      breathe: 3800,
       /* этап 6: aura — период частиц ауры (у светлячков ×1,5, у пламени ×0,45), от него же пульс (×0,75) и блик (×1,3) закалённых вещей */
       aura: 3600 },
     ABSORB_PER_POINT: 0.002, DMG_MOD_PER_POINT: 0.001,
@@ -2072,7 +2104,8 @@ RITM.defineEnemy({
 </script>
 <script>/* js/content/enemies/050-guardian.js */
 RITM.defineEnemy({
-  id: 'guardian', ability: 'bastion', name: 'Страж в тяжёлых латах', land: 'human', chapter: 1, role: 'boss', profile: 'guardian',
+  id: 'guardian', ability: 'bastion', name: 'Страж в тяжёлых латах', land: 'human', chapter: 1, role: 'boss',
+  stars: [{ text: 'Аура: пока жив — переднему ряду +15% защиты', aura: { k: 'def', v: 0.15, to: 'front' } }, { text: 'Блок +20%', add: { block: 200 } }], profile: 'guardian',
   title: 'стена в латах у брошенных ворот',
   set: {
     title: 'Комплект стража',
@@ -2233,17 +2266,20 @@ RITM.defineEnemy({
 </script>
 <script>/* js/content/enemies/205-smuggler.js */
 RITM.defineEnemy({
-  id: 'smuggler', ability: 'ambush', name: 'Контрабандист у ворот', land: 'human', chapter: 1, role: 'rare', profile: 'evasive',
+  id: 'smuggler', ability: 'ambush', name: 'Контрабандист у ворот', land: 'human', chapter: 1, role: 'rare',
+  stars: [{ text: 'Уклон +10%', add: { dodge: 100 } }], profile: 'evasive',
   title: 'провозит всё, что угодно, за монету'});
 </script>
 <script>/* js/content/enemies/206-bannerman.js */
 RITM.defineEnemy({
-  id: 'bannerman', ability: 'rally', name: 'Знаменосец-перебежчик', land: 'human', chapter: 1, role: 'rare', profile: 'steady',
+  id: 'bannerman', ability: 'rally', name: 'Знаменосец-перебежчик', land: 'human', chapter: 1, role: 'rare',
+  stars: [{ text: 'Аура: пока жив — союзникам +10% урона', aura: { k: 'dmg', v: 0.1, to: 'allies' } }], profile: 'steady',
   title: 'несёт чужое знамя у ворот'});
 </script>
 <script>/* js/content/enemies/207-sergeant.js */
 RITM.defineEnemy({
-  id: 'sergeant', ability: 'sellout', name: 'Сержант, продавший ворота', land: 'human', chapter: 1, role: 'elite', profile: 'armored',
+  id: 'sergeant', ability: 'sellout', name: 'Сержант, продавший ворота', land: 'human', chapter: 1, role: 'elite',
+  stars: [{ text: 'Блок +15%', add: { block: 150 } }], profile: 'armored',
   title: 'командир заставы, открывший ворота за плату'});
 </script>
 <script>/* js/content/enemies/211-pikeman.js */
@@ -2741,6 +2777,13 @@ RITM.definePet({
     const v = Math.round(Number(t) * 100);
     return v > 0 && v <= D.MONEY.MAX ? v : null;
   }
+  /* баланс счёта (стартовый): как сумма, но может быть нулём и меньше нуля — «−1 250», «-300,50» (живу за кредитку). Мусор, больше предела → null */
+  function parseSigned(text) {
+    const t = String(text ?? '').replace(/[\s €]/g, '').replace(',', '.').replace(/^[−–]/, '-');
+    if (!/^-?\d+(\.\d{0,2})?$/.test(t)) return null;
+    const v = Math.round(Number(t) * 100);
+    return Math.abs(v) <= D.MONEY.MAX ? v + 0 : null;
+  }
   /* курс: сколько единиц своей валюты в 1 € (до 4 знаков) */
   function parseRate(text) {
     const t = String(text ?? '').replace(/\s/g, '').replace(',', '.');
@@ -2792,7 +2835,7 @@ RITM.definePet({
   const catUsed = (m, id) => m.ops.some((o) => o.c === id);
   const accUsed = (m, id) => m.ops.some((o) => o.a === id || o.b === id);
 
-  Object.assign(X, { MONEY_TYPES: TYPES, parseSum, parseRate, toEur, ownCurrency: own, balances, moneyTotal: total, moneyCapital: capital, moneyMonth: month, moneyByCat: byCat, moneyDays: days, catOf, accOf, catUsed, accUsed });
+  Object.assign(X, { MONEY_TYPES: TYPES, parseSum, parseSigned, parseRate, toEur, ownCurrency: own, balances, moneyTotal: total, moneyCapital: capital, moneyMonth: month, moneyByCat: byCat, moneyDays: days, catOf, accOf, catUsed, accUsed });
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>/* js/rules/41-limit.js */
@@ -2946,7 +2989,7 @@ RITM.definePet({
       const v = upTo(X.shiftDay(w, 6)); if (v >= rec + step(rec)) { rec = v; records++; recWeeks.push(w); }
     }
     const nowInv = upTo(today);
-    const parts = { days: logged * P.DAY, limit: inLimit * P.LIMIT_DAY, boss: wins.length * P.BOSS, save: months.reduce((t, x) => t + x.pts, 0), records: records * P.RECORD };
+    const parts = { start: P.START || 0, days: logged * P.DAY, limit: inLimit * P.LIMIT_DAY, boss: wins.length * P.BOSS, save: months.reduce((t, x) => t + x.pts, 0), records: records * P.RECORD };
     const val = { logged, inLimit, wins, shards, months, current, records, recWeeks, record: rec, nextRecord: rec + step(rec), invested: nowInv, parts, total: Object.values(parts).reduce((a, b) => a + b, 0) };
     memo = { key, val };
     return val;
@@ -3257,14 +3300,25 @@ RITM.definePet({
     if (e.absorb) sp.absorb = (sp.absorb || 0) + e.absorb / D.ABSORB_PER_POINT;
     return { ...st, ...specials(sp) };
   }
+  /* звёзды врага (18.12, придумывает пользователь): add — прибавка специальных (очки, сверх потолков), aura — действует, пока боец жив:
+     { k: 'dmg' — урон, 'def' — физ. и маг. защита; v — доля; to: 'allies' — союзникам (не себе), 'front' — своему переднему ряду (и себе, если там) } */
+  function withStars(f, e) {
+    const stars = e.stars || []; if (!stars.length) return f;
+    for (const s of stars) for (const [k, v] of Object.entries(s.add || {})) f.st[k] = round1((f.st[k] || 0) + v);
+    const auras = stars.filter((s) => s.aura).map((s) => ({ ...s.aura }));
+    if (auras.length) f.auras = auras;
+    f.stars = stars.map((s) => s.text);
+    return f;
+  }
   function fighterFoe(id, level) {
     const e = D.enemies.find((x) => x.id === id); if (!e) return null;
     const at = e.role ? X.foeAt(e, level || e.level) : e;
-    return { kind: 'foe', id, name: e.name, role: e.role || null, level: at.level || null, range: e.range || 'near', ability: D.ABILITIES[e.ability] ? e.ability : D.ABILITY_DEFAULT, st: foeStats(at) };
+    return withStars({ kind: 'foe', id, name: e.name, role: e.role || null, level: at.level || null, range: e.range || 'near', ability: D.ABILITIES[e.ability] ? e.ability : D.ABILITY_DEFAULT, st: foeStats(at) }, e);
   }
+  /* наёмник — тот же враг: те же звёзды */
   function fighterMerc(id, rank) {
     const m = X.mercAt(id, rank); if (!m) return null;
-    return { kind: 'merc', id, name: m.name, role: m.role, level: m.level, rank, range: m.range || 'near', ability: D.ABILITIES[m.ability] ? m.ability : D.ABILITY_DEFAULT, st: foeStats(m) };
+    return withStars({ kind: 'merc', id, name: m.name, role: m.role, level: m.level, rank, range: m.range || 'near', ability: D.ABILITIES[m.ability] ? m.ability : D.ABILITY_DEFAULT, st: foeStats(m) }, D.enemies.find((x) => x.id === id) || {});
   }
   const fighterPet = (s) => { const p = X.petOf(s); return p ? { id: p.id, name: p.name, phys: p.physicalAttack || 0, mag: p.magicAttack || 0 } : null; };
   /* отряд игрока из сохранения: герой и наёмники отряда; места — s.squad.place (если задано) или по порядку */
@@ -3279,7 +3333,7 @@ RITM.definePet({
   /* ---------- состояние ---------- */
   function unitOf(f, side, i) {
     const st = { ...f.st }, max = Math.round(X.hpOf(st) * (1 + (f.tal?.hp || 0)));
-    return { uid: side + i, side, pos: f.pos, kind: f.kind, id: f.id, name: f.name, range: f.range, ability: f.ability, st, max, hp: f.hp !== undefined ? Math.min(max, Math.max(1, Math.round(f.hp))) : max, rage: f.rage !== undefined ? Math.max(0, Math.floor(f.rage)) : B().RAGE.START, shield: 0, ef: [], combo: false, immune: false, dead: false, ...(f.tal ? { tal: JSON.parse(JSON.stringify(f.tal)) } : {}) };
+    return { uid: side + i, side, pos: f.pos, kind: f.kind, id: f.id, name: f.name, range: f.range, ability: f.ability, ...(f.auras ? { auras: f.auras.map((x) => ({ ...x })) } : {}), st, max, hp: f.hp !== undefined ? Math.min(max, Math.max(1, Math.round(f.hp))) : max, rage: f.rage !== undefined ? Math.max(0, Math.floor(f.rage)) : B().RAGE.START, shield: 0, ef: [], combo: false, immune: false, dead: false, ...(f.tal ? { tal: JSON.parse(JSON.stringify(f.tal)) } : {}) };
   }
   /* setup: { allies: [боец с pos], foes: [боец с pos и, по желанию, hp], pet, seed, auto } */
   function fightStart(setup) {
@@ -3307,7 +3361,9 @@ RITM.definePet({
   const speed = (u) => u.st.agility * (1 + mods(u, 'spd'));
   const atkMul = (u) => Math.max(0, 1 + mods(u, 'atk'));
   const attackOf = (u) => Math.max(u.st.strength, u.st.intelligence) * atkMul(u);
-  const defOf = (u) => { const d = X.derive(u.st), m = mods(u, 'def'); const t = u.tal?.def || 0; return { ...d, physDef: d.physDef * Math.max(0, 1 + m + t + mods(u, 'pdef')), magDef: d.magDef * Math.max(0, 1 + m + t + mods(u, 'mdef')) }; };
+  /* ауры звёзд: сумма от живых бойцов своей стороны (позиции в бою не меняются) */
+  const auraOf = (F, u, k) => (F ? F.units.reduce((sum, w) => (w.side !== u.side || w.dead || !w.auras ? sum : w.auras.reduce((t2, a) => (a.k === k && (a.to === 'allies' ? w !== u : a.to === 'front' ? u.pos < 3 : true) ? t2 + a.v : t2), sum)), 0) : 0);
+  const defOf = (u, F) => { const d = X.derive(u.st), m = mods(u, 'def') + auraOf(F, u, 'def'); const t = u.tal?.def || 0; return { ...d, physDef: d.physDef * Math.max(0, 1 + m + t + mods(u, 'pdef')), magDef: d.magDef * Math.max(0, 1 + m + t + mods(u, 'mdef')) }; };
   const critChance = (att, def) => clamp(D.CRIT_BASE_CHANCE + pts(att, 'critical') * D.CRIT_CHANCE_PER_POINT - pct(def, 'critRes'), 0, 1);
   const critMult = (u) => 1 + D.CRIT_BASE_BONUS + Math.max(0, pts(u, 'antiMagic')) * D.CRIT_BONUS_PER_POINT;
   const absorbOf = (u) => clamp(pts(u, 'absorb') * D.ABSORB_PER_POINT, 0, 0.9);
@@ -3429,12 +3485,13 @@ RITM.definePet({
       ev.block = true; log(F, ev); gainRage(def, B().RAGE.BLOCK); if (!o.pet) gainRage(att, B().RAGE.HIT, true); ev.ra = att.rage; ev.rd = def.rage; applyFx(F, att, def, o.ef); return ev;
     }
     const crit = has(def, 'paralyze') || rnd(F) < critChance(att, def);
-    const dd = defOf(def);
+    const dd = defOf(def, F);
     let raw;
     if (o.pet) raw = o.pet.phys * X.pass(dd.physDef) + o.pet.mag * X.pass(dd.magDef);
     else { const phys = X.chooseAttackType(att.st, dd) === 'physical'; raw = (phys ? att.st.strength * (1 + (att.tal?.patk || 0)) : att.st.intelligence) * atkMul(att) * X.pass(phys ? dd.physDef : dd.magDef); }
     raw *= 1 + clamp((speed(att) - speed(def)) * B().AGI, -B().AGI_CAP, B().AGI_CAP);
     raw *= o.mult === undefined ? 1 : o.mult;
+    if (!o.pet) raw *= 1 + auraOf(F, att, 'dmg'); /* аура звезды (знаменосец): урон союзникам */
     raw *= Math.max(0, 1 - D.DAMAGE_SPREAD + rnd(F) * 2 * D.DAMAGE_SPREAD + pct(att, 'dmgMod') + (o.bonus || 0));
     if (crit) raw *= critMult(att);
     if (has(def, 'freeze')) { raw *= 1 + B().FREEZE; def.ef = def.ef.filter((f) => f.k !== 'freeze'); ev.thaw = true; ev.l = efSnap(def); }
@@ -3609,9 +3666,9 @@ RITM.definePet({
   /* средний урон удара без случайностей (для подсказки игроку) */
   function fightPreview(F, auid, duid) {
     const att = U(F, auid), def = U(F, duid); if (!att || !def) return 0;
-    const dd = defOf(def), phys = X.chooseAttackType(att.st, dd) === 'physical';
+    const dd = defOf(def, F), phys = X.chooseAttackType(att.st, dd) === 'physical';
     let raw = (phys ? att.st.strength * (1 + (att.tal?.patk || 0)) : att.st.intelligence) * atkMul(att) * X.pass(phys ? dd.physDef : dd.magDef);
-    raw *= (1 + clamp((speed(att) - speed(def)) * B().AGI, -B().AGI_CAP, B().AGI_CAP)) * (1 + pct(att, 'dmgMod')) * (1 - absorbOf(def));
+    raw *= (1 + clamp((speed(att) - speed(def)) * B().AGI, -B().AGI_CAP, B().AGI_CAP)) * (1 + pct(att, 'dmgMod')) * (1 + auraOf(F, att, 'dmg')) * (1 - absorbOf(def));
     return round1(raw);
   }
 
@@ -3622,7 +3679,7 @@ RITM.definePet({
 /* Поход по главам. Глава — 5 этапов (D.CAMPAIGN[мир][глава]), этап — 8–13 уровней (решение 17.12): каждый уровень — бой с отрядом врагов,
    последний уровень этапа — его босс (главный враг этапа). id этапа — «мир-глава-этап» (human-1-2), id уровня — «мир-глава-этап-уровень» (human-1-2-5).
    Открытие по порядку: уровень — после предыдущего, первый уровень этапа — после босса прошлого этапа. Первая победа — золото и фрагменты,
-   повтор пройденного уровня — фрагменты (только при записанном в «Деньгах» дне, D.CAMPAIGN.TRIES в день); на новые уровни — D.CAMPAIGN.FIRST попыток
+   повтор пройденного уровня — фрагменты и половина золота (D.CAMPAIGN.REPEAT_GOLD; только при записанном в «Деньгах» дне, D.CAMPAIGN.TRIES в день); на новые уровни — D.CAMPAIGN.FIRST попыток
    в день на все вместе (0 — без ограничения); босс главы (этап с boss) — вещь своего комплекта.
    Состояние: s.trek = { done: { id уровня: дата первой победы }, day, tries — повторов сегодня, first — попыток на новые уровни сегодня }. */
 (function (g) {
@@ -3684,10 +3741,12 @@ RITM.definePet({
     const cha = X.heroStats(s.stats, X.petOf(s), X.heroGear(s)).charisma || 0;
     return X.raceGold(s, Math.round(l.gold * (1 + cha * C().CHA_GOLD)));
   }
-  /* награда за победу (меняет s): золото (только первая), фрагменты за каждого врага, вещь босса главы */
+  /* награда за победу (меняет s): золото (повтор — половина), фрагменты за каждого врага, вещь босса главы */
   function campReward(s, id, rng = Math.random) {
     const l = campLevel(id), st = campStage(id), first = !campDone(s, id), out = { first, gold: 0, frags: [], item: null };
-    if (first) { out.gold = campGold(s, l); s.pets.gold += out.gold; s.pets.goldEarnedTotal = (s.pets.goldEarnedTotal || 0) + out.gold; }
+    /* золото: первая победа — целиком, повтор — доля REPEAT_GOLD (18.12: половина) */
+    out.gold = first ? campGold(s, l) : Math.round(campGold(s, l) * (C().REPEAT_GOLD || 0));
+    if (out.gold) { s.pets.gold += out.gold; s.pets.goldEarnedTotal = (s.pets.goldEarnedTotal || 0) + out.gold; }
     for (const [fid] of l.foes) if (X.hireable(fid)) { const n = X.fragDrop(fid, rng); if (n > 0) { s.squad.frags[fid] = (s.squad.frags[fid] || 0) + n; const f = out.frags.find((x) => x[0] === fid); if (f) f[1] += n; else out.frags.push([fid, n]); } }
     if (l.bossItem && (first || rng() < C().ITEM_REPEAT)) {
       const set = X.chapterSet(st.land, st.ch - 1), all = D.slots.map(([sl]) => set + '-' + sl), miss = all.filter((x) => !s.gear.owned.includes(x));
@@ -4089,7 +4148,7 @@ RITM.defineActions((ctx) => {
   const m = () => ctx.s.money;
   const name = (v) => (typeof v === 'string' ? v.trim().slice(0, M.NAME) : '');
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-  const fmt = (c) => (c / 100).toLocaleString('ru-RU', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
+  const fmt = (c) => (c < 0 ? '−' : '') + (Math.abs(c) / 100).toLocaleString('ru-RU', { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
   /* сумма из поля: в евро или в своей валюте (cur = 'own') → { s: евроценты, o?: исходная сумма } */
   function amount(text, cur) {
     const v = X.parseSum(text); if (v === null) return null;
@@ -4100,11 +4159,12 @@ RITM.defineActions((ctx) => {
   }
   const slug = (list, base) => { let i = 1; while (list.some((x) => x.id === base + i)) i++; return base + i; };
   return {
-    /* первый запуск: сколько сейчас на счетах (это не доход) и своя валюта */
+    /* первый запуск: сколько сейчас на счетах (это не доход) и своя валюта; «Деньги» могут быть в минусе (кредитка), капитал — нет */
     moneySetup({ cash, capital, code, rate } = {}) {
-      const mm = m(), c = (t) => (String(t ?? '').trim() === '' ? 0 : X.parseSum(t));
+      const mm = m(), c = (t) => (String(t ?? '').trim() === '' ? 0 : X.parseSigned(t));
       const a = c(cash), b = c(capital);
-      if (a === null || b === null) return no('Не получилось прочитать сумму. Пример: 1250 или 1 250,50.');
+      if (a === null || b === null) return no('Не получилось прочитать сумму. Пример: 1250, 1 250,50 или −300 (если в минусе).');
+      if (b < 0) return no('Капитал не может быть в минусе. Долг по карте укажи в «Деньгах» со знаком «−».');
       if (code !== undefined) { const r = this.moneyCurrency(code, rate); if (!r.ok) return r; }
       const own = X.ownCurrency(mm);
       const eur = (v) => (own ? X.toEur(v, mm.currency.rate) : v);
@@ -4161,9 +4221,11 @@ RITM.defineActions((ctx) => {
       return finish(ok(`Счёт «${n}» добавлен.`));
     },
     accountRename(id, nm) { const a = X.accOf(m(), id), n = name(nm); if (!a || !n) return no('Назови счёт.'); a.name = n; return finish(ok('')); },
+    /* стартовый баланс счёта: у «Денег» может быть меньше нуля (кредитка), у капитала — нет */
     accountStart(id, text) {
       const a = X.accOf(m(), id); if (!a) return no('Счёт не найден.');
-      const v = String(text ?? '').trim() === '' ? 0 : X.parseSum(text); if (v === null) return no('Не получилось прочитать сумму.');
+      const v = String(text ?? '').trim() === '' ? 0 : X.parseSigned(text); if (v === null) return no('Не получилось прочитать сумму.');
+      if (v < 0 && a.kind === 'capital') return no('Капитал не может быть в минусе — минус бывает только у счетов «Деньги».');
       a.start = v; return finish(ok(`Начальный баланс «${a.name}»: ${fmt(v)}.`));
     },
     accountDel(id) {
@@ -5417,7 +5479,8 @@ RITM.defineActions((ctx) => {
   function setup(m) {
     const cur = 'в евро или в своей валюте, если укажешь её ниже';
     return `<div class="card mny-setup"><h2>Начнём с баланса</h2><p class="sub">Сколько у тебя сейчас денег. Это стартовая точка, а не доход: очков за неё не будет.</p>
-      <label class="mlab">Деньги — карта и наличные <small>(${cur})</small><input class="inp" inputmode="decimal" autocomplete="off" data-mf="cash" value="${esc(ui.mset?.cash || '')}" placeholder="0"></label>
+      <label class="mlab">Деньги — карта и наличные <small>(${cur})</small><span class="mamt"><input class="inp" inputmode="decimal" autocomplete="off" data-mf="cash" value="${esc(ui.mset?.cash || '')}" placeholder="0"><button type="button" class="chip msign${/^[-−–]/.test(ui.mset?.cash || '') ? ' on' : ''}" data-act="msign" aria-pressed="${/^[-−–]/.test(ui.mset?.cash || '')}" title="В минусе — живу за кредитку" aria-label="В минусе">−</button></span></label>
+      <p class="sub msignhint">Живёшь в минус по кредитке? Введи сумму и нажми «−» — баланс «Денег» будет отрицательным.</p>
       <label class="mlab">Капитал — сбережения и вложения<input class="inp" inputmode="decimal" autocomplete="off" data-mf="capital" value="${esc(ui.mset?.capital || '')}" placeholder="0"></label>
       <details class="mcur"><summary>Считаю не в евро</summary>${curForm(m, 'set')}</details>
       <button class="btn ok big" data-act="msetup" style="width:100%;margin-top:12px">Готово</button></div>`;
@@ -5490,11 +5553,11 @@ RITM.defineActions((ctx) => {
   }
 
   function settings(m) {
-    const acc = m.accounts.map((a) => `<div class="mset"><input class="inp" autocomplete="off" maxlength="${D.MONEY.NAME}" data-ch="accname" data-id="${a.id}" value="${esc(a.name)}" aria-label="Название счёта"><label class="mlab sm">Старт, €<input class="inp" inputmode="decimal" autocomplete="off" data-ch="accstart" data-id="${a.id}" value="${a.start ? String(a.start / 100).replace('.', ',') : ''}" placeholder="0"></label><span class="pill">${a.kind === 'capital' ? 'капитал' : 'деньги'}</span>${X.accUsed(m, a.id) || m.accounts.length <= 1 ? '' : `<button type="button" class="mx" data-act="maccdel" data-v="${a.id}" aria-label="Удалить счёт">×</button>`}</div>`).join('');
+    const acc = m.accounts.map((a) => `<div class="mset"><input class="inp" autocomplete="off" maxlength="${D.MONEY.NAME}" data-ch="accname" data-id="${a.id}" value="${esc(a.name)}" aria-label="Название счёта"><label class="mlab sm">Старт, €<input class="inp" inputmode="decimal" autocomplete="off" data-ch="accstart" data-id="${a.id}" value="${a.start ? String(a.start / 100).replace('.', ',') : ''}" placeholder="0"></label>${a.kind === 'cash' ? `<button type="button" class="chip msign${a.start < 0 ? ' on' : ''}" data-act="maccsign" data-v="${a.id}" aria-pressed="${a.start < 0}" title="В минусе — кредитка" aria-label="В минусе">−</button>` : ''}<span class="pill">${a.kind === 'capital' ? 'капитал' : 'деньги'}</span>${X.accUsed(m, a.id) || m.accounts.length <= 1 ? '' : `<button type="button" class="mx" data-act="maccdel" data-v="${a.id}" aria-label="Удалить счёт">×</button>`}</div>`).join('');
     const catRow = (c) => `<div class="mset"><span class="mic" aria-hidden="true">${esc(c.icon)}</span><input class="inp" autocomplete="off" maxlength="${D.MONEY.NAME}" data-ch="catname" data-id="${c.id}" value="${esc(c.name)}" aria-label="Название категории">${c.kind === 'out' ? `<button type="button" class="chip lim${c.limit ? ' on' : ''}" data-act="mlim" data-v="${c.id}" aria-pressed="${c.limit}" title="Траты этой категории идут в недельный лимит">${c.limit ? 'в лимите' : 'вне лимита'}</button>` : ''}${X.catUsed(m, c.id) ? '' : `<button type="button" class="mx" data-act="mcatdel" data-v="${c.id}" aria-label="Удалить категорию">×</button>`}</div>`;
     return `<details class="card mcfg"${ui.mCfg ? ' open' : ''}><summary data-act="mcfg">Настройки денег</summary>
       <h3>Валюта</h3>${curForm(m)}
-      <h3>Счета</h3><p class="sub">«Капитал» — сбережения и вложения: от них считается рост капитала. Начальный баланс — в евро, это не доход.</p>${acc}
+      <h3>Счета</h3><p class="sub">«Капитал» — сбережения и вложения: от них считается рост капитала. Начальный баланс — в евро, это не доход. У счетов «Деньги» он может быть в минусе (кредитка) — кнопка «−».</p>${acc}
       <div class="mrow2"><input class="inp" autocomplete="off" maxlength="${D.MONEY.NAME}" data-mf="newacc" value="${esc(ui.mf?.newacc || '')}" placeholder="Новый счёт" aria-label="Название нового счёта"><span class="mchips">${pick('maccadd', 'cash', false, '+ деньги')}${pick('maccadd', 'capital', false, '+ капитал')}</span></div>
       <h3>Категории трат</h3><p class="sub">«В лимите» — мелкие повседневные траты (продукты, кафе). Обязательные крупные (аренда, кредит) — вне лимита. Сам лимит появится на этапе 3.</p>${m.cats.filter((c) => c.kind === 'out').map(catRow).join('')}
       <h3>Категории дохода</h3>${m.cats.filter((c) => c.kind === 'in').map(catRow).join('')}
@@ -5547,7 +5610,7 @@ RITM.defineActions((ctx) => {
     const pct = (r) => (r === null ? '—' : Math.round(r * 100) + '%');
     return `<div class="card pcard"><div class="ptop"><div><small class="sub">Очки заработано</small><b>${app.f1(pt.total)}</b></div><button type="button" class="btn${free >= 1 ? ' ok' : ''}" data-act="tab" data-v="hero">Свободно: ${app.f1(free)} →</button></div>
       <p class="ptoday${todayDone ? ' done' : ''}">${todayDone ? `✓ Сегодня день записан: +${P.DAY}` : `Запиши сегодня хоть что-нибудь или отметь «трат не было» — +${P.DAY}`}</p>
-      <div class="pchips">${part('Дни записаны', pt.parts.days)}${part('Дни в лимите', pt.parts.limit)}${part('Боссы', pt.parts.boss)}${part('Отложено', pt.parts.save)}${part('Рекорды капитала', pt.parts.records)}</div>
+      <div class="pchips">${part('Старт', pt.parts.start)}${part('Дни записаны', pt.parts.days)}${part('Дни в лимите', pt.parts.limit)}${part('Боссы', pt.parts.boss)}${part('Отложено', pt.parts.save)}${part('Рекорды капитала', pt.parts.records)}</div>
       <div class="prow"><div><small>Этот месяц: отложено</small><b class="${cur.saved < 0 ? 'neg' : ''}">${pct(cur.rate)}</b><small>${cur.inc > 0 ? `если так и закончится — +${proj} очк.` : 'дохода в этом месяце пока нет'}</small></div>
         <div><small>Прошлый месяц</small><b>${last ? pct(last.rate) : '—'}</b><small>${last ? `+${last.pts} очк.` : 'ещё не было'}</small></div>
         <div><small>Вложенный капитал</small><b>${eur(pt.invested)}</b><small>без переоценки</small></div>
@@ -5580,6 +5643,9 @@ RITM.defineActions((ctx) => {
   app.on('mfc', (d) => { ui.mf.c = d.v; app.render(); });
   app.on('mfa', (d) => { const [k, id] = d.v.split(':'); ui.mf[k] = id; app.render(); });
   app.on('mfcur', () => { ui.mf.cur = ui.mf.cur === 'eur' ? 'own' : 'eur'; app.render(); });
+  /* «−» у стартового баланса: в минусе (живу за кредитку). На телефоне в цифровой клавиатуре минуса нет — поэтому кнопка */
+  app.on('msign', () => { const s = ui.mset || (ui.mset = {}), v = String(s.cash || '').trim(); s.cash = /^[-−–]/.test(v) ? v.replace(/^[-−–]\s*/, '') : '−' + v; app.render(); });
+  app.on('maccsign', (d) => { const a = X.accOf(store.state.money, d.v); if (!a) return; if (!a.start) return say({ ok: false, msg: 'Сначала введи стартовый баланс, потом нажми «−».' }); say(store.actions.accountStart(a.id, String(-a.start / 100))); });
   app.on('madd', () => {
     const res = store.actions.moneyAdd(f());
     if (res.ok) { ui.mf.sum = ''; ui.mf.n = ''; ui.mOpen = false; }
@@ -5981,7 +6047,7 @@ RITM.defineActions((ctx) => {
       const r = sq.mercs[id], m = X.mercAt(id, r), cost = X.rankCost(id, r), have = sq.frags[id] || 0, inTeam = sq.team.includes(id), up = cost !== null && have >= cost;
       return `<article class="mc${inTeam ? ' on' : ''}"><div class="mcpic"><img src="${face(id)}" alt=""><em class="mcrk">ранг ${r}</em>${inTeam ? '<em class="mcin">в отряде</em>' : ''}</div>
         <div class="mcbody"><b>${esc(m.name)}</b><small><span class="mcrole ${m.role}">${ROLE[m.role]}</span> · мощь ${X.mercPower(id, r)} · ${rng(m.range)}</small>
-          <div class="chips mcst">${dchips(X.derive(m))}</div>
+          <div class="chips mcst">${dchips(X.derive(m))}</div>${(X.mercEnemy(id).stars || []).map((x) => `<small class="mcstar">★ ${esc(x.text)}</small>`).join('')}
           ${cost === null ? '<small class="sub">Предельный ранг</small>' : `<div class="mcfr">${bar(have, cost)}<small>${have}/${cost} фрагм. до ранга ${r + 1}</small></div>`}
           <div class="mcb">${up ? `<button type="button" class="btn ok" data-act="mrank" data-v="${id}">Ранг ${r + 1}</button>` : ''}<button type="button" class="btn" data-act="mteam" data-v="${id}" ${!inTeam && sq.team.length >= Q.TEAM ? 'disabled title="Отряд полон"' : ''}>${inTeam ? 'В запас' : 'В отряд'}</button></div></div></article>`;
     };
@@ -6014,7 +6080,7 @@ RITM.defineActions((ctx) => {
     const team = `<div class="card tteam"><div class="ttop"><div><h3>Твой отряд</h3><small class="sub">Мощь ${list.reduce((a, u) => a + u.power, 0)}</small></div><button type="button" class="btn" data-act="tab" data-v="squad">Изменить</button></div>
       <div class="tfaces">${list.map((u) => `<span class="tface"><img src="${u.img}" alt=""${u.hero ? ' class="hero"' : ''}><small>${esc(u.name)}</small></span>`).join('')}</div>
       <div class="ttrain"><img src="${src('node-fight.webp')}" alt=""><div><b>Тренировочный бой</b><small class="sub">Без наград и без попыток — попробовать ряды, ярость и способности.</small></div><button type="button" class="btn big" data-act="btrain">Тренировка</button></div></div>`;
-    return `<div class="stack">${head}${team}</div>${ui.tstage ? levelMap(ui.tstage) : ui.tchap ? stagePick(ui.tchap) : ui.tpick ? chapterPick() : ''}`;
+    return `<div class="stack">${head}${team}</div>${ui.tstage ? levelMap(ui.tstage) + (ui.pf ? prefight(ui.pf) : '') : ui.tchap ? stagePick(ui.tchap) : ui.tpick ? chapterPick() : ''}`;
   }
 
   app.screen({ id: 'squad', label: 'Отряд', short: 'Отряд', icon: '👥', render: squad });
@@ -6090,20 +6156,62 @@ RITM.defineActions((ctx) => {
       ${hint ? `<div class="lmhint">${hint}</div>` : ''}
       <div class="lmscroll"><div class="lmfield"><div class="lmpath wide">${path('wide')}</div><div class="lmpath tall">${path('tall')}</div>${st.levels.slice(0, shown).map(node).join('')}</div></div></div>`;
   }
+  /* окно перед боем (18.12): строй игрока и строй врагов портретами, как во вкладке «Отряд» (у отряда тыл слева, у врагов — справа);
+     наведение на бойца (на телефоне — нажатие) показывает его характеристики и способность. «В бой» — бой уровня. */
+  const ROLE_FOE = { common: 'обычный', rare: 'редкий', elite: 'элита', boss: 'босс' };
+  function pfUnit(s, u, side, l) {
+    const st = u.st, d = X.derive(st), c = X.critOf(st), A = D.ABILITIES[u.ability] || D.ABILITIES[D.ABILITY_DEFAULT];
+    const hp = Math.round(X.hpOf(st) * (1 + (u.tal?.hp || 0))), mag = st.intelligence > st.strength, atk = Math.max(st.strength, st.intelligence);
+    const boss = side === 'b' && l.last && u.id === l.lead;
+    const power = u.kind === 'hero' ? X.heroPower(s) : u.kind === 'merc' ? X.mercPower(u.id, u.rank) : Math.round(X.powerOf(st));
+    const who = u.kind === 'hero' ? 'Герой' : u.kind === 'merc' ? `Наёмник · ранг ${u.rank}` : boss ? 'Босс этапа' : 'Враг · ' + (ROLE_FOE[u.role] || 'обычный');
+    const row = (k, name, v) => `<span>${app.ic(k)}${name}<b>${v}</b></span>`;
+    const spec = D.special.filter(([k]) => !['critical', 'antiMagic'].includes(k) && (st[k] || 0) > 0).map(([k, lb]) => `<span>${app.ic(k)}${esc(lb.toLowerCase())} <b>${app.f1(X.specialPct(k, st[k]))}%</b></span>`).join('');
+    const tip = `<div class="pftip" role="tooltip" data-act="pftip" data-v="${side + u.pos}"><div class="pfth"><b>${esc(u.kind === 'hero' ? 'Герой' : u.name)}</b><small>${who} · ${RANGE[u.range] || RANGE.near} бой · мощь ${power}</small></div>
+      <div class="pftg">${row('hp', 'Здоровье', hp)}${row(mag ? 'magAtk' : 'physAtk', mag ? 'Маг. атака' : 'Физ. атака', app.f1(atk))}${row('physDef', 'Физ. защита', app.f1(d.physDef))}${row('magDef', 'Маг. защита', app.f1(d.magDef))}${row('agility', 'Ловкость', app.f1(st.agility))}${row('critical', 'Крит. шанс', Math.round(c.chance * 100) + '%')}${row('antiMagic', 'Сила крита', '×' + app.f2(X.round2(c.mult)))}</div>
+      ${spec ? `<div class="pfts">${spec}</div>` : ''}${u.stars ? `<div class="pfstars">${u.stars.map((x) => `<span>★ ${esc(x)}</span>`).join('')}</div>` : ''}<div class="pfta"><b>✦ ${esc(A.name)}</b><p>${esc(A.text)}</p></div></div>`;
+    return { stars: (u.stars || []).length, uid: side + u.pos, pos: u.pos, img: u.kind === 'hero' ? heroArt(s) : face(u.id), hero: u.kind === 'hero', name: u.kind === 'hero' ? 'Герой' : u.name, rank: u.kind === 'merc' ? u.rank : 0, role: u.kind === 'foe' ? u.role : '', boss, power, tip };
+  }
+  function prefight(id) {
+    const s = store.state, t = store.today(), l = X.campLevel(id), st = X.campStage(id), su = X.campSetup(s, id, 1), S = X.campStatus(s, id, t);
+    const mine = su.allies.map((u) => pfUnit(s, u, 'a', l)), foes = su.foes.map((u) => pfUnit(s, u, 'b', l));
+    const slot = (list, p, side) => {
+      const u = list.find((x) => x.pos === p), lab = `${p < 3 ? 'Передний' : 'Задний'} ряд, место ${p % 3 + 1}`;
+      if (!u) return `<div class="pfslot"><span class="pcell"><img class="pempty" src="${src('act-hit.webp')}" alt="" aria-label="${lab}, пусто"></span></div>`;
+      return `<div class="pfslot${ui.pfTip === u.uid ? ' tipon' : ''}${p % 3 === 2 ? ' low' : ''}"><button type="button" class="pcell full${side === 'b' ? ' foe r-' + (u.boss ? 'boss' : u.role || 'common') : ''}${ui.pfTip === u.uid ? ' sel' : ''}" data-act="pftip" data-v="${u.uid}" aria-label="${lab}: ${esc(u.name)}">
+        <img src="${u.img}" alt=""${u.hero ? ' class="hero"' : ''}>${u.rank ? `<em class="prk">${u.rank}</em>` : ''}${u.boss ? '<em class="pfboss">Босс</em>' : ''}${u.stars ? `<em class="pfstar" aria-label="звёзд: ${u.stars}">${'★'.repeat(u.stars)}</em>` : ''}<small>${esc(u.name)}</small></button>${u.tip}</div>`;
+    };
+    /* у отряда: тыл слева, передний ряд справа; у врагов зеркально — передний ряд слева (лицом к отряду), тыл справа */
+    const grid = (list, side) => `<div class="pgrid pfgrid">${side === 'a' ? '<span class="phead">Тыл</span><span class="phead">Передний ряд</span>' : '<span class="phead">Передний ряд</span><span class="phead">Тыл</span>'}${[0, 1, 2].map((i) => (side === 'a' ? slot(list, 3 + i, side) + slot(list, i, side) : slot(list, i, side) + slot(list, 3 + i, side))).join('')}</div>`;
+    const sum = (list) => list.reduce((a, u) => a + u.power, 0), pet = X.petOf(s);
+    const note = S.ok ? (S.repeat ? `Повтор пройденного уровня — фрагменты и половина золота. Повторов сегодня: ${S.left} из ${D.CAMPAIGN.TRIES}.` : S.left === null || S.left === undefined ? 'Первая победа — золото и фрагменты.' : `Первая победа — золото и фрагменты. Попыток на новые уровни сегодня: ${S.left} из ${D.CAMPAIGN.FIRST}.`) : S.why;
+    return `<div class="pf" role="dialog" aria-modal="true" aria-label="Перед боем"><div class="pfbg" data-act="pfx"></div>
+      <div class="pfpanel"><div class="pfh"><div><b>Этап ${st.n} · ${l.last ? 'босс' : 'уровень ' + l.n}</b><small>${esc(st.title)}</small></div><button type="button" class="bexit" data-act="pfx" aria-label="Закрыть">✕</button></div>
+        <div class="pfsides"><div class="pfside a"><h4>Твой отряд <span>мощь ${sum(mine)}</span></h4>${grid(mine, 'a')}${pet ? `<div class="pfpet"><img src="${src('pet-' + pet.id + '.webp')}" alt="">${esc(pet.name)} · атака ${app.f1((pet.physicalAttack || 0) + (pet.magicAttack || 0))}</div>` : ''}</div>
+          <div class="pfvs" aria-hidden="true">VS</div>
+          <div class="pfside b"><h4>Враги <span>мощь ${sum(foes)}</span></h4>${grid(foes, 'b')}</div></div>
+        <p class="pfhint">Наведи на бойца (на телефоне — нажми) — увидишь характеристики и способность.</p>
+        <p class="pfnote${S.ok ? '' : ' no'}">${note}</p>
+        <div class="pfb"><button type="button" class="btn" data-act="pfteam">Изменить строй</button><button type="button" class="btn ok big" data-act="pfgo" data-v="${id}"${S.ok ? '' : ' disabled'}>В бой</button></div></div></div>`;
+  }
+  app.on('pftip', (d) => { ui.pfTip = ui.pfTip === d.v ? null : d.v; app.render(); });
+  app.on('pfx', () => { ui.pf = null; ui.pfTip = null; app.render(); });
+  app.on('pfgo', (d) => { const S = X.campStatus(store.state, d.v, store.today()); if (!S.ok) return say({ ok: false, msg: S.why }); ui.pf = null; ui.pfTip = null; app.handlers.bstage({ v: d.v }); });
+  app.on('pfteam', () => { ui.pf = null; ui.pfTip = null; ui.tab = 'squad'; app.render(); });
   app.on('trekstage', (d) => {
     const s = store.state; if (!X.campStageOpen(s, d.v)) return say({ ok: false, msg: `Этап откроется после этапа ${X.campStage(d.v).n - 1}.` });
-    ui.tstage = d.v; app.render(); app.trekScroll();
+    ui.tstage = d.v; ui.lmTop = null; app.render(); app.trekScroll();
   });
   app.on('trekback', () => { ui.tstage = null; app.render(); });
   /* на телефоне карта прокручивается — показать следующий уровень */
-  app.trekScroll = () => { try { const el = document.querySelector('.lmn.next') || [...document.querySelectorAll('.lmn')].pop(); el?.scrollIntoView?.({ block: 'center' }); } catch (e) { /* нет страницы (проверки) */ } };
+  app.trekScroll = () => { try { const el = document.querySelector('.lmn.next') || [...document.querySelectorAll('.lmn')].pop(); el?.scrollIntoView?.({ block: 'center' }); const sc = document.querySelector('.lmscroll'); if (sc) ui.lmTop = { id: ui.tstage, y: sc.scrollTop }; } catch (e) { /* нет страницы (проверки) */ } };
   app.on('trekgo', () => { ui.tstage = null; ui.tchap = null; ui.tpick = true; app.render(); });
   app.on('trekmapx', () => { ui.tstage = null; ui.tchap = null; ui.tpick = false; app.render(); });
-  /* уровень выбран — бой: новый или повтор, по правилам попыток */
+  /* уровень выбран — окно перед боем (строи, характеристики); «В бой» — бой: новый или повтор, по правилам попыток */
   app.on('trekst', (d) => {
     const S = X.campStatus(store.state, d.v, store.today());
-    if (!S.ok) return say({ ok: false, msg: S.why });
-    app.handlers.bstage({ v: d.v });
+    if (!S.open) return say({ ok: false, msg: S.why });
+    ui.pf = d.v; ui.pfTip = null; app.render();
   });
   app.on('trekclose', () => { ui.tpick = false; app.render(); });
   /* глава выбрана — выбор её этапа */
@@ -6113,9 +6221,14 @@ RITM.defineActions((ctx) => {
     if (!I.built) return say({ ok: false, msg: `Глава ${c} пока в разработке.` });
     ui.tpick = false; ui.tchap = c; app.render();
   });
-  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || ui.fight) return; if (ui.tstage) { ui.tstage = null; app.render(); } else if (ui.tchap) { ui.tchap = null; ui.tpick = true; app.render(); } else if (ui.tpick) { ui.tpick = false; app.render(); } });
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || ui.fight) return; if (ui.pf) { ui.pf = null; ui.pfTip = null; app.render(); } else if (ui.tstage) { ui.tstage = null; app.render(); } else if (ui.tchap) { ui.tchap = null; ui.tpick = true; app.render(); } else if (ui.tpick) { ui.tpick = false; app.render(); } });
   const beforeT = app.afterRender;
-  app.afterRender = () => { beforeT?.(); if (typeof document !== 'undefined' && document.body?.classList) document.body.classList.toggle('inpick', !!(ui.tpick || ui.tchap || ui.tstage) && ui.tab === 'trek' && !ui.fight); };
+  app.afterRender = () => {
+    beforeT?.(); if (typeof document !== 'undefined' && document.body?.classList) document.body.classList.toggle('inpick', !!(ui.tpick || ui.tchap || ui.tstage) && ui.tab === 'trek' && !ui.fight);
+    /* карта этапа прокручивается (телефон): перерисовка не должна сбрасывать её наверх (18.12) — возвращаем прежнюю прокрутку */
+    try { const el = document.querySelector('.lmscroll'); if (el && ui.lmTop != null && ui.lmTop.id === ui.tstage) el.scrollTop = ui.lmTop.y; } catch (e) { /* нет страницы */ }
+  };
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('scroll', (e) => { const el = e.target; if (el?.classList?.contains('lmscroll') && ui.tstage) ui.lmTop = { id: ui.tstage, y: el.scrollTop }; }, true);
   app.on('mhire', (d) => say(store.actions.mercHire(d.v)));
   app.on('mrank', (d) => say(store.actions.mercRank(d.v)));
   app.on('mteam', (d) => { if (ui.sqSel === d.v) ui.sqSel = null; say(store.actions.mercTeam(d.v)); });
