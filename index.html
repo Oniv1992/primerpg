@@ -6486,7 +6486,9 @@ RITM.defineActions((ctx) => {
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return;
     const d = b.dataset;
-    if (ui.arm && d.act !== ui.arm) ui.arm = null;
+    /* другое действие снимает «взведённую» кнопку. Ключ — действие или действие+значение (удаление записи денег: mdel+номер);
+       20.12: сравнивалось только действие — у удаления ключ не совпадал, второе нажатие снова «взводило», и запись не удалялась */
+    if (ui.arm && ui.arm !== d.act && ui.arm !== d.act + (d.v ?? '')) ui.arm = null;
     handlers[d.act]?.(d);
   });
   $('exportBtn').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([store.actions.exportJSON()], { type: 'application/json' })); a.download = `prime-backup-${store.today()}.json`; a.click(); URL.revokeObjectURL(a.href); toast('Резервная копия подготовлена.'); };
