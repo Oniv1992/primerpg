@@ -2802,7 +2802,8 @@ RITM.definePet({
    Запись (op): { i: номер, d: дата 'YYYY-MM-DD', t: тип, s: сумма в евроцентах, a: счёт, b: счёт-получатель (перевод), c: категория, n: заметка,
                   o: { v: сумма в своей валюте (в сотых), c: код валюты, r: курс — сколько единиц своей валюты в 1 € } — если вводилось не в евро }.
    Типы: 'in' — пришло, 'out' — потратил, 'move' — перевод между счетами (не доход и не трата),
-         'reval' — переоценка счёта капитала (рынок; s со знаком: + рост, − падение). */
+         'reval' — переоценка счёта (s со знаком: + рост, − падение): у капитала — рынок, у «Денег» — поправка баланса под фактический
+                   (20.12, решение пользователя). Не доход и не трата: в месяц и очки не идёт. */
 (function (g) {
   'use strict';
   const R = g.RITM, D = R.data, X = R.rules;
@@ -3975,7 +3976,6 @@ RITM.definePet({
       const s = sum(o.s); if (o.t === 'reval' ? s === 0 : s <= 0) continue;
       if (o.t === 'move' && (!acc(o.b) || o.b === o.a)) continue;
       if ((o.t === 'in' || o.t === 'out') && !cat(o.c, o.t)) continue;
-      if (o.t === 'reval' && accounts.find((a) => a.id === o.a).kind !== 'capital') continue;
       const op = { i: o.i, d: o.d, t: o.t, s, a: o.a };
       if (o.t === 'move') op.b = o.b;
       if (o.t === 'in' || o.t === 'out') op.c = o.c;
@@ -4247,7 +4247,7 @@ RITM.defineActions((ctx) => {
       mm.ready = true;
       return finish(ok(`Готово. Баланс: ${fmt(X.moneyTotal(mm))}.`));
     },
-    /* запись: { t, sum, cur, a, b, c, d, n }; для переоценки sum — сколько счёт стоит сейчас */
+    /* запись: { t, sum, cur, a, b, c, d, n }; для переоценки sum — сколько счёт стоит сейчас (у «Денег» — сколько на счёте, может быть в минусе) */
     moneyAdd(f = {}) {
       const mm = m(), t = f.t, d = f.d || today();
       if (!X.MONEY_TYPES.includes(t)) return no('Неизвестный тип записи.');
@@ -4255,10 +4255,11 @@ RITM.defineActions((ctx) => {
       const acc = X.accOf(mm, f.a); if (!acc) return no('Выбери счёт.');
       const op = { d, t, a: acc.id };
       if (t === 'reval') {
-        if (acc.kind !== 'capital') return no('Переоценка — только для счетов капитала.');
-        const raw = String(f.sum ?? '').trim(), v = raw === '0' ? 0 : X.parseSum(raw); if (v === null) return no('Введи, сколько счёт стоит сейчас.');
+        const cap = acc.kind === 'capital', raw = String(f.sum ?? '').trim();
+        const v = cap ? (raw === '0' ? 0 : X.parseSum(raw)) : X.parseSigned(raw); /* капитал — не меньше нуля; «Деньги» — и в минус (кредитка) */
+        if (v === null) return no(cap ? 'Введи, сколько счёт стоит сейчас.' : 'Введи, сколько на счёте сейчас. В минусе — со знаком «−».');
         const now = X.balances(mm, d)[acc.id], val = f.cur === 'own' && X.ownCurrency(mm) ? X.toEur(v, mm.currency.rate) : v;
-        op.s = val - now; if (!op.s) return no('Стоимость не изменилась — записывать нечего.');
+        op.s = val - now; if (!op.s) return no(cap ? 'Стоимость не изменилась — записывать нечего.' : 'Баланс совпадает с записями — поправлять нечего.');
       } else {
         const am = amount(f.sum, f.cur); if (!am) return no('Не получилось прочитать сумму. Пример: 12,50.');
         op.s = am.s; if (am.o) op.o = am.o;
@@ -4269,7 +4270,7 @@ RITM.defineActions((ctx) => {
       const cat = op.c && X.catOf(mm, op.c);
       mm.seq += 1; mm.ops.push({ i: mm.seq, d: op.d, t: op.t, s: op.s, a: op.a, ...(op.b ? { b: op.b } : {}), ...(op.c ? { c: op.c } : {}), ...(t === 'out' && cat.limit ? { l: 1 } : {}), w: today(), ...(op.n ? { n: op.n } : {}), ...(op.o ? { o: op.o } : {}) }); /* порядок полей — как после normalize */
       const late = !X.editable(d, today()) ? ` Запись старше ${D.LIMIT.EDIT_DAYS} дней: в лимит и очки не идёт.` : '';
-      const what = { in: 'Пришло', out: 'Потрачено', move: 'Переведено', reval: op.s > 0 ? 'Капитал вырос на' : 'Капитал упал на' }[t];
+      const what = { in: 'Пришло', out: 'Потрачено', move: 'Переведено', reval: acc.kind !== 'capital' ? `Баланс «${acc.name}» ${op.s > 0 ? 'вырос' : 'уменьшился'} на` : op.s > 0 ? 'Капитал вырос на' : 'Капитал упал на' }[t];
       return finish(ok(`${what} ${fmt(Math.abs(op.s))}.${late}`));
     },
     moneyDel(id) {
@@ -5565,8 +5566,9 @@ RITM.defineActions((ctx) => {
   function draft(m) {
     const f = ui.mf || (ui.mf = { t: 'out', sum: '', cur: 'own', d: '', n: '' });
     if (!f.d || f.d > store.today()) f.d = store.today();
-    const kinds = (k) => m.accounts.filter((a) => k === 'reval' ? a.kind === 'capital' : true);
-    if (!kinds(f.t).some((a) => a.id === f.a)) f.a = (kinds(f.t).find((a) => a.kind === (f.t === 'reval' ? 'capital' : 'cash')) || kinds(f.t)[0])?.id;
+    /* переоценка — у любого счёта (20.12: и у «Денег» — поправка баланса); по умолчанию — капитал, как раньше */
+    if (!m.accounts.some((a) => a.id === f.a)) f.a = (m.accounts.find((a) => a.kind === (f.t === 'reval' ? 'capital' : 'cash')) || m.accounts[0])?.id;
+    if (f.t !== 'reval' || X.accOf(m, f.a)?.kind === 'capital') f.sum = String(f.sum || '').replace(/^[-−–]\s*/, ''); /* минус — только у переоценки «Денег» */
     if (f.t === 'move' && (!f.b || f.b === f.a || !X.accOf(m, f.b))) f.b = m.accounts.find((a) => a.id !== f.a)?.id;
     if ((f.t === 'in' || f.t === 'out') && !m.cats.some((c) => c.id === f.c && c.kind === f.t)) f.c = m.cats.find((c) => c.kind === f.t)?.id;
     return f;
@@ -5594,14 +5596,14 @@ RITM.defineActions((ctx) => {
     const f = draft(m), own = X.ownCurrency(m), useOwn = own && f.cur === 'own';
     const accs = (list, key) => list.map((a) => pick('mfa', key + ':' + a.id, f[key] === a.id, esc(a.name))).join('');
     const cats = m.cats.filter((c) => c.kind === f.t).map((c) => pick('mfc', c.id, f.c === c.id, `<span aria-hidden="true">${esc(c.icon)}</span> ${esc(c.name)}${c.limit ? '<i class="lim" title="В недельном лимите">Л</i>' : ''}`)).join('');
-    const label = { out: 'Сколько потратил', in: 'Сколько пришло', move: 'Сколько перевёл', reval: 'Сколько счёт стоит сейчас' }[f.t];
-    const capAcc = m.accounts.filter((a) => a.kind === 'capital');
-    const body = f.t === 'reval' && !capAcc.length ? '<p class="sub">Нет счетов капитала. Добавь его в настройках денег.</p>' : `
-      <label class="mlab">${label}<span class="mamt"><input class="inp" id="mSum" inputmode="decimal" autocomplete="off" data-mf="sum" value="${esc(f.sum)}" placeholder="0">${own ? `<button type="button" class="chip cur" data-act="mfcur" aria-label="Валюта ввода">${useOwn ? esc(m.currency.code) : '€'}</button>` : ''}</span></label>
-      ${f.t === 'reval' ? `<p class="sub">Сейчас по записям: <b>${eur(X.balances(m, f.d)[f.a] || 0)}</b>. Разница запишется как рост или падение — от рынка, очков не даёт.</p>` : ''}
+    const rc = f.t === 'reval' && X.accOf(m, f.a)?.kind !== 'capital', neg = /^[-−–]/.test(f.sum || ''); /* переоценка «Денег»: поправка баланса, бывает в минусе */
+    const label = { out: 'Сколько потратил', in: 'Сколько пришло', move: 'Сколько перевёл', reval: rc ? 'Сколько на счёте сейчас' : 'Сколько счёт стоит сейчас' }[f.t];
+    const body = `
+      <label class="mlab">${label}<span class="mamt"><input class="inp" id="mSum" inputmode="decimal" autocomplete="off" data-mf="sum" value="${esc(f.sum)}" placeholder="0">${own ? `<button type="button" class="chip cur" data-act="mfcur" aria-label="Валюта ввода">${useOwn ? esc(m.currency.code) : '€'}</button>` : ''}${rc ? `<button type="button" class="chip msign${neg ? ' on' : ''}" data-act="mfsign" aria-pressed="${neg}" title="В минусе — живу за кредитку" aria-label="В минусе">−</button>` : ''}</span></label>
+      ${f.t === 'reval' ? `<p class="sub">Сейчас по записям: <b>${eur(X.balances(m, f.d)[f.a] || 0)}</b>. ${rc ? 'Разница запишется как поправка баланса — не доход и не трата, очков не даёт. В минусе по кредитке — нажми «−».' : 'Разница запишется как рост или падение — от рынка, очков не даёт.'}</p>` : ''}
       ${f.t === 'in' || f.t === 'out' ? `<div class="mlab">Категория${f.t === 'out' ? ' <small>· <i class="lim">Л</i> — идёт в недельный лимит</small>' : ''}</div><div class="mchips">${cats}</div>` : ''}
       ${f.t === 'move' ? `<div class="mlab">Откуда</div><div class="mchips">${accs(m.accounts, 'a')}</div><div class="mlab">Куда</div><div class="mchips">${accs(m.accounts.filter((a) => a.id !== f.a), 'b')}</div>`
-        : (f.t === 'reval' ? capAcc : m.accounts).length > 1 ? `<div class="mlab">Счёт</div><div class="mchips">${accs(f.t === 'reval' ? capAcc : m.accounts, 'a')}</div>` : ''}
+        : m.accounts.length > 1 ? `<div class="mlab">Счёт</div><div class="mchips">${accs(m.accounts, 'a')}</div>` : ''}
       <div class="mrow2"><label class="mlab">Дата<input class="inp" type="date" data-mf="d" max="${store.today()}" value="${f.d}"></label><label class="mlab">Заметка<input class="inp" autocomplete="off" maxlength="${D.MONEY.NOTE}" data-mf="n" value="${esc(f.n)}" placeholder="необязательно"></label></div>
       <button class="btn ok big msubmit" data-act="madd">Записать</button>`;
     return `<div class="msheet" role="dialog" aria-modal="true" aria-label="Новая запись"><button type="button" class="mscrim" data-act="mclose" aria-label="Закрыть" tabindex="-1"></button>
@@ -5736,11 +5738,13 @@ RITM.defineActions((ctx) => {
   app.on('mft', (d) => { const f0 = ui.mf || (ui.mf = { t: 'out', sum: '', cur: 'own', d: '', n: '' }); if (f0.t !== d.v) { f0.t = d.v; delete f0.a; delete f0.b; } ui.mOpen = true; app.render(); });
   app.on('mopen', (d) => { const f0 = ui.mf || (ui.mf = { t: 'out', sum: '', cur: 'own', d: '', n: '' }); if (f0.t !== d.v) { f0.t = d.v; delete f0.a; delete f0.b; } ui.mOpen = true; app.render(); focusSum(); });
   app.on('mclose', () => { ui.mOpen = false; app.render(); });
-  app.on('mweekmore', () => { ui.mWeek = !ui.mWeek; }); /* у каждого типа свой счёт по умолчанию: траты — с денег, переоценка — капитал */
+  app.on('mweekmore', () => { ui.mWeek = !ui.mWeek; }); /* у каждого типа свой счёт по умолчанию: траты — с денег, переоценка — капитал (можно выбрать и «Деньги») */
   app.on('mfc', (d) => { ui.mf.c = d.v; app.render(); });
   app.on('mfa', (d) => { const [k, id] = d.v.split(':'); ui.mf[k] = id; app.render(); });
   app.on('mfcur', () => { ui.mf.cur = ui.mf.cur === 'eur' ? 'own' : 'eur'; app.render(); });
   /* «−» у стартового баланса: в минусе (живу за кредитку). На телефоне в цифровой клавиатуре минуса нет — поэтому кнопка */
+  /* «−» в переоценке «Денег»: баланс в минусе (кредитка) */
+  app.on('mfsign', () => { const f0 = ui.mf; if (!f0) return; const v = String(f0.sum || '').trim(); f0.sum = /^[-−–]/.test(v) ? v.replace(/^[-−–]\s*/, '') : '−' + v; app.render(); focusSum(); });
   app.on('msign', () => { const s = ui.mset || (ui.mset = {}), v = String(s.cash || '').trim(); s.cash = /^[-−–]/.test(v) ? v.replace(/^[-−–]\s*/, '') : '−' + v; app.render(); });
   app.on('maccsign', (d) => { const a = X.accOf(store.state.money, d.v); if (!a) return; if (!a.start) return say({ ok: false, msg: 'Сначала введи стартовый баланс, потом нажми «−».' }); say(store.actions.accountStart(a.id, String(-a.start / 100))); });
   app.on('madd', () => {
