@@ -39,7 +39,7 @@ body.infight{overflow:hidden}
 .bbar{position:relative;display:block;width:78%;height:6px;border-radius:3px;background:#000b;box-shadow:0 0 0 1px #000c;overflow:hidden}
 .bbar i,.brage i{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%}
 .bbar .hp{background:linear-gradient(#e2513b,#9e2a1c)}.sa .bbar .hp{background:linear-gradient(#63d390,#2b8650)}
-.bbar .sh{height:2px;background:#e8efff}
+.bbar .sh{height:45%;background:linear-gradient(#f4f8ff,#9fc2f5)}
 .brage{position:relative;display:block;width:60%;height:3px;border-radius:2px;background:#000a;overflow:hidden}.brage i{background:#b88d2c}.brage.full i{background:#ffd34d}
 .bfig{position:relative;display:block;width:100%;aspect-ratio:4/5}.bfig.card{aspect-ratio:1}
 .bfig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;display:block;filter:drop-shadow(0 2px 3px #000a)}
@@ -645,6 +645,13 @@ body{overflow:hidden}body.inset :is(.c-head,.pl-top){visibility:hidden}
 /* уведомление — в новом стиле на всех экранах */
 .toast{z-index:980;display:flex;align-items:center;padding:12px 18px;border:0;border-radius:12px;background:linear-gradient(#2f2329,#1a1216);box-shadow:inset 0 0 0 1.5px #a56d2c,0 0 0 2px #0b0608,0 10px 24px #000c;color:var(--k-bone);font:700 17px/1.25 var(--k-text);text-align:center}
 @media(min-width:601px){.toast{left:auto;right:20px;top:76px;bottom:auto;max-width:460px;transform:translate(0,-16px)}.toast.show{transform:none}} /* справа под запасами: не закрывает босса, записку и подсказки */
+.wipe{position:fixed;inset:0;z-index:945;display:grid;place-items:center;padding:16px}.wipe-bg{position:absolute;inset:0;border:0;background:#0c080ad9;cursor:default}
+.wipe-in{position:relative;display:flex;flex-direction:column;gap:12px;width:min(420px,100%);max-height:100%;overflow:auto;padding:24px 22px 18px;border-radius:14px;background:linear-gradient(#2f2329,#1a1216);box-shadow:inset 0 0 0 2px #120b0e,inset 0 0 0 4px #a56d2c,inset 0 0 0 5px #120b0e,0 14px 40px #000c;color:var(--k-bone);text-align:center}
+.wipe-in>.k-t{font-size:27px;line-height:1.1}.wipe-in p{margin:0 0 4px;font-size:18px;line-height:1.35;color:var(--k-dust)}
+.wipe-b{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border:1px solid #a56d2c;border-radius:10px;background:#120b0e;color:var(--k-bone);font:700 18px var(--k-text)}.wipe-b.red{border-color:#b04a38;color:var(--k-rose)}
+/* режим разработчика: пин-код и метка на всех экранах */
+.wipe.pin{place-items:start center;padding-top:max(16px,9vh)}.pin-in{width:100%;height:56px;border:1px solid #a56d2c;border-radius:10px;background:#120b0e;color:var(--k-bone);font:700 24px var(--k-text);letter-spacing:.18em;text-align:center;-webkit-text-security:disc}.pin-in::placeholder{letter-spacing:0;color:var(--k-dust)}.pin-in[aria-invalid]{border-color:#d2604a}.pin-bad{margin-top:-4px;color:var(--k-rose);font-size:16px;font-weight:700}
+.devmark{position:fixed;z-index:960;left:50%;bottom:0;translate:-50% 0;padding:1px 10px 1px;border-radius:8px 8px 0 0;background:#7d3fc4;color:#fff;font:700 11px/1.1 var(--k-text);white-space:nowrap;pointer-events:none}
 /* Запись на свитке (этап 3 редизайна, экран 2, 22.12). Телефон: сверху босс со шкалой, ниже свиток до самого низа. Компьютер: слева сцена лагеря, справа свиток.
    --rt — где начинается свиток. Клавиши растягиваются и сжимаются под высоту окна, поэтому всё влезает без прокрутки. */
 .k-chip.on{background:linear-gradient(#5a3110,#3a1d08);box-shadow:inset 0 0 0 1.5px #2a1206;color:#ffe7b8}.k-chip.on>.k-i{color:var(--k-sun)}
@@ -1061,14 +1068,17 @@ body.inplace{overflow:hidden}body.inplace :is(.top,.hud,.subtabs){display:none}
 .lm-bg,.f-bg{position:absolute;inset:0;background:var(--fbgt) center/cover no-repeat}@media(min-aspect-ratio:1101/1000) and (min-width:601px){.lm-bg,.f-bg{background-image:var(--fbg)}.pl-levels .pl-stage::after{display:none}}
 .pl-levels .pl-shade{z-index:3}.lmscroll{position:absolute;inset:0;overflow:hidden auto;scrollbar-width:none;overscroll-behavior:contain}
 .lmfield{position:relative;height:calc(var(--n)*134px + 80px);min-height:calc(100% - 230px);margin:130px 4% 130px}.lmpath{position:absolute;inset:0;pointer-events:none}.lmpath.wide{display:none}
-.lmd{position:absolute;width:9px;height:7px;margin:-3.5px 0 0 -4.5px;border-radius:50%;background:#a08d7d;opacity:.6}.lmd.lit{background:#ffd489;box-shadow:0 1px 2px #000;opacity:1}
+/* тропа: тёмная утоптанная земля и ровные штрихи поверх; пройденное — золотое. Толщина и штрих — в точках экрана (non-scaling-stroke) */
+.lmpath{width:100%;height:100%;overflow:visible}.lmpath path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.tr0{stroke:#0a0507;stroke-width:18px;opacity:.12}.tr1{stroke:#0a0507;stroke-width:9px;opacity:.26}
+.tr2,.tr3{stroke-width:4px;stroke-dasharray:9 12}.tr2{stroke:#b9a28c;opacity:.6}.tr3{stroke:#f0b85a}
 .lmn{position:absolute;left:var(--xp);top:var(--yp);width:84px;aspect-ratio:4/5;transform:translate(-50%,-80%)}.lmn.next{width:104px}.lmn.boss{width:122px}
 .lmsh{position:absolute;left:-6%;right:-6%;bottom:-9%;height:32%;border-radius:50%;background:radial-gradient(#000b,#0000 70%)}.lmn.next .lmsh{background:radial-gradient(closest-side,#ffb45e99,#ffb45e22);box-shadow:0 0 0 3px #ffd489,0 0 18px 4px #ff9a3d99}
-.lmfig{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:scaleX(-1)}.lmfig.por{inset:14% 8% 2%;width:84%;height:84%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #0b0608,0 0 0 4px #a56d2c,0 0 0 6px #0b0608}.lmn.done .lmfig{opacity:.62;filter:saturate(.5)}
+.lmfig{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:scaleX(-1)}.lmfig.por{inset:14% 8% 2%;width:84%;height:84%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #0b0608,0 0 0 4px #a56d2c,0 0 0 6px #0b0608}.lmn.done .lmfig{filter:brightness(.78) saturate(.6)}
 .lmname{position:absolute;left:50%;bottom:calc(100% + 4px);padding:3px 9px 4px;border-radius:9px;background:#120b0ee0;color:var(--k-sun);font-size:16px;font-weight:700;line-height:1.1;text-align:center;white-space:nowrap;transform:translateX(-50%)}
 .lmno{position:absolute;left:50%;bottom:-34px;display:grid;place-items:center;min-width:32px;height:30px;padding:0 7px;border-radius:9px;background:linear-gradient(#3d3036,#181013);box-shadow:0 0 0 2px #b07b36,0 0 0 3.5px #0b0608;color:var(--k-jade);font-size:18px;font-weight:800;line-height:1;transform:translateX(-50%)}.next .lmno{background:linear-gradient(#ffe7a6,#d8953a);color:#2c1505}
 .m-foot{position:absolute;z-index:4;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:50px 20px calc(14px + var(--sb));background:linear-gradient(#0c080a00,#0c080af0 60%);pointer-events:none}.m-foot>.k-gold{min-width:234px;pointer-events:auto}
-@media(min-aspect-ratio:1101/1000) and (min-width:601px){.lmscroll{overflow:hidden}.lmfield{position:absolute;inset:13% 2% 15%;height:auto;min-height:0;margin:0}.lmpath.wide{display:block}.lmpath.tall{display:none}.lmn{left:var(--x);top:var(--y);width:clamp(74px,14.5vh,150px)}.lmn.next{width:clamp(88px,17.5vh,180px)}.lmn.boss{width:clamp(100px,20vh,200px)}.lmname{font-size:19px}.lmno{bottom:-38px;min-width:40px;height:36px;font-size:22px}.lmd{width:12px;height:9px}.pl .m-foot>.k-gold{min-width:310px;height:80px}}
+@media(min-aspect-ratio:1101/1000) and (min-width:601px){.lmscroll{overflow:hidden}.lmfield{position:absolute;inset:13% 2% 15%;height:auto;min-height:0;margin:0}.lmpath.wide{display:block}.lmpath.tall{display:none}.lmn{left:var(--x);top:var(--y);width:clamp(74px,14.5vh,150px)}.lmn.next{width:clamp(88px,17.5vh,180px)}.lmn.boss{width:clamp(100px,20vh,200px)}.lmname{font-size:19px}.lmno{bottom:-38px;min-width:40px;height:36px;font-size:22px}.tr0{stroke-width:26px}.tr1{stroke-width:14px}.tr2,.tr3{stroke-width:5px;stroke-dasharray:12 15}.pl .m-foot>.k-gold{min-width:310px;height:80px}}
 @media(min-aspect-ratio:1101/1000) and (min-width:601px){@media(max-height:640px){.lmno{bottom:-20px;height:26px;min-width:28px;font-size:16px}.pl .m-foot>.k-gold{height:58px;min-width:220px}.m-foot{padding-top:20px}.lmname{font-size:15px}.lmfield{inset:14% 2% 19%}}}
 
 /* ---------- перед боем ---------- */
@@ -1121,6 +1131,10 @@ body.inplace{overflow:hidden}body.inplace :is(.top,.hud,.subtabs){display:none}
 .m-pz>img{width:28px;height:28px;object-fit:contain}.m-pz.no{box-shadow:inset 0 0 0 1.5px #6e5a55}.m-pz.no>img{filter:brightness(1.15) opacity(.75)}
 .m-pz>svg{position:absolute;right:-5px;bottom:-5px;padding:2px;border-radius:50%;background:#1f6a49;color:#eafff4}
 .m-pz.big{flex:none;width:40px;height:40px}.m-pz.big>img{width:34px;height:34px}.f-win.pz .f-fr small{display:none}.f-win.pz .k-row{gap:7px}.f-win.pz .f-fr{gap:5px}.f-win.pz .f-fr .k-face{width:38px;height:38px}.m-pz.big.no>img{filter:none}
+
+/* название этапа с длинным словом — мельче, чтобы не обрезалось на узкой карточке */
+@media(min-aspect-ratio:1101/1000) and (min-width:601px){.m-txt b.lw{font-size:clamp(12px,1.05vw,17px)}}
+.lmn.next{z-index:2}
 /* Арсенал, сумка, питомцы (этап 3 редизайна, 22.12). Разметка — screens/30-gear.js, 60-pets.js */
 .pl-gear{--fx:32}.pl-gear .pl-sc{--sch:112%}
 .a-col{position:absolute;z-index:2;top:max(68px,16%);bottom:1%;width:84px;display:grid;grid-template-rows:repeat(3,1fr);align-items:start;justify-items:center}.a-col.l{left:4px}.a-col.r{right:4px}.a-col{container-type:size}@container(max-height:236px){.a-s small{display:none}}.a-s{display:grid;justify-items:center;gap:6px;line-height:1}.a-s .k-slot{width:clamp(48px,8.4vh,64px);height:clamp(48px,8.4vh,64px)}.a-s small{font-size:15px;font-weight:700;text-shadow:0 1px 2px #000,0 0 6px #000,0 0 10px #000}.a-s .k-dot{right:-8px;top:-9px}
@@ -1160,6 +1174,35 @@ body.inplace{overflow:hidden}body.inplace :is(.top,.hud,.subtabs){display:none}
 .a-bon.on{color:var(--k-sun)}.a-bon.on>b{box-shadow:inset 0 0 0 1.5px #e0a848}.a-bon>svg{flex:none;color:var(--k-jade)}
 /* телефон: на карточке вещи — только ближайший бонус и строки ниже, иначе панель поджимает ячейки */
 @media(max-aspect-ratio:11/10),(max-width:600px){.a-det .a-bon:not(.nx){display:none}.a-det .k-stats.one{gap:5px}.a-det .k-stats.one .k-stat{min-height:36px}}
+/* Сюжетная сцена (ty-*) и летопись. Экран — ui/16-tale.js. Место — под всем, на нём фигуры, внизу плашка реплики */
+.ty{--sb:max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px));--st:env(safe-area-inset-top,0px);position:fixed;inset:0;z-index:900;overflow:hidden;background:#0c080a;cursor:pointer;user-select:none;-webkit-user-select:none}
+.ty-far,.ty-field{position:absolute;inset:0;background:center/cover no-repeat}.ty-far{opacity:.3}.ty-field{background-image:var(--fbg)}
+.ty-art{position:absolute;left:50%;top:0;height:100%;aspect-ratio:1;translate:-50% 0;background:center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000);mask-image:linear-gradient(90deg,#0000,#000 22%,#000 78%,#0000)}
+.ty-shade{position:absolute;inset:0;background:linear-gradient(#0c080ad9,#0c080a33 24%,#0c080a00 46%,#0c080ae6 86%)}
+.ty-top{position:absolute;z-index:3;left:0;right:0;top:var(--st);display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;text-shadow:0 1px 2px #000,0 0 10px #000}
+.ty-top small{display:block;color:var(--k-sun);font-size:16px;line-height:1.2}.ty-top b{display:block;color:var(--k-bone);font-size:26px;line-height:1.1}.ty .ty-skip{flex:none;min-height:44px;padding:0 16px;border:1px solid #a56d2c;border-radius:10px;background:#1a1216d9;color:var(--k-bone);font-size:17px;box-shadow:none}
+.ty-a{position:absolute;z-index:1;bottom:0;height:100%;filter:brightness(.42) saturate(.7)}.ty-a.on{z-index:2;filter:none}.ty-a img{display:block;height:100%;width:auto;max-width:none}
+.ty-a.b img{scale:-1 1}.ty-a.por img{scale:none;border-radius:14px;box-shadow:0 0 0 3px #120b0e,0 0 0 5px #b87e35,0 0 0 7px #120b0e,0 14px 36px #000c}
+.ty-cast{position:absolute;left:0;right:0;pointer-events:none}
+.ty-sh{position:absolute;z-index:1;opacity:.35}.ty-sh.on{opacity:1}.ty-sh img{display:block;width:100%}.ty-sh.on::before{content:'';position:absolute;inset:-22%;background:radial-gradient(closest-side,#7a3fc466,#7a3fc400)}.ty-sh img{position:relative}
+.ty-box{position:absolute;z-index:3;display:flex;flex-direction:column;border-radius:14px;background:linear-gradient(#2f2329f2,#1a1216f7);box-shadow:inset 0 0 0 2px #120b0e,inset 0 0 0 4px #a56d2c,inset 0 0 0 5px #120b0e,0 14px 40px #000c;color:var(--k-bone)}
+.ty-box.sh{background:linear-gradient(#2a1d3df2,#150e20f7);box-shadow:inset 0 0 0 2px #120b0e,inset 0 0 0 4px #7d55b3,inset 0 0 0 5px #120b0e,0 14px 40px #000c}
+.ty-nm{color:var(--k-sun);font-size:23px;line-height:1.1;margin-bottom:6px}.ty-box.sh .ty-nm{color:#cdb0ff}.ty-box p{margin:0;flex:1;font-size:20px;line-height:1.38}.ty-box.nar p{color:#ecdfc8}
+.ty-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.ty-dots{display:flex;gap:7px}.ty-dots i{width:8px;height:8px;border-radius:50%;background:#ffffff2e}.ty-dots i.on{background:var(--k-sun)}
+.ty-go{display:flex;align-items:center;gap:8px;min-height:44px;margin-right:-6px;padding:0 6px;border:0;background:none;color:var(--k-sun);font-size:22px;cursor:pointer}
+@media(max-aspect-ratio:11/10),(max-width:600px){.ty-field{background-image:var(--fbgt)}.ty-art{height:auto;width:100%;top:calc(var(--st) + 66px);-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 74%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 74%,#0000)}
+  .ty-cast{bottom:calc(214px + var(--sb));height:min(41vh,370px)}.ty-a.a{left:3%;height:92%}.ty-a.b{right:-4%}.ty-a.por{right:5%;height:58%;bottom:14%}.ty-sh{right:0;bottom:12%;width:min(62vw,300px)}
+  .ty-box{left:10px;right:10px;bottom:calc(12px + var(--sb));min-height:206px;padding:18px 20px 10px}}
+@media(min-aspect-ratio:1101/1000) and (min-width:601px){.ty-top{padding:26px 34px}.ty-top small{font-size:20px}.ty-top b{font-size:38px}
+  .ty-cast{bottom:min(196px,26vh);height:min(60vh,600px)}.ty-a.a{left:max(6%,50% - 640px)}.ty-a.b{right:max(5%,50% - 660px)}.ty-a.por{height:70%;bottom:14%;right:max(7%,50% - 600px)}.ty-sh{right:max(6%,50% - 620px);bottom:8%;width:min(30vw,420px)}
+  .ty-box{left:50%;translate:-50% 0;bottom:28px;width:min(900px,calc(100vw - 60px));min-height:180px;padding:24px 32px 14px}.ty-box p{font-size:23px}.ty-nm{font-size:27px}}
+@media(max-height:560px){.ty-box{min-height:0;padding:12px 20px 6px}.ty-box p{font-size:18px}.ty-row{margin-top:0}.ty-cast{bottom:120px;height:60vh}}
+.motion .ty-a.a.in{animation:ty-l .42s cubic-bezier(.2,.8,.3,1)}.motion .ty-a.b.in{animation:ty-r .42s cubic-bezier(.2,.8,.3,1)}.motion .ty-sh.in{animation:ty-s .8s ease-out}.motion .ty-box p{animation:ty-t .3s ease-out}.motion .ty-far,.motion .ty-art,.motion .ty-field{animation:ty-z 16s ease-out both}
+@keyframes ty-l{from{opacity:0;transform:translateX(-50px)}}@keyframes ty-r{from{opacity:0;transform:translateX(50px)}}@keyframes ty-s{from{opacity:0;transform:scale(1.18)}}@keyframes ty-t{from{opacity:0;transform:translateY(7px)}}@keyframes ty-z{from{scale:1}to{scale:1.05}}
+/* летопись */
+.ty-r{display:flex;align-items:center;gap:12px;width:100%;margin-bottom:8px;padding:8px 12px 8px 8px;text-align:left;color:var(--k-dust)}.ty-r img{flex:none;width:58px;height:58px;border-radius:9px;object-fit:cover}.ty-r .k-grow{min-width:0}.ty-r b{display:block;color:var(--k-bone);font-size:20px;line-height:1.15}.ty-r small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:16px}.pl-book .k-h2{display:block;margin:14px 0 8px}
+@media(max-aspect-ratio:11/10),(max-width:600px){.pl-book .pl-stage{flex:0 0 calc(70px + var(--st))}.pl-book .pl-panel{flex:1 1 0}}
+@media(max-width:380px){.ty-top b{font-size:22px}.ty-top small{font-size:14px}.ty .ty-skip{padding:0 11px;font-size:16px}}
 /* Анимации интерфейса. Всё движение — только под html.motion (его ставит ui/08-fx.js), поэтому в «Лёгкой графике»
    и при ошибке скрипта ничего не двигается. Только translate/scale/transform/opacity; длительности — переменные --fx-* из D.FX. */
 
@@ -1296,7 +1339,7 @@ body.inplace{overflow:hidden}body.inplace :is(.top,.hud,.subtabs){display:none}
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
-<script>RITM.assets={"item-blackknight-gloves.webp": "assets/item-blackknight-gloves.webp?v=d0450f38", "item-blackknight-amulet.webp": "assets/item-blackknight-amulet.webp?v=53aaf9f7", "item-blackknight-ring.webp": "assets/item-blackknight-ring.webp?v=f45628bf", "item-blackknight-bracelet.webp": "assets/item-blackknight-bracelet.webp?v=f9e971d9", "item-blackknight-weapon.webp": "assets/item-blackknight-weapon.webp?v=b5ee9912", "item-blackknight-ward.webp": "assets/item-blackknight-ward.webp?v=0e96bde3", "item-mercenary-gloves.webp": "assets/item-mercenary-gloves.webp?v=7e1775dd", "item-mercenary-amulet.webp": "assets/item-mercenary-amulet.webp?v=c9e9a695", "item-mercenary-ring.webp": "assets/item-mercenary-ring.webp?v=f967e8c1", "item-mercenary-bracelet.webp": "assets/item-mercenary-bracelet.webp?v=6ed8cb36", "item-mercenary-weapon.webp": "assets/item-mercenary-weapon.webp?v=d314aa05", "item-mercenary-ward.webp": "assets/item-mercenary-ward.webp?v=2b7625ff", "item-veteran-gloves.webp": "assets/item-veteran-gloves.webp?v=55cd7322", "item-veteran-amulet.webp": "assets/item-veteran-amulet.webp?v=a28970a0", "item-veteran-ring.webp": "assets/item-veteran-ring.webp?v=795ded67", "item-veteran-bracelet.webp": "assets/item-veteran-bracelet.webp?v=eecfc9c9", "item-veteran-weapon.webp": "assets/item-veteran-weapon.webp?v=62eec62e", "item-veteran-ward.webp": "assets/item-veteran-ward.webp?v=a1370e43", "item-guardian-gloves.webp": "assets/item-guardian-gloves.webp?v=7eed8687", "item-guardian-amulet.webp": "assets/item-guardian-amulet.webp?v=43d052b3", "item-guardian-ring.webp": "assets/item-guardian-ring.webp?v=068e309d", "item-guardian-bracelet.webp": "assets/item-guardian-bracelet.webp?v=40bf2b47", "item-guardian-weapon.webp": "assets/item-guardian-weapon.webp?v=1c226d7b", "item-guardian-ward.webp": "assets/item-guardian-ward.webp?v=89d1e4a1", "item-acolyte-gloves.webp": "assets/item-acolyte-gloves.webp?v=d0ece27a", "item-acolyte-amulet.webp": "assets/item-acolyte-amulet.webp?v=bbf95854", "item-acolyte-ring.webp": "assets/item-acolyte-ring.webp?v=7d5accf5", "item-acolyte-bracelet.webp": "assets/item-acolyte-bracelet.webp?v=d83e88c4", "item-acolyte-weapon.webp": "assets/item-acolyte-weapon.webp?v=2edb48c1", "item-acolyte-ward.webp": "assets/item-acolyte-ward.webp?v=81a11fd3", "item-occultist-gloves.webp": "assets/item-occultist-gloves.webp?v=1e409f85", "item-occultist-amulet.webp": "assets/item-occultist-amulet.webp?v=a75c240f", "item-occultist-ring.webp": "assets/item-occultist-ring.webp?v=6d5bf92f", "item-occultist-bracelet.webp": "assets/item-occultist-bracelet.webp?v=d63a35b9", "item-occultist-weapon.webp": "assets/item-occultist-weapon.webp?v=57c10144", "item-occultist-ward.webp": "assets/item-occultist-ward.webp?v=76b860f0", "item-marauder-gloves.webp": "assets/item-marauder-gloves.webp?v=510c5cb9", "item-marauder-amulet.webp": "assets/item-marauder-amulet.webp?v=aa10ba24", "item-marauder-ring.webp": "assets/item-marauder-ring.webp?v=29f84cb1", "item-marauder-bracelet.webp": "assets/item-marauder-bracelet.webp?v=c0c86381", "item-marauder-weapon.webp": "assets/item-marauder-weapon.webp?v=e14b1fa8", "item-marauder-ward.webp": "assets/item-marauder-ward.webp?v=a4979af5", "item-scavenger-gloves.webp": "assets/item-scavenger-gloves.webp?v=5087b461", "item-scavenger-amulet.webp": "assets/item-scavenger-amulet.webp?v=d3d3889f", "item-scavenger-ring.webp": "assets/item-scavenger-ring.webp?v=68006f6e", "item-scavenger-bracelet.webp": "assets/item-scavenger-bracelet.webp?v=7efc84ff", "item-scavenger-weapon.webp": "assets/item-scavenger-weapon.webp?v=ddc2ab59", "item-scavenger-ward.webp": "assets/item-scavenger-ward.webp?v=81b6eb96", "enemy-marauder.webp": "assets/enemy-marauder.webp?v=06f5bcd7", "enemy-acolyte.webp": "assets/enemy-acolyte.webp?v=ec6f77a7", "enemy-veteran.webp": "assets/enemy-veteran.webp?v=ed30328c", "enemy-blackknight.webp": "assets/enemy-blackknight.webp?v=032d9c3d", "enemy-keeper.webp": "assets/enemy-keeper.webp?v=99df36ea", "enemy-executioner.webp": "assets/enemy-executioner.webp?v=206b630d", "enemy-prophet.webp": "assets/enemy-prophet.webp?v=a264546c", "enemy-herald.webp": "assets/enemy-herald.webp?v=4c1f4283", "enemy-overlord.webp": "assets/enemy-overlord.webp?v=dbf09469", "enemy-archivist.webp": "assets/enemy-archivist.webp?v=965358f4", "enemy-ashpriest.webp": "assets/enemy-ashpriest.webp?v=6613d5af", "enemy-devourer.webp": "assets/enemy-devourer.webp?v=67769dcb", "enemy-golem.webp": "assets/enemy-golem.webp?v=77c80484", "enemy-guardian.webp": "assets/enemy-guardian.webp?v=5ae305bb", "enemy-inquisitor.webp": "assets/enemy-inquisitor.webp?v=86785528", "enemy-mercenary.webp": "assets/enemy-mercenary.webp?v=981c85a1", "enemy-occultist.webp": "assets/enemy-occultist.webp?v=7c7c167d", "enemy-scavenger.webp": "assets/enemy-scavenger.webp?v=bd7b1a11", "pet-ferret.webp": "assets/pet-ferret.webp?v=a5e37097", "pet-griffon.webp": "assets/pet-griffon.webp?v=56c32ce5", "pet-moth.webp": "assets/pet-moth.webp?v=6682827a", "pet-rat.webp": "assets/pet-rat.webp?v=5aa5b039", "pet-raven.webp": "assets/pet-raven.webp?v=792a8810", "pet-wolf.webp": "assets/pet-wolf.webp?v=b2ab6503", "act-aim.webp": "assets/act-aim.webp?v=a5d3317f", "act-guard.webp": "assets/act-guard.webp?v=7aa78510", "act-hit.webp": "assets/act-hit.webp?v=30a9d2ea", "act-power.webp": "assets/act-power.webp?v=96cf06e9", "anim-archer-attack.webp": "assets/anim-archer-attack.webp?v=163e4ef5", "anim-archer-hurt.webp": "assets/anim-archer-hurt.webp?v=b0ca1717", "anim-archer-idle.webp": "assets/anim-archer-idle.webp?v=0cd58f59", "anim-arsonist-attack.webp": "assets/anim-arsonist-attack.webp?v=056070e3", "anim-arsonist-hurt.webp": "assets/anim-arsonist-hurt.webp?v=4da4e0f6", "anim-arsonist-idle.webp": "assets/anim-arsonist-idle.webp?v=fc098cfe", "anim-ataman-ability.webp": "assets/anim-ataman-ability.webp?v=1c91603a", "anim-ataman-attack.webp": "assets/anim-ataman-attack.webp?v=3c5a7307", "anim-ataman-hurt.webp": "assets/anim-ataman-hurt.webp?v=14727228", "anim-ataman-idle.webp": "assets/anim-ataman-idle.webp?v=a63672de", "anim-bannerman-attack.webp": "assets/anim-bannerman-attack.webp?v=2933de8f", "anim-bannerman-hurt.webp": "assets/anim-bannerman-hurt.webp?v=be25da2b", "anim-bannerman-idle.webp": "assets/anim-bannerman-idle.webp?v=f37ed72f", "anim-chainbrute-attack.webp": "assets/anim-chainbrute-attack.webp?v=6d71743c", "anim-chainbrute-hurt.webp": "assets/anim-chainbrute-hurt.webp?v=50126cb3", "anim-chainbrute-idle.webp": "assets/anim-chainbrute-idle.webp?v=388a0310", "anim-collector-attack.webp": "assets/anim-collector-attack.webp?v=dd2a81f0", "anim-collector-hurt.webp": "assets/anim-collector-hurt.webp?v=0add08c7", "anim-collector-idle.webp": "assets/anim-collector-idle.webp?v=c0cfa51a", "anim-deserter-attack.webp": "assets/anim-deserter-attack.webp?v=21a39a59", "anim-deserter-hurt.webp": "assets/anim-deserter-hurt.webp?v=4e6fc7b0", "anim-deserter-idle.webp": "assets/anim-deserter-idle.webp?v=fa7f6e74", "anim-duelist-attack.webp": "assets/anim-duelist-attack.webp?v=8a06b595", "anim-duelist-hurt.webp": "assets/anim-duelist-hurt.webp?v=1bef471f", "anim-duelist-idle.webp": "assets/anim-duelist-idle.webp?v=8a08ab64", "anim-guardian-ability.webp": "assets/anim-guardian-ability.webp?v=a451b63f", "anim-guardian-attack.webp": "assets/anim-guardian-attack.webp?v=78c45655", "anim-guardian-hurt.webp": "assets/anim-guardian-hurt.webp?v=3c8a6b55", "anim-guardian-idle.webp": "assets/anim-guardian-idle.webp?v=3a627b10", "anim-hero-human-0-ability.webp": "assets/anim-hero-human-0-ability.webp?v=1ff292f9", "anim-hero-human-0-attack.webp": "assets/anim-hero-human-0-attack.webp?v=cb2554ae", "anim-hero-human-0-hurt.webp": "assets/anim-hero-human-0-hurt.webp?v=b49eb90a", "anim-hero-human-0-idle.webp": "assets/anim-hero-human-0-idle.webp?v=56ceb715", "anim-hero-human-1-ability.webp": "assets/anim-hero-human-1-ability.webp?v=8004bc35", "anim-hero-human-1-attack.webp": "assets/anim-hero-human-1-attack.webp?v=3b527e8e", "anim-hero-human-1-hurt.webp": "assets/anim-hero-human-1-hurt.webp?v=0b37a9a6", "anim-hero-human-1-idle.webp": "assets/anim-hero-human-1-idle.webp?v=4555714e", "anim-lieutenant-ability.webp": "assets/anim-lieutenant-ability.webp?v=910d2a91", "anim-lieutenant-attack.webp": "assets/anim-lieutenant-attack.webp?v=e751dc47", "anim-lieutenant-hurt.webp": "assets/anim-lieutenant-hurt.webp?v=02a4a37e", "anim-lieutenant-idle.webp": "assets/anim-lieutenant-idle.webp?v=45f28c88", "anim-militia-attack.webp": "assets/anim-militia-attack.webp?v=c01f99ae", "anim-militia-hurt.webp": "assets/anim-militia-hurt.webp?v=bd2b3cc9", "anim-militia-idle.webp": "assets/anim-militia-idle.webp?v=2af16c86", "anim-pikeman-attack.webp": "assets/anim-pikeman-attack.webp?v=8441ab26", "anim-pikeman-hurt.webp": "assets/anim-pikeman-hurt.webp?v=d4e725ac", "anim-pikeman-idle.webp": "assets/anim-pikeman-idle.webp?v=48561b0b", "anim-rider-attack.webp": "assets/anim-rider-attack.webp?v=1763ef2f", "anim-rider-hurt.webp": "assets/anim-rider-hurt.webp?v=9b801f87", "anim-rider-idle.webp": "assets/anim-rider-idle.webp?v=5aad10ba", "anim-sergeant-ability.webp": "assets/anim-sergeant-ability.webp?v=fa97b51e", "anim-sergeant-attack.webp": "assets/anim-sergeant-attack.webp?v=680119a8", "anim-sergeant-hurt.webp": "assets/anim-sergeant-hurt.webp?v=40d12130", "anim-sergeant-idle.webp": "assets/anim-sergeant-idle.webp?v=240ff1fc", "anim-smuggler-attack.webp": "assets/anim-smuggler-attack.webp?v=515b7d20", "anim-smuggler-hurt.webp": "assets/anim-smuggler-hurt.webp?v=d32b2606", "anim-smuggler-idle.webp": "assets/anim-smuggler-idle.webp?v=5b051b71", "anim-watchdog-attack.webp": "assets/anim-watchdog-attack.webp?v=92923c80", "anim-watchdog-hurt.webp": "assets/anim-watchdog-hurt.webp?v=75a40506", "anim-watchdog-idle.webp": "assets/anim-watchdog-idle.webp?v=d438d062", "bg-dwarf-0.webp": "assets/bg-dwarf-0.webp?v=f0d19b60", "bg-dwarf-1.webp": "assets/bg-dwarf-1.webp?v=4c912a28", "bg-dwarf-2.webp": "assets/bg-dwarf-2.webp?v=2b764b4f", "bg-elf-0.webp": "assets/bg-elf-0.webp?v=69a04c93", "bg-elf-1.webp": "assets/bg-elf-1.webp?v=3fa9ddee", "bg-elf-2.webp": "assets/bg-elf-2.webp?v=d4c6fb74", "bg-human-0.webp": "assets/bg-human-0.webp?v=180655c8", "bg-human-1.webp": "assets/bg-human-1.webp?v=6a053933", "bg-human-2.webp": "assets/bg-human-2.webp?v=cd88910d", "bg-orc-0.webp": "assets/bg-orc-0.webp?v=44d4605b", "bg-orc-1.webp": "assets/bg-orc-1.webp?v=a35a7d5a", "bg-orc-2.webp": "assets/bg-orc-2.webp?v=62419265", "bg-revenant-0.webp": "assets/bg-revenant-0.webp?v=54cd3d32", "bg-revenant-1.webp": "assets/bg-revenant-1.webp?v=841cfbd1", "bg-revenant-2.webp": "assets/bg-revenant-2.webp?v=b9a6271e", "bg-tiefling-0.webp": "assets/bg-tiefling-0.webp?v=dc8ea5f7", "bg-tiefling-1.webp": "assets/bg-tiefling-1.webp?v=b31fe05f", "bg-tiefling-2.webp": "assets/bg-tiefling-2.webp?v=16b9cb87", "boss-chrono.webp": "assets/boss-chrono.webp?v=d8521bf9", "boss-eclipse.webp": "assets/boss-eclipse.webp?v=defd9927", "boss-king.webp": "assets/boss-king.webp?v=7f74c0cf", "boss-shade.webp": "assets/boss-shade.webp?v=9e952bc0", "camp-elf-tall.webp": "assets/camp-elf-tall.webp?v=d4e6a3a1", "camp-elf.webp": "assets/camp-elf.webp?v=af900c2e", "camp-fire.webp": "assets/camp-fire.webp?v=d58e6ad4", "camp-human-tall.webp": "assets/camp-human-tall.webp?v=1e9a22d6", "camp-human.webp": "assets/camp-human.webp?v=0f1f53a3", "ch-dwarf-1.webp": "assets/ch-dwarf-1.webp?v=c984c4ed", "ch-dwarf-2.webp": "assets/ch-dwarf-2.webp?v=dfb1e5bd", "ch-dwarf-3.webp": "assets/ch-dwarf-3.webp?v=853fac35", "ch-dwarf-4.webp": "assets/ch-dwarf-4.webp?v=d1af9595", "ch-dwarf-5.webp": "assets/ch-dwarf-5.webp?v=12efebfb", "ch-elf-1.webp": "assets/ch-elf-1.webp?v=99cea916", "ch-elf-2.webp": "assets/ch-elf-2.webp?v=249dc313", "ch-elf-3.webp": "assets/ch-elf-3.webp?v=afb74ec8", "ch-elf-4.webp": "assets/ch-elf-4.webp?v=6e83cae8", "ch-elf-5.webp": "assets/ch-elf-5.webp?v=12b79aea", "ch-human-1.webp": "assets/ch-human-1.webp?v=6bb69e35", "ch-human-2.webp": "assets/ch-human-2.webp?v=4bf5f451", "ch-human-3.webp": "assets/ch-human-3.webp?v=971fab37", "ch-human-4.webp": "assets/ch-human-4.webp?v=713ef382", "ch-human-5.webp": "assets/ch-human-5.webp?v=c079cece", "ch-orc-1.webp": "assets/ch-orc-1.webp?v=271ca2f5", "ch-orc-2.webp": "assets/ch-orc-2.webp?v=cf5bbd2b", "ch-orc-3.webp": "assets/ch-orc-3.webp?v=a5691844", "ch-orc-4.webp": "assets/ch-orc-4.webp?v=1407cf72", "ch-orc-5.webp": "assets/ch-orc-5.webp?v=94602ab0", "ch-revenant-1.webp": "assets/ch-revenant-1.webp?v=02e7594e", "ch-revenant-2.webp": "assets/ch-revenant-2.webp?v=cd4abfee", "ch-revenant-3.webp": "assets/ch-revenant-3.webp?v=5c4a1437", "ch-revenant-4.webp": "assets/ch-revenant-4.webp?v=44dd094e", "ch-revenant-5.webp": "assets/ch-revenant-5.webp?v=dc87fa44", "ch-tiefling-1.webp": "assets/ch-tiefling-1.webp?v=8c6b6416", "ch-tiefling-2.webp": "assets/ch-tiefling-2.webp?v=07bdf993", "ch-tiefling-3.webp": "assets/ch-tiefling-3.webp?v=a782f236", "ch-tiefling-4.webp": "assets/ch-tiefling-4.webp?v=3f51efcc", "ch-tiefling-5.webp": "assets/ch-tiefling-5.webp?v=b3f40d6c", "dusk-elf-tall.webp": "assets/dusk-elf-tall.webp?v=05f28262", "dusk-elf.webp": "assets/dusk-elf.webp?v=ccd13fa2", "dusk-human-tall.webp": "assets/dusk-human-tall.webp?v=c47a9404", "dusk-human.webp": "assets/dusk-human.webp?v=2769a0e0", "enemy-agitator.webp": "assets/enemy-agitator.webp?v=9a282a9f", "enemy-archer.webp": "assets/enemy-archer.webp?v=64b01a20", "enemy-arsonist.webp": "assets/enemy-arsonist.webp?v=35e9314c", "enemy-ataman.webp": "assets/enemy-ataman.webp?v=3b7e6e84", "enemy-bannerman.webp": "assets/enemy-bannerman.webp?v=34b1651b", "enemy-censer.webp": "assets/enemy-censer.webp?v=cc226707", "enemy-chainbrute.webp": "assets/enemy-chainbrute.webp?v=6c843eae", "enemy-collector.webp": "assets/enemy-collector.webp?v=7a85235d", "enemy-confessor.webp": "assets/enemy-confessor.webp?v=9bdde0c0", "enemy-crier.webp": "assets/enemy-crier.webp?v=45490066", "enemy-crownshadow.webp": "assets/enemy-crownshadow.webp?v=4960a2d3", "enemy-deserter.webp": "assets/enemy-deserter.webp?v=0f483e63", "enemy-duelist.webp": "assets/enemy-duelist.webp?v=2c6d9341", "enemy-hanged.webp": "assets/enemy-hanged.webp?v=671a18ef", "enemy-headsman.webp": "assets/enemy-headsman.webp?v=0c3d93ab", "enemy-jailer.webp": "assets/enemy-jailer.webp?v=247a435d", "enemy-judge.webp": "assets/enemy-judge.webp?v=fbf6c8eb", "enemy-lieutenant.webp": "assets/enemy-lieutenant.webp?v=542311bb", "enemy-militia.webp": "assets/enemy-militia.webp?v=b25f068a", "enemy-pikeman.webp": "assets/enemy-pikeman.webp?v=4a8ab80f", "enemy-punisher.webp": "assets/enemy-punisher.webp?v=6761f7a5", "enemy-renegade.webp": "assets/enemy-renegade.webp?v=1c29ae4d", "enemy-rider.webp": "assets/enemy-rider.webp?v=f8bf4fae", "enemy-sergeant.webp": "assets/enemy-sergeant.webp?v=1f35ae65", "enemy-sister.webp": "assets/enemy-sister.webp?v=c9baf7df", "enemy-smuggler.webp": "assets/enemy-smuggler.webp?v=1d40c9c3", "enemy-tracker.webp": "assets/enemy-tracker.webp?v=0d9cea90", "enemy-watchdog.webp": "assets/enemy-watchdog.webp?v=5c92c999", "enemy-watchman.webp": "assets/enemy-watchman.webp?v=98548991", "enemy-zealot.webp": "assets/enemy-zealot.webp?v=94b1da93", "ev-altar.webp": "assets/ev-altar.webp?v=8b222b5b", "ev-cache.webp": "assets/ev-cache.webp?v=9d517c15", "ev-camp.webp": "assets/ev-camp.webp?v=3fde7ea6", "ev-chest.webp": "assets/ev-chest.webp?v=af34959e", "ev-merchant.webp": "assets/ev-merchant.webp?v=bba62185", "ev-shrine.webp": "assets/ev-shrine.webp?v=81cce552", "ev-spring.webp": "assets/ev-spring.webp?v=983e0f00", "ev-wanderer.webp": "assets/ev-wanderer.webp?v=0339b734", "far-chrono.webp": "assets/far-chrono.webp?v=b5bdc2b9", "far-eclipse.webp": "assets/far-eclipse.webp?v=44cbdf96", "far-king.webp": "assets/far-king.webp?v=43df5d3b", "far-shade.webp": "assets/far-shade.webp?v=5f658551", "field-human-1-5-tall.webp": "assets/field-human-1-5-tall.webp?v=a0b2bb77", "field-human-1-5.webp": "assets/field-human-1-5.webp?v=70730120", "field-human-1-tall.webp": "assets/field-human-1-tall.webp?v=0878d6fa", "field-human-1.webp": "assets/field-human-1.webp?v=2f1a59cc", "field-human-2-5-tall.webp": "assets/field-human-2-5-tall.webp?v=b15ade00", "field-human-2-5.webp": "assets/field-human-2-5.webp?v=9df2d77e", "field-human-2-tall.webp": "assets/field-human-2-tall.webp?v=91d4a36f", "field-human-2.webp": "assets/field-human-2.webp?v=95aec525", "field-plain.webp": "assets/field-plain.webp?v=2ab395be", "fig-archer.webp": "assets/fig-archer.webp?v=0dd5cd0e", "fig-arsonist.webp": "assets/fig-arsonist.webp?v=81e4acd9", "fig-ataman.webp": "assets/fig-ataman.webp?v=f239a5a6", "fig-bannerman.webp": "assets/fig-bannerman.webp?v=fe1237c9", "fig-chainbrute.webp": "assets/fig-chainbrute.webp?v=f4681fc1", "fig-collector.webp": "assets/fig-collector.webp?v=aaa945d6", "fig-deserter.webp": "assets/fig-deserter.webp?v=6e84a4e8", "fig-duelist.webp": "assets/fig-duelist.webp?v=9b7398a4", "fig-guardian.webp": "assets/fig-guardian.webp?v=98a111b2", "fig-lieutenant.webp": "assets/fig-lieutenant.webp?v=8234cf18", "fig-militia.webp": "assets/fig-militia.webp?v=8c3ed85d", "fig-pikeman.webp": "assets/fig-pikeman.webp?v=8daf7956", "fig-rider.webp": "assets/fig-rider.webp?v=30d4792d", "fig-sergeant.webp": "assets/fig-sergeant.webp?v=60c48712", "fig-smuggler.webp": "assets/fig-smuggler.webp?v=6a63b03e", "fig-watchdog.webp": "assets/fig-watchdog.webp?v=a6db4a75", "hero-dwarf-0.webp": "assets/hero-dwarf-0.webp?v=0cb993ec", "hero-dwarf-1.webp": "assets/hero-dwarf-1.webp?v=dd3188f2", "hero-dwarf-2.webp": "assets/hero-dwarf-2.webp?v=fc71e89a", "hero-dwarf-3.webp": "assets/hero-dwarf-3.webp?v=bb604da5", "hero-dwarf-4.webp": "assets/hero-dwarf-4.webp?v=83819e26", "hero-dwarf-5.webp": "assets/hero-dwarf-5.webp?v=26f782fb", "hero-elf-0.webp": "assets/hero-elf-0.webp?v=d82bf899", "hero-elf-1.webp": "assets/hero-elf-1.webp?v=339c9c28", "hero-elf-2.webp": "assets/hero-elf-2.webp?v=441673a4", "hero-elf-3.webp": "assets/hero-elf-3.webp?v=91fc8413", "hero-elf-4.webp": "assets/hero-elf-4.webp?v=8d8342d3", "hero-elf-5.webp": "assets/hero-elf-5.webp?v=f5d4be80", "hero-human-0.webp": "assets/hero-human-0.webp?v=121c8b4a", "hero-human-1.webp": "assets/hero-human-1.webp?v=87ea34a2", "hero-human-2.webp": "assets/hero-human-2.webp?v=4d4775fa", "hero-human-3.webp": "assets/hero-human-3.webp?v=468cb512", "hero-human-4.webp": "assets/hero-human-4.webp?v=32a01aa2", "hero-human-5.webp": "assets/hero-human-5.webp?v=1cd0d185", "hero-orc-0.webp": "assets/hero-orc-0.webp?v=1a668801", "hero-orc-1.webp": "assets/hero-orc-1.webp?v=780538c7", "hero-orc-2.webp": "assets/hero-orc-2.webp?v=6883c311", "hero-orc-3.webp": "assets/hero-orc-3.webp?v=88b5630f", "hero-orc-4.webp": "assets/hero-orc-4.webp?v=80b2690d", "hero-orc-5.webp": "assets/hero-orc-5.webp?v=cd4a6f17", "hero-revenant-0.webp": "assets/hero-revenant-0.webp?v=a4a907b7", "hero-revenant-1.webp": "assets/hero-revenant-1.webp?v=92517abc", "hero-revenant-2.webp": "assets/hero-revenant-2.webp?v=04b5ea5e", "hero-revenant-3.webp": "assets/hero-revenant-3.webp?v=1b499ea7", "hero-revenant-4.webp": "assets/hero-revenant-4.webp?v=d9da2de8", "hero-revenant-5.webp": "assets/hero-revenant-5.webp?v=c70e7877", "hero-tiefling-0.webp": "assets/hero-tiefling-0.webp?v=c9bc4421", "hero-tiefling-1.webp": "assets/hero-tiefling-1.webp?v=49da0c13", "hero-tiefling-2.webp": "assets/hero-tiefling-2.webp?v=f6fd4ed0", "hero-tiefling-3.webp": "assets/hero-tiefling-3.webp?v=9df96765", "hero-tiefling-4.webp": "assets/hero-tiefling-4.webp?v=22dc128b", "hero-tiefling-5.webp": "assets/hero-tiefling-5.webp?v=05a7d0b0", "item-archivist-amulet.webp": "assets/item-archivist-amulet.webp?v=7cd9e3be", "item-archivist-bracelet.webp": "assets/item-archivist-bracelet.webp?v=53e0c6ca", "item-archivist-gloves.webp": "assets/item-archivist-gloves.webp?v=6ca1b364", "item-archivist-ring.webp": "assets/item-archivist-ring.webp?v=b2242424", "item-archivist-ward.webp": "assets/item-archivist-ward.webp?v=5ebd1e40", "item-archivist-weapon.webp": "assets/item-archivist-weapon.webp?v=305212b4", "item-ashpriest-amulet.webp": "assets/item-ashpriest-amulet.webp?v=0a371802", "item-ashpriest-bracelet.webp": "assets/item-ashpriest-bracelet.webp?v=77a5fa1a", "item-ashpriest-gloves.webp": "assets/item-ashpriest-gloves.webp?v=50c52756", "item-ashpriest-ring.webp": "assets/item-ashpriest-ring.webp?v=b4f264c4", "item-ashpriest-ward.webp": "assets/item-ashpriest-ward.webp?v=6662bce9", "item-ashpriest-weapon.webp": "assets/item-ashpriest-weapon.webp?v=642c49f7", "item-ashvoice-amulet.webp": "assets/item-ashvoice-amulet.webp?v=717b81ab", "item-ashvoice-bracelet.webp": "assets/item-ashvoice-bracelet.webp?v=6ceae2c9", "item-ashvoice-gloves.webp": "assets/item-ashvoice-gloves.webp?v=ac30cb23", "item-ashvoice-ring.webp": "assets/item-ashvoice-ring.webp?v=9640f000", "item-ashvoice-ward.webp": "assets/item-ashvoice-ward.webp?v=95b70fb2", "item-ashvoice-weapon.webp": "assets/item-ashvoice-weapon.webp?v=734cadfa", "item-ataman-amulet.webp": "assets/item-ataman-amulet.webp?v=d3638915", "item-ataman-bracelet.webp": "assets/item-ataman-bracelet.webp?v=e4e90cec", "item-ataman-gloves.webp": "assets/item-ataman-gloves.webp?v=48d234fb", "item-ataman-ring.webp": "assets/item-ataman-ring.webp?v=c8ccf7f0", "item-ataman-ward.webp": "assets/item-ataman-ward.webp?v=3e011f04", "item-ataman-weapon.webp": "assets/item-ataman-weapon.webp?v=4859ff72", "item-brander-amulet.webp": "assets/item-brander-amulet.webp?v=cb5b4584", "item-brander-bracelet.webp": "assets/item-brander-bracelet.webp?v=4f657a38", "item-brander-gloves.webp": "assets/item-brander-gloves.webp?v=64f4b655", "item-brander-ring.webp": "assets/item-brander-ring.webp?v=bcee176d", "item-brander-ward.webp": "assets/item-brander-ward.webp?v=17342d64", "item-brander-weapon.webp": "assets/item-brander-weapon.webp?v=f9d49ecc", "item-crownshadow-amulet.webp": "assets/item-crownshadow-amulet.webp?v=71668561", "item-crownshadow-bracelet.webp": "assets/item-crownshadow-bracelet.webp?v=a1d7de4f", "item-crownshadow-gloves.webp": "assets/item-crownshadow-gloves.webp?v=ef179bfa", "item-crownshadow-ring.webp": "assets/item-crownshadow-ring.webp?v=e4b7b12e", "item-crownshadow-ward.webp": "assets/item-crownshadow-ward.webp?v=20d79e19", "item-crownshadow-weapon.webp": "assets/item-crownshadow-weapon.webp?v=62b8c102", "item-devourer-amulet.webp": "assets/item-devourer-amulet.webp?v=6356f945", "item-devourer-bracelet.webp": "assets/item-devourer-bracelet.webp?v=e33af4f6", "item-devourer-gloves.webp": "assets/item-devourer-gloves.webp?v=ac34d045", "item-devourer-ring.webp": "assets/item-devourer-ring.webp?v=c4b8ddfe", "item-devourer-ward.webp": "assets/item-devourer-ward.webp?v=c91b8e60", "item-devourer-weapon.webp": "assets/item-devourer-weapon.webp?v=83b2437d", "item-dwarfshadow-amulet.webp": "assets/item-dwarfshadow-amulet.webp?v=01c13fb5", "item-dwarfshadow-bracelet.webp": "assets/item-dwarfshadow-bracelet.webp?v=a6cc9290", "item-dwarfshadow-gloves.webp": "assets/item-dwarfshadow-gloves.webp?v=ed7a139c", "item-dwarfshadow-ring.webp": "assets/item-dwarfshadow-ring.webp?v=1f3177a6", "item-dwarfshadow-ward.webp": "assets/item-dwarfshadow-ward.webp?v=168c32ae", "item-dwarfshadow-weapon.webp": "assets/item-dwarfshadow-weapon.webp?v=1196ad6b", "item-elfshadow-amulet.webp": "assets/item-elfshadow-amulet.webp?v=570e3c20", "item-elfshadow-bracelet.webp": "assets/item-elfshadow-bracelet.webp?v=6a1bd2c7", "item-elfshadow-gloves.webp": "assets/item-elfshadow-gloves.webp?v=f91cfac5", "item-elfshadow-ring.webp": "assets/item-elfshadow-ring.webp?v=3fd6e163", "item-elfshadow-ward.webp": "assets/item-elfshadow-ward.webp?v=08a2d906", "item-elfshadow-weapon.webp": "assets/item-elfshadow-weapon.webp?v=9aae0440", "item-executioner-amulet.webp": "assets/item-executioner-amulet.webp?v=441fa81b", "item-executioner-bracelet.webp": "assets/item-executioner-bracelet.webp?v=574c5e50", "item-executioner-gloves.webp": "assets/item-executioner-gloves.webp?v=91f93da4", "item-executioner-ring.webp": "assets/item-executioner-ring.webp?v=7b658df3", "item-executioner-ward.webp": "assets/item-executioner-ward.webp?v=a0c86633", "item-executioner-weapon.webp": "assets/item-executioner-weapon.webp?v=3d089863", "item-fordlord-amulet.webp": "assets/item-fordlord-amulet.webp?v=1edc2d76", "item-fordlord-bracelet.webp": "assets/item-fordlord-bracelet.webp?v=e4b73aaa", "item-fordlord-gloves.webp": "assets/item-fordlord-gloves.webp?v=580f2633", "item-fordlord-ring.webp": "assets/item-fordlord-ring.webp?v=da6acc67", "item-fordlord-ward.webp": "assets/item-fordlord-ward.webp?v=529c1be1", "item-fordlord-weapon.webp": "assets/item-fordlord-weapon.webp?v=e26ae4ef", "item-gatekeeper-amulet.webp": "assets/item-gatekeeper-amulet.webp?v=83920f34", "item-gatekeeper-bracelet.webp": "assets/item-gatekeeper-bracelet.webp?v=24127160", "item-gatekeeper-gloves.webp": "assets/item-gatekeeper-gloves.webp?v=0bc66cce", "item-gatekeeper-ring.webp": "assets/item-gatekeeper-ring.webp?v=a73534cb", "item-gatekeeper-ward.webp": "assets/item-gatekeeper-ward.webp?v=56a1837b", "item-gatekeeper-weapon.webp": "assets/item-gatekeeper-weapon.webp?v=10f3b412", "item-golem-amulet.webp": "assets/item-golem-amulet.webp?v=ec9bb65c", "item-golem-bracelet.webp": "assets/item-golem-bracelet.webp?v=03454a55", "item-golem-gloves.webp": "assets/item-golem-gloves.webp?v=6f2e4353", "item-golem-ring.webp": "assets/item-golem-ring.webp?v=93921853", "item-golem-ward.webp": "assets/item-golem-ward.webp?v=5c6513e7", "item-golem-weapon.webp": "assets/item-golem-weapon.webp?v=fffcc30e", "item-herald-amulet.webp": "assets/item-herald-amulet.webp?v=92357632", "item-herald-bracelet.webp": "assets/item-herald-bracelet.webp?v=51c8af5e", "item-herald-gloves.webp": "assets/item-herald-gloves.webp?v=0cd8c886", "item-herald-ring.webp": "assets/item-herald-ring.webp?v=df10f211", "item-herald-ward.webp": "assets/item-herald-ward.webp?v=bdae9f2e", "item-herald-weapon.webp": "assets/item-herald-weapon.webp?v=131fe690", "item-inquisitor-amulet.webp": "assets/item-inquisitor-amulet.webp?v=1a3d220e", "item-inquisitor-bracelet.webp": "assets/item-inquisitor-bracelet.webp?v=37f3c5be", "item-inquisitor-gloves.webp": "assets/item-inquisitor-gloves.webp?v=792d0630", "item-inquisitor-ring.webp": "assets/item-inquisitor-ring.webp?v=8bdc0139", "item-inquisitor-ward.webp": "assets/item-inquisitor-ward.webp?v=84e3c91b", "item-inquisitor-weapon.webp": "assets/item-inquisitor-weapon.webp?v=42010466", "item-keeper-amulet.webp": "assets/item-keeper-amulet.webp?v=6f393059", "item-keeper-bracelet.webp": "assets/item-keeper-bracelet.webp?v=38a332c0", "item-keeper-gloves.webp": "assets/item-keeper-gloves.webp?v=04d9bf6b", "item-keeper-ring.webp": "assets/item-keeper-ring.webp?v=b3d31a79", "item-keeper-ward.webp": "assets/item-keeper-ward.webp?v=212c1089", "item-keeper-weapon.webp": "assets/item-keeper-weapon.webp?v=6b44eaf4", "item-orcshadow-amulet.webp": "assets/item-orcshadow-amulet.webp?v=17b103e6", "item-orcshadow-bracelet.webp": "assets/item-orcshadow-bracelet.webp?v=064c1d53", "item-orcshadow-gloves.webp": "assets/item-orcshadow-gloves.webp?v=86b18923", "item-orcshadow-ring.webp": "assets/item-orcshadow-ring.webp?v=8ea23539", "item-orcshadow-ward.webp": "assets/item-orcshadow-ward.webp?v=d49d6940", "item-orcshadow-weapon.webp": "assets/item-orcshadow-weapon.webp?v=faa9bec6", "item-overlord-amulet.webp": "assets/item-overlord-amulet.webp?v=eac5339c", "item-overlord-bracelet.webp": "assets/item-overlord-bracelet.webp?v=3ba4677f", "item-overlord-gloves.webp": "assets/item-overlord-gloves.webp?v=71fec36e", "item-overlord-ring.webp": "assets/item-overlord-ring.webp?v=0e6e5b3c", "item-overlord-ward.webp": "assets/item-overlord-ward.webp?v=ca174aad", "item-overlord-weapon.webp": "assets/item-overlord-weapon.webp?v=4feceda5", "item-overseer-amulet.webp": "assets/item-overseer-amulet.webp?v=6b34eb40", "item-overseer-bracelet.webp": "assets/item-overseer-bracelet.webp?v=4919c3a0", "item-overseer-gloves.webp": "assets/item-overseer-gloves.webp?v=513189d0", "item-overseer-ring.webp": "assets/item-overseer-ring.webp?v=eca97df0", "item-overseer-ward.webp": "assets/item-overseer-ward.webp?v=162e8fed", "item-overseer-weapon.webp": "assets/item-overseer-weapon.webp?v=2aac62ad", "item-prophet-amulet.webp": "assets/item-prophet-amulet.webp?v=ccbba9a7", "item-prophet-bracelet.webp": "assets/item-prophet-bracelet.webp?v=46b1d8a9", "item-prophet-gloves.webp": "assets/item-prophet-gloves.webp?v=593b2bcc", "item-prophet-ring.webp": "assets/item-prophet-ring.webp?v=c734c23d", "item-prophet-ward.webp": "assets/item-prophet-ward.webp?v=9277e9cc", "item-prophet-weapon.webp": "assets/item-prophet-weapon.webp?v=31c3393e", "item-revenantshadow-amulet.webp": "assets/item-revenantshadow-amulet.webp?v=c486ad6a", "item-revenantshadow-bracelet.webp": "assets/item-revenantshadow-bracelet.webp?v=49dee14e", "item-revenantshadow-gloves.webp": "assets/item-revenantshadow-gloves.webp?v=1be817a6", "item-revenantshadow-ring.webp": "assets/item-revenantshadow-ring.webp?v=fd838d53", "item-revenantshadow-ward.webp": "assets/item-revenantshadow-ward.webp?v=53d095f5", "item-revenantshadow-weapon.webp": "assets/item-revenantshadow-weapon.webp?v=02241420", "item-tieflingshadow-amulet.webp": "assets/item-tieflingshadow-amulet.webp?v=fbc64299", "item-tieflingshadow-bracelet.webp": "assets/item-tieflingshadow-bracelet.webp?v=45ba548b", "item-tieflingshadow-gloves.webp": "assets/item-tieflingshadow-gloves.webp?v=fd0a466a", "item-tieflingshadow-ring.webp": "assets/item-tieflingshadow-ring.webp?v=688ba4aa", "item-tieflingshadow-ward.webp": "assets/item-tieflingshadow-ward.webp?v=c9e274ae", "item-tieflingshadow-weapon.webp": "assets/item-tieflingshadow-weapon.webp?v=1974863e", "land-dwarf.webp": "assets/land-dwarf.webp?v=671de446", "land-elf.webp": "assets/land-elf.webp?v=b241b14b", "land-human.webp": "assets/land-human.webp?v=b2539671", "land-orc.webp": "assets/land-orc.webp?v=5282ad96", "land-revenant.webp": "assets/land-revenant.webp?v=220c59e8", "land-tiefling.webp": "assets/land-tiefling.webp?v=eec18af9", "map-dwarf.webp": "assets/map-dwarf.webp?v=d41c9619", "map-elf.webp": "assets/map-elf.webp?v=adcd5b41", "map-human-1-1-tall.webp": "assets/map-human-1-1-tall.webp?v=f5a63d42", "map-human-1-1.webp": "assets/map-human-1-1.webp?v=89165727", "map-human-1-2-tall.webp": "assets/map-human-1-2-tall.webp?v=bee57443", "map-human-1-2.webp": "assets/map-human-1-2.webp?v=fafd9784", "map-human-1-3-tall.webp": "assets/map-human-1-3-tall.webp?v=7a867f6f", "map-human-1-3.webp": "assets/map-human-1-3.webp?v=6d946362", "map-human-1-4-tall.webp": "assets/map-human-1-4-tall.webp?v=8c1e1456", "map-human-1-4.webp": "assets/map-human-1-4.webp?v=701e67b2", "map-human-1-5-tall.webp": "assets/map-human-1-5-tall.webp?v=ae4437e9", "map-human-1-5.webp": "assets/map-human-1-5.webp?v=3fad6f2c", "map-human-2-4-tall.webp": "assets/map-human-2-4-tall.webp?v=6fa32c73", "map-human-2-4.webp": "assets/map-human-2-4.webp?v=82a65027", "map-human-2-5-tall.webp": "assets/map-human-2-5-tall.webp?v=5b5907e7", "map-human-2-5.webp": "assets/map-human-2-5.webp?v=5409719c", "map-human-2-tall.webp": "assets/map-human-2-tall.webp?v=e103e146", "map-human-2.webp": "assets/map-human-2.webp?v=059617e2", "map-human.webp": "assets/map-human.webp?v=81ae00ab", "map-orc.webp": "assets/map-orc.webp?v=0e92ea78", "map-revenant.webp": "assets/map-revenant.webp?v=494ba2d5", "map-tiefling.webp": "assets/map-tiefling.webp?v=a90d3d6c", "node-boss.webp": "assets/node-boss.webp?v=c37608bd", "node-camp.webp": "assets/node-camp.webp?v=5558fd6a", "node-chest.webp": "assets/node-chest.webp?v=6cee73db", "node-elite.webp": "assets/node-elite.webp?v=e5af7e26", "node-event.webp": "assets/node-event.webp?v=a9ba0974", "node-fight.webp": "assets/node-fight.webp?v=9cb23b75", "node-lord.webp": "assets/node-lord.webp?v=fb41c3f2", "node-merchant.webp": "assets/node-merchant.webp?v=147f43f9", "node-shrine.webp": "assets/node-shrine.webp?v=8d25ca7d", "pet-beetle.webp": "assets/pet-beetle.webp?v=a97ed828", "pet-lynx.webp": "assets/pet-lynx.webp?v=46d5c72c", "pet-owl.webp": "assets/pet-owl.webp?v=07c00906", "pet-phoenix.webp": "assets/pet-phoenix.webp?v=04616996", "pet-twincat.webp": "assets/pet-twincat.webp?v=a72e011e", "pet-whale.webp": "assets/pet-whale.webp?v=756f96e6", "place-forge-elf.webp": "assets/place-forge-elf.webp?v=58c6601c", "place-forge-human.webp": "assets/place-forge-human.webp?v=0561977a", "place-pets-elf.webp": "assets/place-pets-elf.webp?v=ef76254a", "place-pets-human.webp": "assets/place-pets-human.webp?v=8a70c986", "place-squad-elf-tall.webp": "assets/place-squad-elf-tall.webp?v=6883f5b0", "place-squad-elf.webp": "assets/place-squad-elf.webp?v=1c0b8681", "place-squad-human-tall.webp": "assets/place-squad-human-tall.webp?v=fe64869f", "place-squad-human.webp": "assets/place-squad-human.webp?v=6830ff62", "place-treasury-elf.webp": "assets/place-treasury-elf.webp?v=bd322fbc", "place-treasury-human.webp": "assets/place-treasury-human.webp?v=74e6f01d", "race-dwarf.webp": "assets/race-dwarf.webp?v=53ac6452", "race-elf.webp": "assets/race-elf.webp?v=33e1b52e", "race-human.webp": "assets/race-human.webp?v=803124ca", "race-orc.webp": "assets/race-orc.webp?v=57b3d97c", "race-revenant.webp": "assets/race-revenant.webp?v=9f7cc26f", "race-tiefling.webp": "assets/race-tiefling.webp?v=5c1802ff", "shadow-dwarf.webp": "assets/shadow-dwarf.webp?v=d78fc737", "shadow-elf.webp": "assets/shadow-elf.webp?v=c4c0007c", "shadow-human.webp": "assets/shadow-human.webp?v=85d3a6fe", "shadow-orc.webp": "assets/shadow-orc.webp?v=42bd34fe", "shadow-revenant.webp": "assets/shadow-revenant.webp?v=a1b09bb1", "shadow-tiefling.webp": "assets/shadow-tiefling.webp?v=c0ca3e8e", "skill-breath.webp": "assets/skill-breath.webp?v=c7b13910", "skill-cleave.webp": "assets/skill-cleave.webp?v=2878006c", "skill-focus.webp": "assets/skill-focus.webp?v=a3c7eeb8", "skill-riposte.webp": "assets/skill-riposte.webp?v=2a6b38f9", "skill-stance.webp": "assets/skill-stance.webp?v=bf1d2f46", "skill-whirl.webp": "assets/skill-whirl.webp?v=31e79b0e", "story-dwarf.webp": "assets/story-dwarf.webp?v=fea6fb62", "story-elf.webp": "assets/story-elf.webp?v=760c7ff5", "story-human.webp": "assets/story-human.webp?v=8dcf6324", "story-orc.webp": "assets/story-orc.webp?v=0b83d229", "story-revenant.webp": "assets/story-revenant.webp?v=21bfe397", "story-tiefling.webp": "assets/story-tiefling.webp?v=e7224050", "tab-arsenal.webp": "assets/tab-arsenal.webp?v=2a392165", "tab-hero.webp": "assets/tab-hero.webp?v=7214dc1a", "tab-money.webp": "assets/tab-money.webp?v=102c5505", "tab-trek.webp": "assets/tab-trek.webp?v=5cccc3aa", "tex-card.webp": "assets/tex-card.webp?v=4b55bf86", "tex-metal.webp": "assets/tex-metal.webp?v=08db78bd", "tex-page.webp": "assets/tex-page.webp?v=3f8da9b7", "tex-parch.webp": "assets/tex-parch.webp?v=599d47bc", "tex-sheet.webp": "assets/tex-sheet.webp?v=b8d8395b", "tex-wall.webp": "assets/tex-wall.webp?v=5e017d7f", "ui-scroll.webp": "assets/ui-scroll.webp?v=1ebeb43e", "ui-seal-green.webp": "assets/ui-seal-green.webp?v=fb22de5e", "ui-seal-steel.webp": "assets/ui-seal-steel.webp?v=94dacef7", "ui-seal.webp": "assets/ui-seal.webp?v=3217868c", "ui-stone-blade.webp": "assets/ui-stone-blade.webp?v=694b8d09", "ui-stone-scroll.webp": "assets/ui-stone-scroll.webp?v=7e5d3257", "ui-stone-will.webp": "assets/ui-stone-will.webp?v=a45d4c51", "vfx-arsonist-burst.webp": "assets/vfx-arsonist-burst.webp?v=1dd6c960", "vfx-arsonist-pot.webp": "assets/vfx-arsonist-pot.webp?v=7c228091", "vfx-ataman-aura.webp": "assets/vfx-ataman-aura.webp?v=0d0550c6", "vfx-ataman-ball.webp": "assets/vfx-ataman-ball.webp?v=10c0af81", "vfx-ataman-bite.webp": "assets/vfx-ataman-bite.webp?v=ad2a3ab4", "vfx-ataman-boom.webp": "assets/vfx-ataman-boom.webp?v=1d63ca9a", "vfx-ataman-crater.webp": "assets/vfx-ataman-crater.webp?v=0736cb36", "vfx-ataman-hit.webp": "assets/vfx-ataman-hit.webp?v=eab58e7d", "vfx-ataman-tp.webp": "assets/vfx-ataman-tp.webp?v=d9684fd0", "vfx-guardian-aura.webp": "assets/vfx-guardian-aura.webp?v=75107b8b", "vfx-guardian-hit.webp": "assets/vfx-guardian-hit.webp?v=879abb0d", "vfx-guardian-lion.webp": "assets/vfx-guardian-lion.webp?v=f7c16820", "vfx-guardian-tp.webp": "assets/vfx-guardian-tp.webp?v=342bdfdf"};</script>
+<script>RITM.assets={"item-blackknight-gloves.webp": "assets/item-blackknight-gloves.webp?v=d0450f38", "item-blackknight-amulet.webp": "assets/item-blackknight-amulet.webp?v=53aaf9f7", "item-blackknight-ring.webp": "assets/item-blackknight-ring.webp?v=f45628bf", "item-blackknight-bracelet.webp": "assets/item-blackknight-bracelet.webp?v=f9e971d9", "item-blackknight-weapon.webp": "assets/item-blackknight-weapon.webp?v=b5ee9912", "item-blackknight-ward.webp": "assets/item-blackknight-ward.webp?v=0e96bde3", "item-mercenary-gloves.webp": "assets/item-mercenary-gloves.webp?v=7e1775dd", "item-mercenary-amulet.webp": "assets/item-mercenary-amulet.webp?v=c9e9a695", "item-mercenary-ring.webp": "assets/item-mercenary-ring.webp?v=f967e8c1", "item-mercenary-bracelet.webp": "assets/item-mercenary-bracelet.webp?v=6ed8cb36", "item-mercenary-weapon.webp": "assets/item-mercenary-weapon.webp?v=d314aa05", "item-mercenary-ward.webp": "assets/item-mercenary-ward.webp?v=2b7625ff", "item-veteran-gloves.webp": "assets/item-veteran-gloves.webp?v=55cd7322", "item-veteran-amulet.webp": "assets/item-veteran-amulet.webp?v=a28970a0", "item-veteran-ring.webp": "assets/item-veteran-ring.webp?v=795ded67", "item-veteran-bracelet.webp": "assets/item-veteran-bracelet.webp?v=eecfc9c9", "item-veteran-weapon.webp": "assets/item-veteran-weapon.webp?v=62eec62e", "item-veteran-ward.webp": "assets/item-veteran-ward.webp?v=a1370e43", "item-guardian-gloves.webp": "assets/item-guardian-gloves.webp?v=7eed8687", "item-guardian-amulet.webp": "assets/item-guardian-amulet.webp?v=43d052b3", "item-guardian-ring.webp": "assets/item-guardian-ring.webp?v=068e309d", "item-guardian-bracelet.webp": "assets/item-guardian-bracelet.webp?v=40bf2b47", "item-guardian-weapon.webp": "assets/item-guardian-weapon.webp?v=1c226d7b", "item-guardian-ward.webp": "assets/item-guardian-ward.webp?v=89d1e4a1", "item-acolyte-gloves.webp": "assets/item-acolyte-gloves.webp?v=d0ece27a", "item-acolyte-amulet.webp": "assets/item-acolyte-amulet.webp?v=bbf95854", "item-acolyte-ring.webp": "assets/item-acolyte-ring.webp?v=7d5accf5", "item-acolyte-bracelet.webp": "assets/item-acolyte-bracelet.webp?v=d83e88c4", "item-acolyte-weapon.webp": "assets/item-acolyte-weapon.webp?v=2edb48c1", "item-acolyte-ward.webp": "assets/item-acolyte-ward.webp?v=81a11fd3", "item-occultist-gloves.webp": "assets/item-occultist-gloves.webp?v=1e409f85", "item-occultist-amulet.webp": "assets/item-occultist-amulet.webp?v=a75c240f", "item-occultist-ring.webp": "assets/item-occultist-ring.webp?v=6d5bf92f", "item-occultist-bracelet.webp": "assets/item-occultist-bracelet.webp?v=d63a35b9", "item-occultist-weapon.webp": "assets/item-occultist-weapon.webp?v=57c10144", "item-occultist-ward.webp": "assets/item-occultist-ward.webp?v=76b860f0", "item-marauder-gloves.webp": "assets/item-marauder-gloves.webp?v=510c5cb9", "item-marauder-amulet.webp": "assets/item-marauder-amulet.webp?v=aa10ba24", "item-marauder-ring.webp": "assets/item-marauder-ring.webp?v=29f84cb1", "item-marauder-bracelet.webp": "assets/item-marauder-bracelet.webp?v=c0c86381", "item-marauder-weapon.webp": "assets/item-marauder-weapon.webp?v=e14b1fa8", "item-marauder-ward.webp": "assets/item-marauder-ward.webp?v=a4979af5", "item-scavenger-gloves.webp": "assets/item-scavenger-gloves.webp?v=5087b461", "item-scavenger-amulet.webp": "assets/item-scavenger-amulet.webp?v=d3d3889f", "item-scavenger-ring.webp": "assets/item-scavenger-ring.webp?v=68006f6e", "item-scavenger-bracelet.webp": "assets/item-scavenger-bracelet.webp?v=7efc84ff", "item-scavenger-weapon.webp": "assets/item-scavenger-weapon.webp?v=ddc2ab59", "item-scavenger-ward.webp": "assets/item-scavenger-ward.webp?v=81b6eb96", "enemy-marauder.webp": "assets/enemy-marauder.webp?v=06f5bcd7", "enemy-acolyte.webp": "assets/enemy-acolyte.webp?v=ec6f77a7", "enemy-veteran.webp": "assets/enemy-veteran.webp?v=ed30328c", "enemy-blackknight.webp": "assets/enemy-blackknight.webp?v=032d9c3d", "enemy-keeper.webp": "assets/enemy-keeper.webp?v=99df36ea", "enemy-executioner.webp": "assets/enemy-executioner.webp?v=206b630d", "enemy-prophet.webp": "assets/enemy-prophet.webp?v=a264546c", "enemy-herald.webp": "assets/enemy-herald.webp?v=4c1f4283", "enemy-overlord.webp": "assets/enemy-overlord.webp?v=dbf09469", "enemy-archivist.webp": "assets/enemy-archivist.webp?v=965358f4", "enemy-ashpriest.webp": "assets/enemy-ashpriest.webp?v=6613d5af", "enemy-devourer.webp": "assets/enemy-devourer.webp?v=67769dcb", "enemy-golem.webp": "assets/enemy-golem.webp?v=77c80484", "enemy-guardian.webp": "assets/enemy-guardian.webp?v=5ae305bb", "enemy-inquisitor.webp": "assets/enemy-inquisitor.webp?v=86785528", "enemy-mercenary.webp": "assets/enemy-mercenary.webp?v=981c85a1", "enemy-occultist.webp": "assets/enemy-occultist.webp?v=7c7c167d", "enemy-scavenger.webp": "assets/enemy-scavenger.webp?v=bd7b1a11", "pet-ferret.webp": "assets/pet-ferret.webp?v=a5e37097", "pet-griffon.webp": "assets/pet-griffon.webp?v=56c32ce5", "pet-moth.webp": "assets/pet-moth.webp?v=6682827a", "pet-rat.webp": "assets/pet-rat.webp?v=5aa5b039", "pet-raven.webp": "assets/pet-raven.webp?v=792a8810", "pet-wolf.webp": "assets/pet-wolf.webp?v=b2ab6503", "act-aim.webp": "assets/act-aim.webp?v=a5d3317f", "act-guard.webp": "assets/act-guard.webp?v=7aa78510", "act-hit.webp": "assets/act-hit.webp?v=30a9d2ea", "act-power.webp": "assets/act-power.webp?v=96cf06e9", "anim-archer-attack.webp": "assets/anim-archer-attack.webp?v=163e4ef5", "anim-archer-hurt.webp": "assets/anim-archer-hurt.webp?v=b0ca1717", "anim-archer-idle.webp": "assets/anim-archer-idle.webp?v=0cd58f59", "anim-arsonist-attack.webp": "assets/anim-arsonist-attack.webp?v=056070e3", "anim-arsonist-hurt.webp": "assets/anim-arsonist-hurt.webp?v=4da4e0f6", "anim-arsonist-idle.webp": "assets/anim-arsonist-idle.webp?v=fc098cfe", "anim-ataman-ability.webp": "assets/anim-ataman-ability.webp?v=1c91603a", "anim-ataman-attack.webp": "assets/anim-ataman-attack.webp?v=3c5a7307", "anim-ataman-hurt.webp": "assets/anim-ataman-hurt.webp?v=14727228", "anim-ataman-idle.webp": "assets/anim-ataman-idle.webp?v=a63672de", "anim-bannerman-attack.webp": "assets/anim-bannerman-attack.webp?v=2933de8f", "anim-bannerman-hurt.webp": "assets/anim-bannerman-hurt.webp?v=be25da2b", "anim-bannerman-idle.webp": "assets/anim-bannerman-idle.webp?v=f37ed72f", "anim-chainbrute-attack.webp": "assets/anim-chainbrute-attack.webp?v=6d71743c", "anim-chainbrute-hurt.webp": "assets/anim-chainbrute-hurt.webp?v=50126cb3", "anim-chainbrute-idle.webp": "assets/anim-chainbrute-idle.webp?v=388a0310", "anim-collector-attack.webp": "assets/anim-collector-attack.webp?v=dd2a81f0", "anim-collector-hurt.webp": "assets/anim-collector-hurt.webp?v=0add08c7", "anim-collector-idle.webp": "assets/anim-collector-idle.webp?v=c0cfa51a", "anim-deserter-attack.webp": "assets/anim-deserter-attack.webp?v=21a39a59", "anim-deserter-hurt.webp": "assets/anim-deserter-hurt.webp?v=4e6fc7b0", "anim-deserter-idle.webp": "assets/anim-deserter-idle.webp?v=fa7f6e74", "anim-duelist-attack.webp": "assets/anim-duelist-attack.webp?v=8a06b595", "anim-duelist-hurt.webp": "assets/anim-duelist-hurt.webp?v=1bef471f", "anim-duelist-idle.webp": "assets/anim-duelist-idle.webp?v=8a08ab64", "anim-guardian-ability.webp": "assets/anim-guardian-ability.webp?v=a451b63f", "anim-guardian-attack.webp": "assets/anim-guardian-attack.webp?v=78c45655", "anim-guardian-hurt.webp": "assets/anim-guardian-hurt.webp?v=3c8a6b55", "anim-guardian-idle.webp": "assets/anim-guardian-idle.webp?v=3a627b10", "anim-hero-human-0-ability.webp": "assets/anim-hero-human-0-ability.webp?v=1ff292f9", "anim-hero-human-0-attack.webp": "assets/anim-hero-human-0-attack.webp?v=cb2554ae", "anim-hero-human-0-hurt.webp": "assets/anim-hero-human-0-hurt.webp?v=b49eb90a", "anim-hero-human-0-idle.webp": "assets/anim-hero-human-0-idle.webp?v=56ceb715", "anim-hero-human-1-ability.webp": "assets/anim-hero-human-1-ability.webp?v=8004bc35", "anim-hero-human-1-attack.webp": "assets/anim-hero-human-1-attack.webp?v=3b527e8e", "anim-hero-human-1-hurt.webp": "assets/anim-hero-human-1-hurt.webp?v=0b37a9a6", "anim-hero-human-1-idle.webp": "assets/anim-hero-human-1-idle.webp?v=4555714e", "anim-lieutenant-ability.webp": "assets/anim-lieutenant-ability.webp?v=910d2a91", "anim-lieutenant-attack.webp": "assets/anim-lieutenant-attack.webp?v=e751dc47", "anim-lieutenant-hurt.webp": "assets/anim-lieutenant-hurt.webp?v=02a4a37e", "anim-lieutenant-idle.webp": "assets/anim-lieutenant-idle.webp?v=45f28c88", "anim-militia-attack.webp": "assets/anim-militia-attack.webp?v=c01f99ae", "anim-militia-hurt.webp": "assets/anim-militia-hurt.webp?v=bd2b3cc9", "anim-militia-idle.webp": "assets/anim-militia-idle.webp?v=2af16c86", "anim-pikeman-attack.webp": "assets/anim-pikeman-attack.webp?v=8441ab26", "anim-pikeman-hurt.webp": "assets/anim-pikeman-hurt.webp?v=d4e725ac", "anim-pikeman-idle.webp": "assets/anim-pikeman-idle.webp?v=48561b0b", "anim-rider-attack.webp": "assets/anim-rider-attack.webp?v=1763ef2f", "anim-rider-hurt.webp": "assets/anim-rider-hurt.webp?v=9b801f87", "anim-rider-idle.webp": "assets/anim-rider-idle.webp?v=5aad10ba", "anim-sergeant-ability.webp": "assets/anim-sergeant-ability.webp?v=fa97b51e", "anim-sergeant-attack.webp": "assets/anim-sergeant-attack.webp?v=680119a8", "anim-sergeant-hurt.webp": "assets/anim-sergeant-hurt.webp?v=40d12130", "anim-sergeant-idle.webp": "assets/anim-sergeant-idle.webp?v=240ff1fc", "anim-smuggler-attack.webp": "assets/anim-smuggler-attack.webp?v=515b7d20", "anim-smuggler-hurt.webp": "assets/anim-smuggler-hurt.webp?v=d32b2606", "anim-smuggler-idle.webp": "assets/anim-smuggler-idle.webp?v=5b051b71", "anim-watchdog-attack.webp": "assets/anim-watchdog-attack.webp?v=92923c80", "anim-watchdog-hurt.webp": "assets/anim-watchdog-hurt.webp?v=75a40506", "anim-watchdog-idle.webp": "assets/anim-watchdog-idle.webp?v=d438d062", "bg-dwarf-0.webp": "assets/bg-dwarf-0.webp?v=f0d19b60", "bg-dwarf-1.webp": "assets/bg-dwarf-1.webp?v=4c912a28", "bg-dwarf-2.webp": "assets/bg-dwarf-2.webp?v=2b764b4f", "bg-elf-0.webp": "assets/bg-elf-0.webp?v=69a04c93", "bg-elf-1.webp": "assets/bg-elf-1.webp?v=3fa9ddee", "bg-elf-2.webp": "assets/bg-elf-2.webp?v=d4c6fb74", "bg-human-0.webp": "assets/bg-human-0.webp?v=180655c8", "bg-human-1.webp": "assets/bg-human-1.webp?v=6a053933", "bg-human-2.webp": "assets/bg-human-2.webp?v=cd88910d", "bg-orc-0.webp": "assets/bg-orc-0.webp?v=44d4605b", "bg-orc-1.webp": "assets/bg-orc-1.webp?v=a35a7d5a", "bg-orc-2.webp": "assets/bg-orc-2.webp?v=62419265", "bg-revenant-0.webp": "assets/bg-revenant-0.webp?v=54cd3d32", "bg-revenant-1.webp": "assets/bg-revenant-1.webp?v=841cfbd1", "bg-revenant-2.webp": "assets/bg-revenant-2.webp?v=b9a6271e", "bg-tiefling-0.webp": "assets/bg-tiefling-0.webp?v=dc8ea5f7", "bg-tiefling-1.webp": "assets/bg-tiefling-1.webp?v=b31fe05f", "bg-tiefling-2.webp": "assets/bg-tiefling-2.webp?v=16b9cb87", "boss-chrono.webp": "assets/boss-chrono.webp?v=d8521bf9", "boss-eclipse.webp": "assets/boss-eclipse.webp?v=defd9927", "boss-king.webp": "assets/boss-king.webp?v=7f74c0cf", "boss-shade.webp": "assets/boss-shade.webp?v=9e952bc0", "camp-elf-tall.webp": "assets/camp-elf-tall.webp?v=d4e6a3a1", "camp-elf.webp": "assets/camp-elf.webp?v=af900c2e", "camp-fire.webp": "assets/camp-fire.webp?v=d58e6ad4", "camp-human-tall.webp": "assets/camp-human-tall.webp?v=1e9a22d6", "camp-human.webp": "assets/camp-human.webp?v=0f1f53a3", "ch-dwarf-1.webp": "assets/ch-dwarf-1.webp?v=c984c4ed", "ch-dwarf-2.webp": "assets/ch-dwarf-2.webp?v=dfb1e5bd", "ch-dwarf-3.webp": "assets/ch-dwarf-3.webp?v=853fac35", "ch-dwarf-4.webp": "assets/ch-dwarf-4.webp?v=d1af9595", "ch-dwarf-5.webp": "assets/ch-dwarf-5.webp?v=12efebfb", "ch-elf-1.webp": "assets/ch-elf-1.webp?v=99cea916", "ch-elf-2.webp": "assets/ch-elf-2.webp?v=249dc313", "ch-elf-3.webp": "assets/ch-elf-3.webp?v=afb74ec8", "ch-elf-4.webp": "assets/ch-elf-4.webp?v=6e83cae8", "ch-elf-5.webp": "assets/ch-elf-5.webp?v=12b79aea", "ch-human-1.webp": "assets/ch-human-1.webp?v=6bb69e35", "ch-human-2.webp": "assets/ch-human-2.webp?v=4bf5f451", "ch-human-3.webp": "assets/ch-human-3.webp?v=971fab37", "ch-human-4.webp": "assets/ch-human-4.webp?v=713ef382", "ch-human-5.webp": "assets/ch-human-5.webp?v=c079cece", "ch-orc-1.webp": "assets/ch-orc-1.webp?v=271ca2f5", "ch-orc-2.webp": "assets/ch-orc-2.webp?v=cf5bbd2b", "ch-orc-3.webp": "assets/ch-orc-3.webp?v=a5691844", "ch-orc-4.webp": "assets/ch-orc-4.webp?v=1407cf72", "ch-orc-5.webp": "assets/ch-orc-5.webp?v=94602ab0", "ch-revenant-1.webp": "assets/ch-revenant-1.webp?v=02e7594e", "ch-revenant-2.webp": "assets/ch-revenant-2.webp?v=cd4abfee", "ch-revenant-3.webp": "assets/ch-revenant-3.webp?v=5c4a1437", "ch-revenant-4.webp": "assets/ch-revenant-4.webp?v=44dd094e", "ch-revenant-5.webp": "assets/ch-revenant-5.webp?v=dc87fa44", "ch-tiefling-1.webp": "assets/ch-tiefling-1.webp?v=8c6b6416", "ch-tiefling-2.webp": "assets/ch-tiefling-2.webp?v=07bdf993", "ch-tiefling-3.webp": "assets/ch-tiefling-3.webp?v=a782f236", "ch-tiefling-4.webp": "assets/ch-tiefling-4.webp?v=3f51efcc", "ch-tiefling-5.webp": "assets/ch-tiefling-5.webp?v=b3f40d6c", "dusk-elf-tall.webp": "assets/dusk-elf-tall.webp?v=05f28262", "dusk-elf.webp": "assets/dusk-elf.webp?v=ccd13fa2", "dusk-human-tall.webp": "assets/dusk-human-tall.webp?v=c47a9404", "dusk-human.webp": "assets/dusk-human.webp?v=2769a0e0", "enemy-agitator.webp": "assets/enemy-agitator.webp?v=9a282a9f", "enemy-archer.webp": "assets/enemy-archer.webp?v=64b01a20", "enemy-arsonist.webp": "assets/enemy-arsonist.webp?v=35e9314c", "enemy-ataman.webp": "assets/enemy-ataman.webp?v=3b7e6e84", "enemy-bannerman.webp": "assets/enemy-bannerman.webp?v=34b1651b", "enemy-censer.webp": "assets/enemy-censer.webp?v=cc226707", "enemy-chainbrute.webp": "assets/enemy-chainbrute.webp?v=6c843eae", "enemy-collector.webp": "assets/enemy-collector.webp?v=7a85235d", "enemy-confessor.webp": "assets/enemy-confessor.webp?v=9bdde0c0", "enemy-crier.webp": "assets/enemy-crier.webp?v=45490066", "enemy-crownshadow.webp": "assets/enemy-crownshadow.webp?v=4960a2d3", "enemy-deserter.webp": "assets/enemy-deserter.webp?v=0f483e63", "enemy-duelist.webp": "assets/enemy-duelist.webp?v=2c6d9341", "enemy-hanged.webp": "assets/enemy-hanged.webp?v=671a18ef", "enemy-headsman.webp": "assets/enemy-headsman.webp?v=0c3d93ab", "enemy-jailer.webp": "assets/enemy-jailer.webp?v=247a435d", "enemy-judge.webp": "assets/enemy-judge.webp?v=fbf6c8eb", "enemy-lieutenant.webp": "assets/enemy-lieutenant.webp?v=542311bb", "enemy-militia.webp": "assets/enemy-militia.webp?v=b25f068a", "enemy-pikeman.webp": "assets/enemy-pikeman.webp?v=4a8ab80f", "enemy-punisher.webp": "assets/enemy-punisher.webp?v=6761f7a5", "enemy-renegade.webp": "assets/enemy-renegade.webp?v=1c29ae4d", "enemy-rider.webp": "assets/enemy-rider.webp?v=f8bf4fae", "enemy-sergeant.webp": "assets/enemy-sergeant.webp?v=1f35ae65", "enemy-sister.webp": "assets/enemy-sister.webp?v=c9baf7df", "enemy-smuggler.webp": "assets/enemy-smuggler.webp?v=1d40c9c3", "enemy-tracker.webp": "assets/enemy-tracker.webp?v=0d9cea90", "enemy-watchdog.webp": "assets/enemy-watchdog.webp?v=5c92c999", "enemy-watchman.webp": "assets/enemy-watchman.webp?v=98548991", "enemy-zealot.webp": "assets/enemy-zealot.webp?v=94b1da93", "ev-altar.webp": "assets/ev-altar.webp?v=8b222b5b", "ev-cache.webp": "assets/ev-cache.webp?v=9d517c15", "ev-camp.webp": "assets/ev-camp.webp?v=3fde7ea6", "ev-chest.webp": "assets/ev-chest.webp?v=af34959e", "ev-merchant.webp": "assets/ev-merchant.webp?v=bba62185", "ev-shrine.webp": "assets/ev-shrine.webp?v=81cce552", "ev-spring.webp": "assets/ev-spring.webp?v=983e0f00", "ev-wanderer.webp": "assets/ev-wanderer.webp?v=0339b734", "far-chrono.webp": "assets/far-chrono.webp?v=b5bdc2b9", "far-eclipse.webp": "assets/far-eclipse.webp?v=44cbdf96", "far-king.webp": "assets/far-king.webp?v=43df5d3b", "far-shade.webp": "assets/far-shade.webp?v=5f658551", "field-human-1-5-tall.webp": "assets/field-human-1-5-tall.webp?v=a0b2bb77", "field-human-1-5.webp": "assets/field-human-1-5.webp?v=70730120", "field-human-1-tall.webp": "assets/field-human-1-tall.webp?v=0878d6fa", "field-human-1.webp": "assets/field-human-1.webp?v=2f1a59cc", "field-human-2-5-tall.webp": "assets/field-human-2-5-tall.webp?v=b15ade00", "field-human-2-5.webp": "assets/field-human-2-5.webp?v=9df2d77e", "field-human-2-tall.webp": "assets/field-human-2-tall.webp?v=91d4a36f", "field-human-2.webp": "assets/field-human-2.webp?v=95aec525", "field-human-3-5-tall.webp": "assets/field-human-3-5-tall.webp?v=0c7a38fe", "field-human-3-5.webp": "assets/field-human-3-5.webp?v=dd00c3f5", "field-human-3-tall.webp": "assets/field-human-3-tall.webp?v=6bcc52e3", "field-human-3.webp": "assets/field-human-3.webp?v=7338e983", "field-plain.webp": "assets/field-plain.webp?v=2ab395be", "fig-archer.webp": "assets/fig-archer.webp?v=0dd5cd0e", "fig-arsonist.webp": "assets/fig-arsonist.webp?v=81e4acd9", "fig-ataman.webp": "assets/fig-ataman.webp?v=f239a5a6", "fig-bannerman.webp": "assets/fig-bannerman.webp?v=fe1237c9", "fig-chainbrute.webp": "assets/fig-chainbrute.webp?v=f4681fc1", "fig-collector.webp": "assets/fig-collector.webp?v=aaa945d6", "fig-deserter.webp": "assets/fig-deserter.webp?v=6e84a4e8", "fig-duelist.webp": "assets/fig-duelist.webp?v=9b7398a4", "fig-guardian.webp": "assets/fig-guardian.webp?v=98a111b2", "fig-lieutenant.webp": "assets/fig-lieutenant.webp?v=8234cf18", "fig-militia.webp": "assets/fig-militia.webp?v=8c3ed85d", "fig-pikeman.webp": "assets/fig-pikeman.webp?v=8daf7956", "fig-rider.webp": "assets/fig-rider.webp?v=30d4792d", "fig-sergeant.webp": "assets/fig-sergeant.webp?v=60c48712", "fig-smuggler.webp": "assets/fig-smuggler.webp?v=6a63b03e", "fig-watchdog.webp": "assets/fig-watchdog.webp?v=a6db4a75", "hero-dwarf-0.webp": "assets/hero-dwarf-0.webp?v=0cb993ec", "hero-dwarf-1.webp": "assets/hero-dwarf-1.webp?v=dd3188f2", "hero-dwarf-2.webp": "assets/hero-dwarf-2.webp?v=fc71e89a", "hero-dwarf-3.webp": "assets/hero-dwarf-3.webp?v=bb604da5", "hero-dwarf-4.webp": "assets/hero-dwarf-4.webp?v=83819e26", "hero-dwarf-5.webp": "assets/hero-dwarf-5.webp?v=26f782fb", "hero-elf-0.webp": "assets/hero-elf-0.webp?v=d82bf899", "hero-elf-1.webp": "assets/hero-elf-1.webp?v=339c9c28", "hero-elf-2.webp": "assets/hero-elf-2.webp?v=441673a4", "hero-elf-3.webp": "assets/hero-elf-3.webp?v=91fc8413", "hero-elf-4.webp": "assets/hero-elf-4.webp?v=8d8342d3", "hero-elf-5.webp": "assets/hero-elf-5.webp?v=f5d4be80", "hero-human-0.webp": "assets/hero-human-0.webp?v=121c8b4a", "hero-human-1.webp": "assets/hero-human-1.webp?v=87ea34a2", "hero-human-2.webp": "assets/hero-human-2.webp?v=4d4775fa", "hero-human-3.webp": "assets/hero-human-3.webp?v=468cb512", "hero-human-4.webp": "assets/hero-human-4.webp?v=32a01aa2", "hero-human-5.webp": "assets/hero-human-5.webp?v=1cd0d185", "hero-orc-0.webp": "assets/hero-orc-0.webp?v=1a668801", "hero-orc-1.webp": "assets/hero-orc-1.webp?v=780538c7", "hero-orc-2.webp": "assets/hero-orc-2.webp?v=6883c311", "hero-orc-3.webp": "assets/hero-orc-3.webp?v=88b5630f", "hero-orc-4.webp": "assets/hero-orc-4.webp?v=80b2690d", "hero-orc-5.webp": "assets/hero-orc-5.webp?v=cd4a6f17", "hero-revenant-0.webp": "assets/hero-revenant-0.webp?v=a4a907b7", "hero-revenant-1.webp": "assets/hero-revenant-1.webp?v=92517abc", "hero-revenant-2.webp": "assets/hero-revenant-2.webp?v=04b5ea5e", "hero-revenant-3.webp": "assets/hero-revenant-3.webp?v=1b499ea7", "hero-revenant-4.webp": "assets/hero-revenant-4.webp?v=d9da2de8", "hero-revenant-5.webp": "assets/hero-revenant-5.webp?v=c70e7877", "hero-tiefling-0.webp": "assets/hero-tiefling-0.webp?v=c9bc4421", "hero-tiefling-1.webp": "assets/hero-tiefling-1.webp?v=49da0c13", "hero-tiefling-2.webp": "assets/hero-tiefling-2.webp?v=f6fd4ed0", "hero-tiefling-3.webp": "assets/hero-tiefling-3.webp?v=9df96765", "hero-tiefling-4.webp": "assets/hero-tiefling-4.webp?v=22dc128b", "hero-tiefling-5.webp": "assets/hero-tiefling-5.webp?v=05a7d0b0", "item-archivist-amulet.webp": "assets/item-archivist-amulet.webp?v=7cd9e3be", "item-archivist-bracelet.webp": "assets/item-archivist-bracelet.webp?v=53e0c6ca", "item-archivist-gloves.webp": "assets/item-archivist-gloves.webp?v=6ca1b364", "item-archivist-ring.webp": "assets/item-archivist-ring.webp?v=b2242424", "item-archivist-ward.webp": "assets/item-archivist-ward.webp?v=5ebd1e40", "item-archivist-weapon.webp": "assets/item-archivist-weapon.webp?v=305212b4", "item-ashpriest-amulet.webp": "assets/item-ashpriest-amulet.webp?v=0a371802", "item-ashpriest-bracelet.webp": "assets/item-ashpriest-bracelet.webp?v=77a5fa1a", "item-ashpriest-gloves.webp": "assets/item-ashpriest-gloves.webp?v=50c52756", "item-ashpriest-ring.webp": "assets/item-ashpriest-ring.webp?v=b4f264c4", "item-ashpriest-ward.webp": "assets/item-ashpriest-ward.webp?v=6662bce9", "item-ashpriest-weapon.webp": "assets/item-ashpriest-weapon.webp?v=642c49f7", "item-ashvoice-amulet.webp": "assets/item-ashvoice-amulet.webp?v=717b81ab", "item-ashvoice-bracelet.webp": "assets/item-ashvoice-bracelet.webp?v=6ceae2c9", "item-ashvoice-gloves.webp": "assets/item-ashvoice-gloves.webp?v=ac30cb23", "item-ashvoice-ring.webp": "assets/item-ashvoice-ring.webp?v=9640f000", "item-ashvoice-ward.webp": "assets/item-ashvoice-ward.webp?v=95b70fb2", "item-ashvoice-weapon.webp": "assets/item-ashvoice-weapon.webp?v=734cadfa", "item-ataman-amulet.webp": "assets/item-ataman-amulet.webp?v=d3638915", "item-ataman-bracelet.webp": "assets/item-ataman-bracelet.webp?v=e4e90cec", "item-ataman-gloves.webp": "assets/item-ataman-gloves.webp?v=48d234fb", "item-ataman-ring.webp": "assets/item-ataman-ring.webp?v=c8ccf7f0", "item-ataman-ward.webp": "assets/item-ataman-ward.webp?v=3e011f04", "item-ataman-weapon.webp": "assets/item-ataman-weapon.webp?v=4859ff72", "item-brander-amulet.webp": "assets/item-brander-amulet.webp?v=cb5b4584", "item-brander-bracelet.webp": "assets/item-brander-bracelet.webp?v=4f657a38", "item-brander-gloves.webp": "assets/item-brander-gloves.webp?v=64f4b655", "item-brander-ring.webp": "assets/item-brander-ring.webp?v=bcee176d", "item-brander-ward.webp": "assets/item-brander-ward.webp?v=17342d64", "item-brander-weapon.webp": "assets/item-brander-weapon.webp?v=f9d49ecc", "item-crownshadow-amulet.webp": "assets/item-crownshadow-amulet.webp?v=71668561", "item-crownshadow-bracelet.webp": "assets/item-crownshadow-bracelet.webp?v=a1d7de4f", "item-crownshadow-gloves.webp": "assets/item-crownshadow-gloves.webp?v=ef179bfa", "item-crownshadow-ring.webp": "assets/item-crownshadow-ring.webp?v=e4b7b12e", "item-crownshadow-ward.webp": "assets/item-crownshadow-ward.webp?v=20d79e19", "item-crownshadow-weapon.webp": "assets/item-crownshadow-weapon.webp?v=62b8c102", "item-devourer-amulet.webp": "assets/item-devourer-amulet.webp?v=6356f945", "item-devourer-bracelet.webp": "assets/item-devourer-bracelet.webp?v=e33af4f6", "item-devourer-gloves.webp": "assets/item-devourer-gloves.webp?v=ac34d045", "item-devourer-ring.webp": "assets/item-devourer-ring.webp?v=c4b8ddfe", "item-devourer-ward.webp": "assets/item-devourer-ward.webp?v=c91b8e60", "item-devourer-weapon.webp": "assets/item-devourer-weapon.webp?v=83b2437d", "item-dwarfshadow-amulet.webp": "assets/item-dwarfshadow-amulet.webp?v=01c13fb5", "item-dwarfshadow-bracelet.webp": "assets/item-dwarfshadow-bracelet.webp?v=a6cc9290", "item-dwarfshadow-gloves.webp": "assets/item-dwarfshadow-gloves.webp?v=ed7a139c", "item-dwarfshadow-ring.webp": "assets/item-dwarfshadow-ring.webp?v=1f3177a6", "item-dwarfshadow-ward.webp": "assets/item-dwarfshadow-ward.webp?v=168c32ae", "item-dwarfshadow-weapon.webp": "assets/item-dwarfshadow-weapon.webp?v=1196ad6b", "item-elfshadow-amulet.webp": "assets/item-elfshadow-amulet.webp?v=570e3c20", "item-elfshadow-bracelet.webp": "assets/item-elfshadow-bracelet.webp?v=6a1bd2c7", "item-elfshadow-gloves.webp": "assets/item-elfshadow-gloves.webp?v=f91cfac5", "item-elfshadow-ring.webp": "assets/item-elfshadow-ring.webp?v=3fd6e163", "item-elfshadow-ward.webp": "assets/item-elfshadow-ward.webp?v=08a2d906", "item-elfshadow-weapon.webp": "assets/item-elfshadow-weapon.webp?v=9aae0440", "item-executioner-amulet.webp": "assets/item-executioner-amulet.webp?v=441fa81b", "item-executioner-bracelet.webp": "assets/item-executioner-bracelet.webp?v=574c5e50", "item-executioner-gloves.webp": "assets/item-executioner-gloves.webp?v=91f93da4", "item-executioner-ring.webp": "assets/item-executioner-ring.webp?v=7b658df3", "item-executioner-ward.webp": "assets/item-executioner-ward.webp?v=a0c86633", "item-executioner-weapon.webp": "assets/item-executioner-weapon.webp?v=3d089863", "item-fordlord-amulet.webp": "assets/item-fordlord-amulet.webp?v=1edc2d76", "item-fordlord-bracelet.webp": "assets/item-fordlord-bracelet.webp?v=e4b73aaa", "item-fordlord-gloves.webp": "assets/item-fordlord-gloves.webp?v=580f2633", "item-fordlord-ring.webp": "assets/item-fordlord-ring.webp?v=da6acc67", "item-fordlord-ward.webp": "assets/item-fordlord-ward.webp?v=529c1be1", "item-fordlord-weapon.webp": "assets/item-fordlord-weapon.webp?v=e26ae4ef", "item-gatekeeper-amulet.webp": "assets/item-gatekeeper-amulet.webp?v=83920f34", "item-gatekeeper-bracelet.webp": "assets/item-gatekeeper-bracelet.webp?v=24127160", "item-gatekeeper-gloves.webp": "assets/item-gatekeeper-gloves.webp?v=0bc66cce", "item-gatekeeper-ring.webp": "assets/item-gatekeeper-ring.webp?v=a73534cb", "item-gatekeeper-ward.webp": "assets/item-gatekeeper-ward.webp?v=56a1837b", "item-gatekeeper-weapon.webp": "assets/item-gatekeeper-weapon.webp?v=10f3b412", "item-golem-amulet.webp": "assets/item-golem-amulet.webp?v=ec9bb65c", "item-golem-bracelet.webp": "assets/item-golem-bracelet.webp?v=03454a55", "item-golem-gloves.webp": "assets/item-golem-gloves.webp?v=6f2e4353", "item-golem-ring.webp": "assets/item-golem-ring.webp?v=93921853", "item-golem-ward.webp": "assets/item-golem-ward.webp?v=5c6513e7", "item-golem-weapon.webp": "assets/item-golem-weapon.webp?v=fffcc30e", "item-herald-amulet.webp": "assets/item-herald-amulet.webp?v=92357632", "item-herald-bracelet.webp": "assets/item-herald-bracelet.webp?v=51c8af5e", "item-herald-gloves.webp": "assets/item-herald-gloves.webp?v=0cd8c886", "item-herald-ring.webp": "assets/item-herald-ring.webp?v=df10f211", "item-herald-ward.webp": "assets/item-herald-ward.webp?v=bdae9f2e", "item-herald-weapon.webp": "assets/item-herald-weapon.webp?v=131fe690", "item-inquisitor-amulet.webp": "assets/item-inquisitor-amulet.webp?v=1a3d220e", "item-inquisitor-bracelet.webp": "assets/item-inquisitor-bracelet.webp?v=37f3c5be", "item-inquisitor-gloves.webp": "assets/item-inquisitor-gloves.webp?v=792d0630", "item-inquisitor-ring.webp": "assets/item-inquisitor-ring.webp?v=8bdc0139", "item-inquisitor-ward.webp": "assets/item-inquisitor-ward.webp?v=84e3c91b", "item-inquisitor-weapon.webp": "assets/item-inquisitor-weapon.webp?v=42010466", "item-keeper-amulet.webp": "assets/item-keeper-amulet.webp?v=6f393059", "item-keeper-bracelet.webp": "assets/item-keeper-bracelet.webp?v=38a332c0", "item-keeper-gloves.webp": "assets/item-keeper-gloves.webp?v=04d9bf6b", "item-keeper-ring.webp": "assets/item-keeper-ring.webp?v=b3d31a79", "item-keeper-ward.webp": "assets/item-keeper-ward.webp?v=212c1089", "item-keeper-weapon.webp": "assets/item-keeper-weapon.webp?v=6b44eaf4", "item-orcshadow-amulet.webp": "assets/item-orcshadow-amulet.webp?v=17b103e6", "item-orcshadow-bracelet.webp": "assets/item-orcshadow-bracelet.webp?v=064c1d53", "item-orcshadow-gloves.webp": "assets/item-orcshadow-gloves.webp?v=86b18923", "item-orcshadow-ring.webp": "assets/item-orcshadow-ring.webp?v=8ea23539", "item-orcshadow-ward.webp": "assets/item-orcshadow-ward.webp?v=d49d6940", "item-orcshadow-weapon.webp": "assets/item-orcshadow-weapon.webp?v=faa9bec6", "item-overlord-amulet.webp": "assets/item-overlord-amulet.webp?v=eac5339c", "item-overlord-bracelet.webp": "assets/item-overlord-bracelet.webp?v=3ba4677f", "item-overlord-gloves.webp": "assets/item-overlord-gloves.webp?v=71fec36e", "item-overlord-ring.webp": "assets/item-overlord-ring.webp?v=0e6e5b3c", "item-overlord-ward.webp": "assets/item-overlord-ward.webp?v=ca174aad", "item-overlord-weapon.webp": "assets/item-overlord-weapon.webp?v=4feceda5", "item-overseer-amulet.webp": "assets/item-overseer-amulet.webp?v=6b34eb40", "item-overseer-bracelet.webp": "assets/item-overseer-bracelet.webp?v=4919c3a0", "item-overseer-gloves.webp": "assets/item-overseer-gloves.webp?v=513189d0", "item-overseer-ring.webp": "assets/item-overseer-ring.webp?v=eca97df0", "item-overseer-ward.webp": "assets/item-overseer-ward.webp?v=162e8fed", "item-overseer-weapon.webp": "assets/item-overseer-weapon.webp?v=2aac62ad", "item-prophet-amulet.webp": "assets/item-prophet-amulet.webp?v=ccbba9a7", "item-prophet-bracelet.webp": "assets/item-prophet-bracelet.webp?v=46b1d8a9", "item-prophet-gloves.webp": "assets/item-prophet-gloves.webp?v=593b2bcc", "item-prophet-ring.webp": "assets/item-prophet-ring.webp?v=c734c23d", "item-prophet-ward.webp": "assets/item-prophet-ward.webp?v=9277e9cc", "item-prophet-weapon.webp": "assets/item-prophet-weapon.webp?v=31c3393e", "item-revenantshadow-amulet.webp": "assets/item-revenantshadow-amulet.webp?v=c486ad6a", "item-revenantshadow-bracelet.webp": "assets/item-revenantshadow-bracelet.webp?v=49dee14e", "item-revenantshadow-gloves.webp": "assets/item-revenantshadow-gloves.webp?v=1be817a6", "item-revenantshadow-ring.webp": "assets/item-revenantshadow-ring.webp?v=fd838d53", "item-revenantshadow-ward.webp": "assets/item-revenantshadow-ward.webp?v=53d095f5", "item-revenantshadow-weapon.webp": "assets/item-revenantshadow-weapon.webp?v=02241420", "item-tieflingshadow-amulet.webp": "assets/item-tieflingshadow-amulet.webp?v=fbc64299", "item-tieflingshadow-bracelet.webp": "assets/item-tieflingshadow-bracelet.webp?v=45ba548b", "item-tieflingshadow-gloves.webp": "assets/item-tieflingshadow-gloves.webp?v=fd0a466a", "item-tieflingshadow-ring.webp": "assets/item-tieflingshadow-ring.webp?v=688ba4aa", "item-tieflingshadow-ward.webp": "assets/item-tieflingshadow-ward.webp?v=c9e274ae", "item-tieflingshadow-weapon.webp": "assets/item-tieflingshadow-weapon.webp?v=1974863e", "land-dwarf.webp": "assets/land-dwarf.webp?v=671de446", "land-elf.webp": "assets/land-elf.webp?v=b241b14b", "land-human.webp": "assets/land-human.webp?v=b2539671", "land-orc.webp": "assets/land-orc.webp?v=5282ad96", "land-revenant.webp": "assets/land-revenant.webp?v=220c59e8", "land-tiefling.webp": "assets/land-tiefling.webp?v=eec18af9", "map-dwarf.webp": "assets/map-dwarf.webp?v=d41c9619", "map-elf.webp": "assets/map-elf.webp?v=adcd5b41", "map-human-1-1-tall.webp": "assets/map-human-1-1-tall.webp?v=f5a63d42", "map-human-1-1.webp": "assets/map-human-1-1.webp?v=89165727", "map-human-1-2-tall.webp": "assets/map-human-1-2-tall.webp?v=bee57443", "map-human-1-2.webp": "assets/map-human-1-2.webp?v=fafd9784", "map-human-1-3-tall.webp": "assets/map-human-1-3-tall.webp?v=7a867f6f", "map-human-1-3.webp": "assets/map-human-1-3.webp?v=6d946362", "map-human-1-4-tall.webp": "assets/map-human-1-4-tall.webp?v=8c1e1456", "map-human-1-4.webp": "assets/map-human-1-4.webp?v=701e67b2", "map-human-1-5-tall.webp": "assets/map-human-1-5-tall.webp?v=ae4437e9", "map-human-1-5.webp": "assets/map-human-1-5.webp?v=3fad6f2c", "map-human-2-4-tall.webp": "assets/map-human-2-4-tall.webp?v=6fa32c73", "map-human-2-4.webp": "assets/map-human-2-4.webp?v=82a65027", "map-human-2-5-tall.webp": "assets/map-human-2-5-tall.webp?v=5b5907e7", "map-human-2-5.webp": "assets/map-human-2-5.webp?v=5409719c", "map-human-2-tall.webp": "assets/map-human-2-tall.webp?v=e103e146", "map-human-2.webp": "assets/map-human-2.webp?v=059617e2", "map-human-3-4-tall.webp": "assets/map-human-3-4-tall.webp?v=5519d022", "map-human-3-4.webp": "assets/map-human-3-4.webp?v=4bebfb90", "map-human-3-5-tall.webp": "assets/map-human-3-5-tall.webp?v=c4c82e67", "map-human-3-5.webp": "assets/map-human-3-5.webp?v=d00cc695", "map-human-3-tall.webp": "assets/map-human-3-tall.webp?v=49f475e7", "map-human-3.webp": "assets/map-human-3.webp?v=ea9ae3c6", "map-human.webp": "assets/map-human.webp?v=81ae00ab", "map-orc.webp": "assets/map-orc.webp?v=0e92ea78", "map-revenant.webp": "assets/map-revenant.webp?v=494ba2d5", "map-tiefling.webp": "assets/map-tiefling.webp?v=a90d3d6c", "node-boss.webp": "assets/node-boss.webp?v=c37608bd", "node-camp.webp": "assets/node-camp.webp?v=5558fd6a", "node-chest.webp": "assets/node-chest.webp?v=6cee73db", "node-elite.webp": "assets/node-elite.webp?v=e5af7e26", "node-event.webp": "assets/node-event.webp?v=a9ba0974", "node-fight.webp": "assets/node-fight.webp?v=9cb23b75", "node-lord.webp": "assets/node-lord.webp?v=fb41c3f2", "node-merchant.webp": "assets/node-merchant.webp?v=147f43f9", "node-shrine.webp": "assets/node-shrine.webp?v=8d25ca7d", "pet-beetle.webp": "assets/pet-beetle.webp?v=a97ed828", "pet-lynx.webp": "assets/pet-lynx.webp?v=46d5c72c", "pet-owl.webp": "assets/pet-owl.webp?v=07c00906", "pet-phoenix.webp": "assets/pet-phoenix.webp?v=04616996", "pet-twincat.webp": "assets/pet-twincat.webp?v=a72e011e", "pet-whale.webp": "assets/pet-whale.webp?v=756f96e6", "place-forge-elf.webp": "assets/place-forge-elf.webp?v=58c6601c", "place-forge-human.webp": "assets/place-forge-human.webp?v=0561977a", "place-pets-elf.webp": "assets/place-pets-elf.webp?v=ef76254a", "place-pets-human.webp": "assets/place-pets-human.webp?v=8a70c986", "place-squad-elf-tall.webp": "assets/place-squad-elf-tall.webp?v=6883f5b0", "place-squad-elf.webp": "assets/place-squad-elf.webp?v=1c0b8681", "place-squad-human-tall.webp": "assets/place-squad-human-tall.webp?v=fe64869f", "place-squad-human.webp": "assets/place-squad-human.webp?v=6830ff62", "place-treasury-elf.webp": "assets/place-treasury-elf.webp?v=bd322fbc", "place-treasury-human.webp": "assets/place-treasury-human.webp?v=74e6f01d", "race-dwarf.webp": "assets/race-dwarf.webp?v=53ac6452", "race-elf.webp": "assets/race-elf.webp?v=33e1b52e", "race-human.webp": "assets/race-human.webp?v=803124ca", "race-orc.webp": "assets/race-orc.webp?v=57b3d97c", "race-revenant.webp": "assets/race-revenant.webp?v=9f7cc26f", "race-tiefling.webp": "assets/race-tiefling.webp?v=5c1802ff", "shadow-dwarf.webp": "assets/shadow-dwarf.webp?v=d78fc737", "shadow-elf.webp": "assets/shadow-elf.webp?v=c4c0007c", "shadow-human.webp": "assets/shadow-human.webp?v=85d3a6fe", "shadow-orc.webp": "assets/shadow-orc.webp?v=42bd34fe", "shadow-revenant.webp": "assets/shadow-revenant.webp?v=a1b09bb1", "shadow-tiefling.webp": "assets/shadow-tiefling.webp?v=c0ca3e8e", "skill-breath.webp": "assets/skill-breath.webp?v=c7b13910", "skill-cleave.webp": "assets/skill-cleave.webp?v=2878006c", "skill-focus.webp": "assets/skill-focus.webp?v=a3c7eeb8", "skill-riposte.webp": "assets/skill-riposte.webp?v=2a6b38f9", "skill-stance.webp": "assets/skill-stance.webp?v=bf1d2f46", "skill-whirl.webp": "assets/skill-whirl.webp?v=31e79b0e", "story-dwarf.webp": "assets/story-dwarf.webp?v=fea6fb62", "story-elf.webp": "assets/story-elf.webp?v=760c7ff5", "story-human.webp": "assets/story-human.webp?v=8dcf6324", "story-orc.webp": "assets/story-orc.webp?v=0b83d229", "story-revenant.webp": "assets/story-revenant.webp?v=21bfe397", "story-tiefling.webp": "assets/story-tiefling.webp?v=e7224050", "tab-arsenal.webp": "assets/tab-arsenal.webp?v=2a392165", "tab-hero.webp": "assets/tab-hero.webp?v=7214dc1a", "tab-money.webp": "assets/tab-money.webp?v=102c5505", "tab-trek.webp": "assets/tab-trek.webp?v=5cccc3aa", "tex-card.webp": "assets/tex-card.webp?v=4b55bf86", "tex-metal.webp": "assets/tex-metal.webp?v=08db78bd", "tex-page.webp": "assets/tex-page.webp?v=3f8da9b7", "tex-parch.webp": "assets/tex-parch.webp?v=599d47bc", "tex-sheet.webp": "assets/tex-sheet.webp?v=b8d8395b", "tex-wall.webp": "assets/tex-wall.webp?v=5e017d7f", "ui-scroll.webp": "assets/ui-scroll.webp?v=1ebeb43e", "ui-seal-green.webp": "assets/ui-seal-green.webp?v=fb22de5e", "ui-seal-steel.webp": "assets/ui-seal-steel.webp?v=94dacef7", "ui-seal.webp": "assets/ui-seal.webp?v=3217868c", "ui-stone-blade.webp": "assets/ui-stone-blade.webp?v=694b8d09", "ui-stone-scroll.webp": "assets/ui-stone-scroll.webp?v=7e5d3257", "ui-stone-will.webp": "assets/ui-stone-will.webp?v=a45d4c51", "vfx-arsonist-burst.webp": "assets/vfx-arsonist-burst.webp?v=1dd6c960", "vfx-arsonist-pot.webp": "assets/vfx-arsonist-pot.webp?v=7c228091", "vfx-ataman-aura.webp": "assets/vfx-ataman-aura.webp?v=0d0550c6", "vfx-ataman-ball.webp": "assets/vfx-ataman-ball.webp?v=10c0af81", "vfx-ataman-bite.webp": "assets/vfx-ataman-bite.webp?v=ad2a3ab4", "vfx-ataman-boom.webp": "assets/vfx-ataman-boom.webp?v=1d63ca9a", "vfx-ataman-crater.webp": "assets/vfx-ataman-crater.webp?v=0736cb36", "vfx-ataman-hit.webp": "assets/vfx-ataman-hit.webp?v=eab58e7d", "vfx-ataman-tp.webp": "assets/vfx-ataman-tp.webp?v=d9684fd0", "vfx-guardian-aura.webp": "assets/vfx-guardian-aura.webp?v=75107b8b", "vfx-guardian-hit.webp": "assets/vfx-guardian-hit.webp?v=879abb0d", "vfx-guardian-lion.webp": "assets/vfx-guardian-lion.webp?v=f7c16820", "vfx-guardian-tp.webp": "assets/vfx-guardian-tp.webp?v=342bdfdf"};</script>
 <script>/* js/core/config.js */
 /* Все числа баланса и справочники. Враги и питомцы — в content/. */
 (function (g) {
@@ -1304,6 +1347,7 @@ body.inplace{overflow:hidden}body.inplace :is(.top,.hud,.subtabs){display:none}
   const R = g.RITM, D = R.data;
 
   Object.assign(D, {
+    DEV: { KEY: 'prime_rpg_dev', FLAG: 'prime_dev', PIN: 'rn2bt87hyvbw' }, /* режим разработчика: своя копия игры, state/actions/dev.js */
     STORAGE_KEY: 'prime_rpg_v1', SAVE_VERSION: 5, /* 5 — поход по уровням этапов (s.trek.done по id уровня) */ /* 4 — отряд и наёмники (s.squad) */ /* 2 — у трат пометка l (в лимите на момент записи), у записей w (когда внесена); 3 — основные характеристики в s.stats / s.confirmed (было attributes.good) */
     /* Деньги (этап 2). Суммы — в евроцентах. MAX — предел одной записи и стартового баланса (1 млрд €). limit — трата идёт в недельный лимит (этап 3). */
     /* Недельный лимит (этап 3). Урон — за закрытый день в пределах дневной доли (+бонус за экономию), лечение — за перерасход.
@@ -1322,7 +1366,7 @@ body.inplace{overflow:hidden}body.inplace :is(.top,.hud,.subtabs){display:none}
        Ярость: удар +HIT, крит +CRIT, атака, от которой уклонились, — +DODGED атакующему, блок — +BLOCK защитнику; при MAX — способность.
        AGI — прибавка урона за разницу ловкости атакующего и цели (не больше AGI_CAP). FREEZE — урон по замороженному ×(1+FREEZE), лёд ломается.
        COUNTER — защитник получает TAKE урона и возвращает BACK урона до поглощения. VOID — пустофикация лечит цель на долю нанесённого.
-       SHIELD — щит не больше доли здоровья. DOT_CAP — травма и яд за ход не больше DOT_CAP × атаки наложившего. POISON — урон стака от атаки. */
+       SHIELD — щит не больше доли здоровья; щит отдельно от здоровья: удар сильнее щита ломает его, но здоровья не снимает (22.12). DOT_CAP — травма и яд за ход не больше DOT_CAP × атаки наложившего. POISON — урон стака от атаки. */
     BATTLE: { ROUNDS: 10, PET_ROUNDS: [1, 2, 4, 6], RAGE: { MAX: 100, START: 50, HIT: 50, CRIT: 75, DODGED: 25, BLOCK: 25, SKILL_BONUS: 0.02 }, /* START — ярость каждого бойца в начале боя (решение 16.12) */ /* MAX — порог способности (потолка нет: удары копят только до MAX, блок, эффекты и способности — выше); способность тратит всю ярость и получает +SKILL_BONUS к мод. урона за каждые 10 ярости сверх MAX */ AGI: 0.01, AGI_CAP: 0.35,
       FREEZE: 0.3, COUNTER: { TAKE: 0.1, BACK: 0.25 }, VOID: 0.3, SHIELD: 0.4, DOT_CAP: 2, POISON: 0.1,
       /* питомец (этап 9): DMG — множитель его атаки; по нескольким целям — доля урона на каждую: ROW (ряд, две цели), ALL (все), BACK (задний ряд у хорька) */
@@ -1342,13 +1386,15 @@ body.inplace{overflow:hidden}body.inplace :is(.top,.hud,.subtabs){display:none}
       'race:human': { name: 'Широкий замах', text: 'Бьёт весь передний ряд врага ×1,4; свой шанс блока +15% на 2 раунда.', target: 'frontRow', mult: 1.4, effects: [{ to: 'self', k: 'mod', s: 'block', pct: 0.15, t: 2 }] },
       /* своя способность ступени облика: ключ race:<раса>:<номер с нуля>; действует и дальше, пока у следующей ступени нет своей (22.12, придумал пользователь). cast — бьёт с места, без телепорта */
       'race:human:1': { name: 'Свет фонаря', text: 'Бьёт всех врагов ×0,9; их уклон и меткость −5% на 2 раунда.', target: 'all', mult: 0.9, cast: true, effects: [{ k: 'mod', s: 'dodge', pct: -0.05, t: 2 }, { k: 'mod', s: 'accuracy', pct: -0.05, t: 2 }] },
+      'race:human:2': { name: 'Стена щитов', text: 'Бьёт ближайшего врага ×1,8; всему отряду щит 15% своей атаки (к уже имеющемуся — прибавляется); своя контратака +20% на 2 раунда.', target: 'nearest', mult: 1.8,
+        effects: [{ to: 'allies', k: 'shield', atk: 0.15 }, { to: 'self', k: 'mod', s: 'counter', pct: 0.2, t: 2 }] },
       spear: { name: 'Выпад копьём', text: 'Бьёт ближайшего врага ×1,5.', target: 'nearest', mult: 1.5 },
       plunder: { name: 'Грабёж', text: 'Бьёт ближайшего врага ×1,2; свой урон +10% на 2 раунда.', target: 'nearest', mult: 1.2, effects: [{ to: 'self', k: 'mod', s: 'atk', v: 0.1, t: 2 }] },
       volley: { name: 'Двойной выстрел', text: 'Бьёт двух дальних врагов ×0,9.', target: 'far', n: 2, mult: 0.9 },
       maul: { name: 'Хватка', text: 'Бьёт врага с наименьшим здоровьем ×1,2.', target: 'minHp', mult: 1.2 },
       ambush: { name: 'Подлый натиск', text: 'Бьёт передний ряд врага ×1; своим в заднем ряду шанс комбо +10% на 2 раунда.', target: 'frontRow', mult: 1, effects: [{ to: 'backAllies', k: 'mod', s: 'combo', pct: 0.1, t: 2 }] },
       rally: { name: 'Знамя сбора', text: 'Лечит своего с наименьшим здоровьем на 0,8 своей атаки.', target: 'allyMinHp', healAtk: 0.8 },
-      sellout: { name: 'Продажный натиск', text: 'Бьёт передний ряд врага ×1,5; свой шанс контратаки +10% и физ. защита +50% на 2 раунда.', target: 'frontRow', mult: 1.5, effects: [{ to: 'self', k: 'mod', s: 'counter', pct: 0.1, t: 2 }, { to: 'self', k: 'mod', s: 'pdef', v: 0.5, t: 2 }] },
+      sellout: { name: 'Продажный натиск', text: 'Бьёт передний ряд врага ×1,5; свой шанс контратаки +10% и физ. защита +25% на 2 раунда.', target: 'frontRow', mult: 1.5, effects: [{ to: 'self', k: 'mod', s: 'counter', pct: 0.1, t: 2 }, { to: 'self', k: 'mod', s: 'pdef', v: 0.25, t: 2 }] },
       bastion: { name: 'Карающий удар', text: 'Бьёт врага с наибольшим здоровьем ×2 и вызывает кровотечение (15% атаки) на 2 раунда; своя защита +30% на 2 раунда.', target: 'maxHp', mult: 2, effects: [{ k: 'bleed', v: 0.15, t: 2 }, { to: 'self', k: 'mod', s: 'def', v: 0.3, t: 2 }] },
       /* глава 2 мира людей (18.12, пользователь) */
       pike: { name: 'Пика насквозь', text: 'Бьёт ближайшего врага и того, кто стоит за ним, ×1,5.', target: 'pierce', mult: 1.5 },
@@ -1357,9 +1403,19 @@ body.inplace{overflow:hidden}body.inplace :is(.top,.hud,.subtabs){display:none}
       torch: { name: 'Горящий факел', text: 'Бьёт ближайшего врага ×1,3 и поджигает (20% атаки) на 2 раунда.', target: 'nearest', mult: 1.3, effects: [{ k: 'burn', v: 0.2, t: 2 }] },
       paid: { name: 'Удар за плату', text: 'Бьёт врага с наименьшим здоровьем ×2,2; +50 ярости себе и +25 союзникам.', target: 'minHp', mult: 2.2, rageSelf: 50, rageAllies: 25 },
       chain: { name: 'Цепь поперёк', text: 'Бьёт передний ряд врага ×1,6 и снимает с них 10 ярости; лечит себя на 20% атаки.', target: 'frontRow', mult: 1.6, effects: [{ k: 'rage', v: -10 }], healSelfAtk: 0.2 },
-      toll: { name: 'Железная пошлина', text: 'Бьёт самого дальнего врага ×1,2, его ловкость −20% на 2 раунда; передний ряд врага — паралич на 1 ход.', target: 'far', mult: 1.2, effects: [{ k: 'mod', s: 'spd', v: -0.2, t: 2 }, { to: 'foeFront', k: 'paralyze', t: 1 }] },
+      toll: { name: 'Железная пошлина', text: 'Бьёт самого дальнего врага ×2, его ловкость −20% на 2 раунда; передний ряд врага — паралич на 1 ход.', target: 'far', mult: 2, effects: [{ k: 'mod', s: 'spd', v: -0.2, t: 2 }, { to: 'foeFront', k: 'paralyze', t: 1 }] },
       levy: { name: 'Сбор пошлины', text: 'Бьёт всех врагов ×1,4; с шансом 50% оглушает случайного врага на 1 ход; случайному союзнику мод. урона, крит. шанс и сила крита +10% на 1 ход; +50 ярости себе.', target: 'all', mult: 1.4, rageSelf: 50,
         effects: [{ to: 'randomFoe', k: 'stun', chance: 0.5, t: 1 }, { to: 'randomAlly', k: 'mod', s: 'dmgMod', pct: 0.1, t: 1 }, { to: 'randomAlly', k: 'mod', s: 'critical', pct: 0.1, t: 1 }, { to: 'randomAlly', k: 'mod', s: 'antiMagic', pct: 0.1, t: 1 }] },
+      /* глава 3 мира людей (22.12, пользователь; названия мои). shield atk — щит долей своей атаки, а не здоровья */
+      faith: { name: 'Щит веры', text: 'Бьёт ближайшего врага ×1,2; себе щит 15% своей атаки.', target: 'nearest', mult: 1.2, effects: [{ to: 'self', k: 'shield', atk: 0.15 }] },
+      apostasy: { name: 'Кровавое отречение', text: 'Бьёт случайного врага ×1 и вызывает кровотечение (15% атаки) на 2 раунда; +100 ярости себе.', target: 'random', n: 1, mult: 1, effects: [{ k: 'bleed', v: 0.15, t: 2 }], rageSelf: 100 },
+      embers: { name: 'Тлеющее кадило', text: 'Бьёт передний ряд врага ×1 и поджигает (25% атаки) на 2 раунда.', target: 'frontRow', mult: 1, effects: [{ k: 'burn', v: 0.25, t: 2 }] },
+      hunt: { name: 'Охота на беглых', text: 'Бьёт врага с наименьшим здоровьем ×2 и снимает с него 25 ярости.', target: 'minHp', mult: 2, effects: [{ k: 'rage', v: -25 }] },
+      penance: { name: 'Тяжесть греха', text: 'Бьёт врага с наименьшей магической защитой ×1,5 и снимает с него 50 ярости; +50 ярости себе.', target: 'minMdef', mult: 1.5, effects: [{ k: 'rage', v: -50 }], rageSelf: 50 },
+      mercy: { name: 'Лампада исцеления', text: 'Лечит случайного союзника на 1 свою атаку; ему контратака +15% и комбо +5% на 2 раунда.', target: 'allyRandom', healAtk: 1, effects: [{ k: 'mod', s: 'counter', pct: 0.15, t: 2 }, { k: 'mod', s: 'combo', pct: 0.05, t: 2 }] },
+      sentence: { name: 'Приговор', text: 'Бьёт врага с наибольшей атакой ×2 и накладывает покой на 2 раунда; своему переднему ряду комбо +5% на 2 раунда.', target: 'maxAtk', mult: 2, effects: [{ k: 'calm', t: 2 }, { to: 'frontAllies', k: 'mod', s: 'combo', pct: 0.05, t: 2 }] },
+      tribunal: { name: 'Священный суд', text: 'Бьёт двух врагов с наименьшим здоровьем ×2; всему отряду крит. шанс +20%, себе сила крита +40% на 1 раунд; +100 ярости себе.', target: 'minHp', n: 2, mult: 2, rageSelf: 100,
+        effects: [{ to: 'allies', k: 'mod', s: 'critical', pct: 0.2, t: 1 }, { to: 'self', k: 'mod', s: 'antiMagic', pct: 0.4, t: 1 }] },
       /* способности веток талантов героя (этап 10): уровень 4 — 'tal:<ветка>', уровень 7 — 'tal:<ветка>+'; rageSelf / rageAllies — ярость после способности */
       'tal:blade': { name: 'Клинок навылет', text: 'Бьёт весь задний ряд врага ×1,8.', target: 'backRow', mult: 1.8 },
       'tal:blade+': { name: 'Клинок навылет II', text: 'Бьёт весь задний ряд врага ×2; +50 ярости себе.', target: 'backRow', mult: 2, rageSelf: 50 },
@@ -1445,6 +1501,22 @@ body.inplace{overflow:hidden}body.inplace :is(.top,.hud,.subtabs){display:none}
         { title: 'Атаман Железной Пошлины', text: 'Главарь сборщиков дани ждёт у последней заставы перед столицей.', team: 3, lv: 10, k: [0.77, 0.84], tough: { hp: 8.5, k: 1.6 }, gold: [26, 120], boss: true, levels: [
           'pikeman collector arsonist', 'duelist rider', 'chainbrute arsonist', 'lieutenant pikeman', 'collector rider arsonist', 'duelist chainbrute', 'lieutenant arsonist arsonist',
           'chainbrute pikeman rider', 'duelist collector arsonist', 'lieutenant chainbrute collector', 'lieutenant duelist arsonist', 'lieutenant chainbrute duelist', 'ataman pikeman arsonist'] }
+      ], [
+        /* глава 3 «Расколотый орден» (22.12): враги уровней 11–15; составы — черновик, пользователь поправит; k и золото — предварительные, пересчёт в конце главы */
+        { title: 'Ворота монастыря', text: 'Братья заперли ворота друг от друга. Никто не помнит, кто начал.', team: 3, lv: 11, k: [0.8, 0.95], gold: [28, 60], levels: [
+          'zealot', 'renegade', 'zealot tracker', 'renegade zealot', 'renegade renegade', 'zealot renegade tracker', 'zealot zealot tracker', 'renegade tracker tracker', 'zealot renegade renegade'] },
+        { title: 'Сад кадил', text: 'Дым ладана скрывает угли и тех, кто их несёт.', team: 3, lv: 12, k: [0.8, 0.97], gold: [30, 70], levels: [
+          'censer', 'zealot censer', 'renegade tracker', 'censer tracker', 'zealot renegade censer', 'renegade censer censer', 'zealot tracker tracker', 'zealot zealot censer', 'renegade censer tracker',
+          'censer zealot tracker'] },
+        { title: 'Исповедальня', text: 'Здесь выпытывают грехи, а раненых лечат, только если они свои.', team: 3, lv: 13, k: [0.82, 0.97], gold: [32, 80], levels: [
+          'sister zealot', 'confessor', 'renegade sister', 'confessor zealot', 'sister censer tracker', 'confessor renegade', 'zealot sister censer', 'confessor censer zealot', 'sister renegade tracker',
+          'confessor sister', 'confessor sister zealot'] },
+        { title: 'Зал приговоров', text: 'Каратель исполняет приговоры ордена над своими же братьями.', team: 3, lv: 14, k: [0.84, 1], tough: { hp: 6, k: 1.6 }, gold: [35, 95], levels: [
+          'renegade censer', 'sister confessor', 'punisher', 'zealot confessor tracker', 'punisher tracker', 'renegade sister censer', 'punisher censer', 'confessor renegade tracker', 'punisher sister',
+          'sister confessor renegade', 'punisher confessor', 'punisher sister confessor'] },
+        { title: 'Суд Инквизиции', text: 'Инквизитор уже вынес приговор. Осталось скрестить клинки.', team: 3, lv: 15, k: [0.82, 0.92], tough: { hp: 8, k: 1.6 }, gold: [38, 160], boss: true, levels: [
+          'zealot sister confessor', 'renegade confessor censer', 'punisher zealot', 'sister tracker tracker', 'punisher renegade', 'zealot sister censer', 'punisher censer tracker', 'sister confessor censer',
+          'punisher zealot tracker', 'renegade sister confessor', 'punisher sister censer', 'punisher confessor renegade', 'inquisitor sister confessor'] }
       ]] },
     MONEY: { MAX: 1e11, NAME: 24, NOTE: 60, CODE: /^[A-Z]{3}$/, CATS_MAX: 40, ACC_MAX: 12,
       accounts: [{ id: 'cash', name: 'Деньги', kind: 'cash' }, { id: 'capital', name: 'Капитал', kind: 'capital' }],
@@ -1573,10 +1645,11 @@ body.inplace{overflow:hidden}body.inplace :is(.top,.hud,.subtabs){display:none}
     /* основная характеристика вещи (22.12, решение пользователя): ячейка → [характеристика, очков на ступень лестницы]; attack — к большему из силы и интеллекта героя;
        закалка +MAIN_FORGE за уровень */
     SLOT_MAIN: { weapon: ['attack', 1.5], ring: ['attack', 1], ward: ['endurance', 1.5], bracelet: ['endurance', 1], gloves: ['agility', 1], amulet: ['agility', 1] }, MAIN_FORGE: 0.1,
-    /* бонусы комплекта — на весь отряд: { сколько вещей: [текст, эффект] }. def / dmg — доля защиты и урона, shield — щит в начале боя (доля здоровья), rage — ярость в начале боя */
+    /* бонусы комплекта — на весь отряд: { сколько вещей: [текст, эффект] }. def / dmg — доля защиты и урона, shield — щит в начале боя (доля здоровья), rage — ярость в начале боя, crit — шанс крита в первом раунде */
     SET_BONUS: {
       guardian: { 3: ['весь отряд: защита +5%', { def: 0.05 }], 6: ['в начале боя каждому щит на 10% здоровья', { shield: 0.1 }] },
-      ataman: { 3: ['весь отряд: урон +5%', { dmg: 0.05 }], 6: ['в начале боя каждому +20 ярости', { rage: 20 }] } },
+      ataman: { 3: ['весь отряд: урон +5%', { dmg: 0.05 }], 6: ['в начале боя каждому +20 ярости', { rage: 20 }] },
+      inquisitor: { 3: ['весь отряд: крит. шанс +10% в первом раунде', { crit: 0.1 }], 6: ['в начале боя каждому +25 ярости', { rage: 25 }] } },
     SLOT_SPECIAL: { gloves: 'critical', amulet: 'antiMagic', ring: 'accuracy', bracelet: 'block', weapon: 'dmgMod', ward: 'absorb' },
     /* у каждой вещи вторая характеристика — общая для комплекта (решение 16.12); весь комплект даёт по ней SECOND доли ступени лестницы */
     /* Лестница комплектов (решение 16.12): 6 миров × 5 комплектов = 30 ступеней — боссы глав 1–4 и Тень, по порядку миров.
@@ -1728,7 +1801,8 @@ RITM.defineEnemy({
 </script>
 <script>/* js/content/enemies/120-inquisitor.js */
 RITM.defineEnemy({
-  id: 'inquisitor', name: 'Инквизитор-дуэлянт', land: 'human', chapter: 3, role: 'boss', profile: 'inquisitor',
+  id: 'inquisitor', name: 'Инквизитор-дуэлянт', land: 'human', chapter: 3, role: 'boss', profile: 'inquisitor', ability: 'tribunal',
+  stars: [{ text: 'Меткость +30%', add: { accuracy: 300 } }, { text: 'Иммунитет к покою', immune: ['calm'] }],
   title: 'ищет виноватых в монастыре, дерётся как дуэлянт',
   set: {
     title: 'Комплект Инквизитора',
@@ -1891,41 +1965,44 @@ RITM.defineEnemy({
 </script>
 <script>/* js/content/enemies/221-zealot.js */
 RITM.defineEnemy({
-  id: 'zealot', name: 'Фанатичный послушник', land: 'human', chapter: 3, role: 'common', profile: 'fat',
+  id: 'zealot', name: 'Фанатичный послушник', land: 'human', chapter: 3, role: 'common', profile: 'fat', ability: 'faith',
   title: 'верит, что брат напротив — еретик'
 });
 </script>
 <script>/* js/content/enemies/222-renegade.js */
 RITM.defineEnemy({
-  id: 'renegade', name: 'Брат-отступник', land: 'human', chapter: 3, role: 'common', profile: 'glass',
+  id: 'renegade', name: 'Брат-отступник', land: 'human', chapter: 3, role: 'common', profile: 'glass', ability: 'apostasy',
   title: 'поднял меч на своих'
 });
 </script>
 <script>/* js/content/enemies/223-censer.js */
 RITM.defineEnemy({
-  id: 'censer', range: 'far', name: 'Монах с кадилом', land: 'human', chapter: 3, role: 'common', profile: 'fire',
+  id: 'censer', range: 'far', name: 'Монах с кадилом', land: 'human', chapter: 3, role: 'common', profile: 'fire', ability: 'embers',
   title: 'кадило с углями вместо кистеня'
 });
 </script>
 <script>/* js/content/enemies/224-tracker.js */
 RITM.defineEnemy({
-  id: 'tracker', range: 'far', name: 'Ловчий инквизиции', land: 'human', chapter: 3, role: 'common', profile: 'critter',
+  id: 'tracker', range: 'far', name: 'Ловчий инквизиции', land: 'human', chapter: 3, role: 'common', profile: 'critter', ability: 'hunt',
   title: 'выслеживает беглых братьев'
 });
 </script>
 <script>/* js/content/enemies/225-confessor.js */
 RITM.defineEnemy({
-  id: 'confessor', range: 'far', name: 'Исповедник', land: 'human', chapter: 3, role: 'rare', profile: 'mage',
+  id: 'confessor', range: 'far', name: 'Исповедник', land: 'human', chapter: 3, role: 'rare', profile: 'mage', ability: 'penance',
+  stars: [{ text: 'Пробой +8%', add: { pierce: 80 } }],
   title: 'выпытывает грехи у братьев'});
 </script>
 <script>/* js/content/enemies/226-sister.js */
 RITM.defineEnemy({
-  id: 'sister', range: 'far', name: 'Сестра-целительница', land: 'human', chapter: 3, role: 'rare', profile: 'sturdy',
+  id: 'sister', name: 'Сестра-целительница', land: 'human', chapter: 3, role: 'rare', profile: 'sturdy', ability: 'mercy',
+  stars: [{ text: 'Аура: пока жива — второму ряду +5% контратаки', aura: { k: 'counter', v: 0.05, to: 'back' } }],
   title: 'лечит только своих'});
 </script>
 <script>/* js/content/enemies/227-punisher.js */
 RITM.defineEnemy({
-  id: 'punisher', name: 'Брат-каратель', land: 'human', chapter: 3, role: 'elite', profile: 'glass',
+  id: 'punisher', name: 'Брат-каратель', land: 'human', chapter: 3, role: 'elite', profile: 'glass', ability: 'sentence',
+  stars: [{ text: 'Получая урон, с шансом 50% вызывает у атакующего кровотечение (15% атаки) на 1 раунд', hurt: { k: 'bleed', v: 0.15, chance: 0.5, t: 1 } }],
   title: 'исполняет приговоры ордена над своими же братьями'});
 </script>
 <script>/* js/content/enemies/231-watchman.js */
@@ -2070,35 +2147,93 @@ RITM.definePet({
   bonuses: { strength: 220, intelligence: 220, agility: 200, endurance: 200, dmgMod: 60, antiMagic: 30, critical: 40 }});
 </script>
 <script>/* js/content/story/00-story.js */
-/* Сюжет похода. У каждой земли: пролог (первый вход на карту мира), по главе — вступление (первое открытие главы)
-   и развязка (после победы над хозяином главы), финал (после последней главы).
-   Страница: [кто говорит, текст]. Кто: 'n' — рассказчик (без портрета), 'h' — герой, 's' — Тень.
-   Тень — голос, который уговаривает сдаться: та самая тяга, против которой держится игрок. */
+/* Сюжет похода (вернулся в игру 22.12). У каждой земли: пролог (первый вход в поход), по главе — вступление (intro) и развязка (outro),
+   по этапу главы (stages) — open: первый вход на карту этапа (у первого этапа вместо него вступление главы), boss: перед первым боем с боссом этапа,
+   win: после победы над ним (у пятого этапа вместо него развязка главы), финал — после последней главы.
+   Страница: [кто говорит, текст]. Кто: 'n' — рассказчик, 'h' — герой, 's' — Тень, иначе — id врага.
+   Тень — голос, который уговаривает сдаться: та самая тяга, против которой держится игрок. Когда что показывать — rules/88-tales.js, экран — ui/16-tale.js. */
 (function (g) {
   'use strict';
   g.RITM.data.STORY = {};
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>/* js/content/story/10-human.js */
+/* Людские королевства. Нить: ворота, пошлина и суд держатся на указах с короной без имени — короля давно нет, приказы пишет Тень (глава 5).
+   Облики героя объясняет сюжет: плащ и фонарь — из заставы, кольчуга и меч — из сундуков Атамана, латы — из ордена. */
 (function (g) {
   'use strict';
   g.RITM.data.STORY.human = {
-    prologue: [['n', 'Тебя выгнали из города без меча и без имени. На запястье — след от верёвки, в голове — шёпот, который обещает, что станет легче, стоит только сдаться.'],
-      ['s', '«Зачем идти? Сядь. Отдохни. Я всегда рядом — и всегда приму тебя обратно».'],
-      ['h', 'Этот голос я знаю. Он забрал у меня всё. Больше он не получит ни дня.']],
+    prologue: [['n', 'Тебя вывели за городские ворота на рассвете. Без меча, без денег, без имени.'],
+      ['n', 'Никто не отнимал их силой. Ты отдал всё сам: по монете, по одной поблажке, пока отдавать стало нечего.'],
+      ['s', 'Сядь. Отдохни. Завтра начнёшь заново. Я подожду, я всегда жду.'],
+      ['h', 'Этот голос я знаю. Он стоил мне дома. Больше он не получит ни дня.'],
+      ['n', 'На запястье ещё висит обрывок цепи. Дорога назад, в столицу, начинается у пограничной заставы.']],
     chapters: [
-      { intro: [['n', 'Застава у границы брошена. Стражники продали посты тому, кто платит больше, — а платит им Тень.'], ['h', 'Начну отсюда. Шаг за шагом.']],
-        outro: [['n', 'Последний страж бросает щит. «Мы думали, сопротивляться бесполезно», — говорит он.'], ['h', 'Бесполезно — только если не начинать.']] },
-      { intro: [['n', 'Дорога на столицу перекрыта. Наёмники берут дань сталью, а командир торгует мечами со всеми сторонами сразу.'], ['s', '«Одна поблажка. Всего одна. Кто узнает?»']],
-        outro: [['n', 'Командир лежит в пыли. В его кошеле — монеты обеих армий.'], ['h', '«Всего одна» — так всегда начинается. Я знаю этот счёт.']] },
-      { intro: [['n', 'Братья ордена пошли друг на друга. Инквизиция ищет виноватых и находит их в каждом.'], ['s', '«Ты сорвался однажды. Ты такой же, как они».']],
-        outro: [['h', 'Я сорвался. И поднялся. Это разные вещи.'], ['n', 'Инквизитор опускает клинок. Впервые за долгое время в монастыре тихо.']] },
-      { intro: [['n', 'Каждое утро на площади казнь. Палач не спрашивает имён — он считает дни.'], ['s', '«Ты считаешь дни? Я тоже. Я подожду».']],
+      { intro: [['n', 'Застава должна стеречь королевство. Но ворота открыты, будки пусты, а на башнях горят чужие огни.'],
+          ['n', 'Говорят, гарнизону перестали платить. А потом кто-то стал платить больше.'],
+          ['h', 'Мне нужна только дорога. Но просто так, похоже, не пропустят.']],
+        stages: [
+          { boss: [['deserter', 'Стой! Дальше нельзя. Хотя… мне-то что. Я тут больше не служу.'], ['h', 'Тогда зачем тебе копьё?'], ['deserter', 'Без копья я просто трус. А так ещё похож на солдата.']] },
+          { open: [['n', 'Во дворе грабят склад. Ополченцы тащат мешки с зерном, которое сами же и вырастили.']],
+            boss: [['militia', 'Мы сдали хлеб в казну, а казна продала его нам же. Теперь я забираю своё. И твоё тоже!'], ['h', 'Моё уже забирали. Второй раз не отдам.']] },
+          { open: [['n', 'В казарме вместо коек стоят ящики без клейма. Хозяин у них один, и он знает цену всему.']],
+            boss: [['smuggler', 'Меч, плащ, новое имя? Бери сейчас, заплатишь потом. Все так берут.'], ['h', 'Я уже брал «потом».'], ['smuggler', 'И как?'], ['h', 'Вот, иду пешком.']] },
+          { open: [['n', 'На стене держит строй сержант. Это он открыл ворота. Рядом с ним поднято чужое знамя.']],
+            boss: [['sergeant', 'Думаешь, я продал заставу? Я продал пустые будки. Людей здесь кормил я, а не король.'], ['h', 'Кто купил?'], ['sergeant', 'Он не назвался. Прислал золото и приказ. На печати корона, а имени под ней нет.']],
+            win: [['sergeant', 'Страж не продаётся, я пробовал. Но он исполнит любой приказ, лишь бы стояла печать.'], ['h', 'Значит, поговорю с ним о печати.']] },
+          { open: [['n', 'Последние ворота. За ними тракт на столицу. Страж стоит перед ними так давно, что никто не помнит его смены.']],
+            boss: [['guardian', 'Приказ: никого не выпускать.'], ['h', 'Чей приказ?'], ['guardian', 'Короля.'], ['h', 'Ты видел короля?'], ['guardian', '…Я видел печать.']] }],
+        outro: [['n', 'Страж опускает щит. Впервые за много лет он смотрит не на ворота, а на дорогу за ними.'],
+          ['guardian', 'Год назад приказы стали писать другим почерком. Я заметил. И промолчал.'],
+          ['h', 'Промолчать один раз легко. Потом привыкаешь.'],
+          ['n', 'В караульной нашлись дорожный плащ и старый фонарь. Дальше ты идёшь уже не как изгнанник.'],
+          ['s', 'Фонарь? Мило. Посмотрим, надолго ли хватит масла.']] },
+      { intro: [['n', 'Тракт на столицу кормил полкоролевства. Теперь на каждой версте застава, и на каждой берут пошлину.'],
+          ['n', 'Железная Пошлина со всех берёт одинаково: монетой, телегой или кровью.'],
+          ['s', 'Заплати и пройди. Всего одна уступка. Кто узнает?'],
+          ['h', 'Я узнаю.']],
+        stages: [
+          { boss: [['pikeman', 'Проезд — десять монет. Проход пешком — тоже десять.'], ['h', 'А просто постоять?'], ['pikeman', 'Пять. Мы же не звери.']] },
+          { open: [['n', 'У обочины стоят весы и длинный стол. Крестьянин отдаёт последнюю козу, чтобы довезти до рынка пустую телегу.']],
+            boss: [['collector', 'Имя?'], ['h', 'Нет у меня имени.'], ['collector', 'Так и запишу: должен. У нас все должны. Просто не все ещё знают сколько.']] },
+          { open: [['n', 'Обоз, который не заплатил, горит вторую ночь. Тушить его запрещено: это урок для остальных.']],
+            boss: [['duelist', 'Ничего личного. За этот костёр мне заплатили вперёд.'], ['h', 'А если я заплачу, чтобы ты ушёл?'], ['duelist', 'Уйду. И вернусь, когда предложат больше. Удобная вещь честь, если знать ей цену.']] },
+          { open: [['n', 'Поперёк тракта натянута цепь. За ней лейтенант считает монеты и ни разу не сбивается.']],
+            boss: [['lieutenant', 'Тысяча сто сорок. Тысяча сто сорок одна… Не мешай.'], ['h', 'Куда уходит всё это?'], ['lieutenant', 'В столицу. Каждую неделю сундук, и ни разу никто не спросил, за что.']],
+            win: [['lieutenant', 'С последним сундуком вернулась записка. Одно слово: «Ещё». Атаман носит её у сердца.'], ['h', 'На записке была корона?'], ['lieutenant', 'Была. А имени не было.']] },
+          { open: [['n', 'Последняя застава перед столицей. Волки у костра поднимают головы раньше, чем ты выходишь из темноты.']],
+            boss: [['ataman', 'Я начинал с одной монеты за мост. Честной монеты: мост-то я сам и чинил.'], ['h', 'А потом?'], ['ataman', 'Потом пришло письмо: «Ещё». Я и взял ещё. Скажи, где тут надо было остановиться? Я вот не нашёл.']] }],
+        outro: [['n', 'Атаман лежит в пыли. Во дворе заставы стоят сундуки за целый год. Ни один не открывали.'],
+          ['ataman', 'Он не забирал золото, понимаешь? Ему нравилось, что мы несём.'],
+          ['h', 'Ему нужно не золото. Ему нужно, чтобы мы не могли остановиться.'],
+          ['n', 'Золото ты возвращаешь тем, с кого его взяли. Себе оставляешь кольчугу, щит и честный меч.'],
+          ['s', 'Умный. Значит, наша дорога будет долгой.']] },
+      { intro: [['n', 'За трактом стоит монастырь ордена. Здесь клялись защищать слабых и раз в год прощали беднякам долги.'],
+          ['n', 'В этом году вместо праздника пришёл указ с короной без имени: «Среди братьев есть предатель. Найдите его».'],
+          ['n', 'Нашли уже сорок.'],
+          ['s', 'Ты ведь тоже однажды предал. Себя. Заходи, там тебе найдётся место.']],
+        stages: [
+          { boss: [['zealot', 'Назад, еретик!'], ['h', 'Я просто иду мимо.'], ['zealot', 'Вчера то же самое сказал брат Лука. А мы с ним шесть лет ели из одного котла.']] },
+          { open: [['n', 'В саду дымят кадила, и за дымом не разобрать, кто свой. Похоже, так и задумано.']],
+            boss: [['censer', 'Дым очищает. Кто кашляет, тот виновен.'], ['h', 'Здесь все кашляют.'], ['censer', 'Вот видишь.']] },
+          { open: [['n', 'У исповедальни очередь. Каждый выходит отсюда с признанием, даже тот, кто зашёл спросить дорогу.']],
+            boss: [['confessor', 'Назови свой грех, и станет легче.'], ['h', 'Я тратил чужие деньги, чужое время и чужую веру в меня.'], ['confessor', '…И всё? Обычно приходится выпытывать.'], ['h', 'Себе я это уже сказал. Больше этим меня не удержать.']] },
+          { open: [['n', 'В зале приговоров на стене выбито сорок имён. Сорок первое только начали.']],
+            boss: [['punisher', 'Я не выношу приговоров. Я их исполняю.'], ['h', 'Ты знал этих людей?'], ['punisher', 'Всех. Я бил быстро. Это всё, что я мог для них сделать.'], ['h', 'Ты мог не бить.']],
+            win: [['punisher', 'Сорок первое имя — моё. Я сам начал его выбивать.'], ['h', 'Оставь недописанным.']] },
+          { open: [['n', 'Инквизитор ждёт не в кресле судьи, а посреди зала, с клинком в руке. Споров он давно не проигрывал.']],
+            boss: [['inquisitor', 'Сорок признаний, и ни одного предателя. Знаешь, что это значит?'], ['h', 'Что предателя нет. Указ солгал.'], ['inquisitor', 'Тогда все сорок на моей совести. Защищайся. Мне нужно, чтобы виновен был ты.']] }],
+        outro: [['n', 'Клинок Инквизитора падает на плиты. Впервые за год в монастыре тихо.'],
+          ['inquisitor', 'Указ подписал не король. Короля не видели с прошлой зимы. Я знал и всё равно искал.'],
+          ['s', 'Ты сорвался однажды. Ты такой же, как они.'],
+          ['h', 'Я сорвался. И поднялся. Это разные вещи.'],
+          ['n', 'Братья выносят тебе латы ордена. В столицу ты войдёшь с открытым лицом.']] },
+      { intro: [['n', 'Каждое утро на площади казнь. Палач не спрашивает имён: на указе их всё равно нет.'], ['s', 'Ты считаешь дни? Я тоже. Я подожду.']],
         outro: [['n', 'Топор Палача раскалывается о камень эшафота.'], ['h', 'Пусть ждёт. Мой счёт растёт быстрее.']] },
-      { intro: [['n', 'В тронном зале нет короля. На троне сидит то, что носило его корону, — и улыбается тебе твоим же лицом.'], ['s', '«Я — это ты. Себя не победить».']],
+      { intro: [['n', 'В тронном зале нет короля. На троне сидит то, что носит его корону, и улыбается тебе твоим же лицом.'], ['s', 'Я — это ты. Себя не победить.']],
         outro: [['h', 'Не победить. Но можно не слушать.'], ['n', 'Корона падает на пол. В окна впервые за годы бьёт солнце.']] }
     ],
-    finale: [['n', 'Людские королевства свободны — пока. Тень не умирает: она отступает и ждёт, когда ты устанешь.'], ['h', 'Тогда я не устану. Порог за порогом.']]
+    finale: [['n', 'Людские королевства свободны. Но Тень не умирает: она отступает и ждёт, когда ты устанешь.'], ['h', 'Тогда я буду отдыхать, но не сдаваться.']]
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -2880,6 +3015,7 @@ RITM.definePet({
     const tr = stars.reduce((a, s) => a + (s.turnRage || 0), 0); if (tr) f.turnRage = tr;
     const hu = stars.filter((s) => s.hurt).map((s) => ({ ...s.hurt })); if (hu.length) f.onHurt = hu;
     const de = stars.flatMap((s) => s.death || []); if (de.length) f.onDeath = de;
+    const im = stars.flatMap((s) => s.immune || []); if (im.length) f.immuneTo = im;
     const sr = stars.flatMap((s) => s.start || []); if (sr.length) f.onStart = sr; /* start — эффекты в начале боя */
     f.stars = stars.map((s) => s.text);
     return f;
@@ -2908,7 +3044,7 @@ RITM.definePet({
   /* ---------- состояние ---------- */
   function unitOf(f, side, i) {
     const st = { ...f.st }, max = Math.round(X.hpOf(st) * (1 + (f.tal?.hp || 0) + (f.hpUp || 0)));
-    return { uid: side + i, side, pos: f.pos, kind: f.kind, id: f.id, name: f.name, range: f.range, ability: f.ability, ...(f.auras ? { auras: f.auras.map((x) => ({ ...x })) } : {}), ...(f.turnRage ? { turnRage: f.turnRage } : {}), ...(f.onHurt ? { onHurt: f.onHurt } : {}), ...(f.onStart ? { onStart: f.onStart } : {}), ...(f.gift ? { gift: f.gift } : {}), ...(f.onDeath ? { onDeath: f.onDeath } : {}), st, max, hp: f.hp !== undefined ? Math.min(max, Math.max(1, Math.round(f.hp))) : max, rage: f.rage !== undefined ? Math.max(0, Math.floor(f.rage)) : B().RAGE.START, shield: 0, ef: [], combo: false, immune: false, dead: false, ...(f.tal ? { tal: JSON.parse(JSON.stringify(f.tal)) } : {}) };
+    return { uid: side + i, side, pos: f.pos, kind: f.kind, id: f.id, name: f.name, range: f.range, ability: f.ability, ...(f.auras ? { auras: f.auras.map((x) => ({ ...x })) } : {}), ...(f.turnRage ? { turnRage: f.turnRage } : {}), ...(f.onHurt ? { onHurt: f.onHurt } : {}), ...(f.onStart ? { onStart: f.onStart } : {}), ...(f.immuneTo ? { immuneTo: f.immuneTo } : {}), ...(f.gift ? { gift: f.gift } : {}), ...(f.onDeath ? { onDeath: f.onDeath } : {}), st, max, hp: f.hp !== undefined ? Math.min(max, Math.max(1, Math.round(f.hp))) : max, rage: f.rage !== undefined ? Math.max(0, Math.floor(f.rage)) : B().RAGE.START, shield: 0, ef: [], combo: false, immune: false, dead: false, ...(f.tal ? { tal: JSON.parse(JSON.stringify(f.tal)) } : {}) };
   }
   /* setup: { allies: [боец с pos], foes: [боец с pos и, по желанию, hp], pet, seed, auto } */
   function fightStart(setup) {
@@ -2917,7 +3053,7 @@ RITM.definePet({
     /* «Боевой ритм» (талант): своим во втором ряду — комбо */
     for (const h of F.units) if (h.tal?.comboAura) for (const x of F.units) if (x !== h && x.side === h.side && x.pos >= 3) x.st.combo = round1((x.st.combo || 0) + h.tal.comboAura / (D.SPECIAL_PCT.combo || 0.001));
     F.init = F.units.map((u) => [u.uid, u.hp, u.rage]); /* для проигрывания боя с начала */
-    for (const u of F.units) if (u.gift) { if (u.gift.shield) addFx(F, u, u, { k: 'shield', v: u.gift.shield }); if (u.gift.rage) { gainRage(u, u.gift.rage); log(F, { t: 'rage', u: u.uid, v: u.gift.rage, rg: u.rage }); } }
+    for (const u of F.units) if (u.gift) { if (u.gift.crit) addFx(F, u, u, { k: 'mod', s: 'critical', pct: u.gift.crit, t: 1 }); if (u.gift.shield) addFx(F, u, u, { k: 'shield', v: u.gift.shield }); if (u.gift.rage) { gainRage(u, u.gift.rage); log(F, { t: 'rage', u: u.uid, v: u.gift.rage, rg: u.rage }); } }
     for (const u of F.units) if (u.onStart) applyFx(F, u, null, u.onStart);
     return advance(F);
   }
@@ -2939,7 +3075,7 @@ RITM.definePet({
   const atkMul = (u) => Math.max(0, 1 + mods(u, 'atk'));
   const attackOf = (u) => Math.max(u.st.strength, u.st.intelligence) * atkMul(u);
   /* ауры звёзд: сумма от живых бойцов своей стороны (позиции в бою не меняются) */
-  const auraOf = (F, u, k) => (F ? F.units.reduce((sum, w) => (w.side !== u.side || w.dead || !w.auras ? sum : w.auras.reduce((t2, a) => (a.k === k && (a.to === 'allies' ? w !== u : a.to === 'front' ? u.pos < 3 : true) ? t2 + a.v : t2), sum)), 0) : 0);
+  const auraOf = (F, u, k) => (F ? F.units.reduce((sum, w) => (w.side !== u.side || w.dead || !w.auras ? sum : w.auras.reduce((t2, a) => (a.k === k && (a.to === 'allies' ? w !== u : a.to === 'front' ? u.pos < 3 : a.to === 'back' ? u.pos >= 3 : true) ? t2 + a.v : t2), sum)), 0) : 0);
   const defOf = (u, F) => { const d = X.derive(u.st), m = mods(u, 'def') + auraOf(F, u, 'def') + (u.gift?.def || 0); const t = u.tal?.def || 0; return { ...d, physDef: d.physDef * Math.max(0, 1 + m + t + mods(u, 'pdef')), magDef: d.magDef * Math.max(0, 1 + m + t + mods(u, 'mdef')) }; };
   const critChance = (att, def) => clamp(D.CRIT_BASE_CHANCE + pts(att, 'critical') * D.CRIT_CHANCE_PER_POINT - pct(def, 'critRes'), 0, 1);
   const critMult = (u) => 1 + D.CRIT_BASE_BONUS + Math.max(0, pts(u, 'antiMagic')) * D.CRIT_BONUS_PER_POINT;
@@ -2957,9 +3093,9 @@ RITM.definePet({
   function gainRage(u, n, hit = false) { if (!u || u.dead || has(u, 'calm')) return; u.rage = hit ? Math.max(u.rage, Math.min(B().RAGE.MAX, u.rage + n)) : u.rage + n; }
   function hurt(F, u, amt, dot = false) {
     if (u.dead || amt <= 0) return 0;
-    let rest = amt;
-    if (!dot && u.shield > 0) { const s = Math.min(u.shield, rest); u.shield = round1(u.shield - s); rest -= s; }
-    u.hp = round1(u.hp - rest);
+    /* щит — отдельно от здоровья (решение пользователя 22.12): удар бьёт только по щиту; сильнее щита — щит сломан, но здоровье цело. Огонь, кровь, яд и травма идут мимо щита */
+    if (!dot && u.shield > 0) { u.shield = round1(Math.max(0, u.shield - amt)); return round1(amt); }
+    u.hp = round1(u.hp - amt);
     if (u.hp <= 0) {
       u.hp = 0; u.dead = true; u.ef = []; u.shield = 0; log(F, { t: 'die', u: u.uid });
       /* звезда «при гибели» (атаман): эффекты своим */
@@ -2987,11 +3123,11 @@ RITM.definePet({
     if (u.dead) return;
     const k = e.k; let t = Math.max(1, e.t || 1);
     if (CONTROL.includes(k) && u.immune) { log(F, { t: 'immune', u: u.uid, k }); return; }
-    if (u.tal?.immune?.includes(k)) { log(F, { t: 'immune', u: u.uid, k }); return; } /* иммунитеты талантов */
+    if (u.tal?.immune?.includes(k) || u.immuneTo?.includes(k)) { log(F, { t: 'immune', u: u.uid, k }); return; } /* иммунитеты талантов и звёзд */
     if (u.tal?.guard && k === 'mod' && ((e.v || 0) < 0 || (e.pct || 0) < 0) && ['atk', 'dmgMod', 'critical'].includes(e.s)) { log(F, { t: 'immune', u: u.uid, k, s: e.s }); return; } /* «Несгибаемость» */
     if (k === 'clarity') { u.ef = u.ef.filter((f) => !CONTROL.includes(f.k)); u.immune = true; log(F, { t: 'ef', u: u.uid, k, l: efSnap(u) }); return; }
     if (k === 'rage') { const was = u.rage; u.rage = Math.max(0, u.rage + (e.v || 0)); log(F, { t: 'rage', u: u.uid, v: round1(u.rage - was), rg: u.rage }); return; } /* ярость сразу: + или − (не ниже 0) */
-    if (k === 'shield') { u.shield = round1(Math.min(B().SHIELD * u.max, u.shield + (e.v || 0) * u.max)); log(F, { t: 'ef', u: u.uid, k, v: u.shield }); return; }
+    if (k === 'shield') { u.shield = round1(Math.min(B().SHIELD * u.max, u.shield + (e.atk ? e.atk * attackOf(src) : (e.v || 0) * u.max))); log(F, { t: 'ef', u: u.uid, k, v: u.shield }); return; }
     if (k === 'poison') {
       const f = u.ef.find((x) => x.k === 'poison'), a = attackOf(src);
       if (f) { f.n += e.n || 1; f.a = Math.max(f.a, a); } else u.ef.push({ k, n: e.n || 1, a });
@@ -3016,7 +3152,7 @@ RITM.definePet({
     for (const e of list || []) {
       if (e.chance !== undefined && rnd(F) >= e.chance) continue;
       const to = e.to || 'target', foes = () => foesOf(F, src), mates = () => { const m = alliesOf(F, src).filter((x) => x !== src); return m.length ? m : alliesOf(F, src); };
-      const who = to === 'self' ? [src] : to === 'allies' ? alliesOf(F, src) : to === 'backAllies' ? alliesOf(F, src).filter((x) => !front(x.pos)) : to === 'foes' ? foes()
+      const who = to === 'self' ? [src] : to === 'allies' ? alliesOf(F, src) : to === 'backAllies' ? alliesOf(F, src).filter((x) => !front(x.pos)) : to === 'frontAllies' ? alliesOf(F, src).filter((x) => front(x.pos)) : to === 'foes' ? foes()
         : to === 'foeFront' ? (() => { const fr = foes().filter((x) => front(x.pos)); return fr.length ? fr : foes(); })()
         : to === 'randomFoe' ? rand('foe', foes()) : to === 'randomAlly' ? rand('ally', mates()) : target ? [target] : [];
       for (const u of who) addFx(F, src, u, e);
@@ -3033,10 +3169,10 @@ RITM.definePet({
     for (const f of [...u.ef]) {
       if (u.dead) return;
       if (f.k === 'regen') { const v = heal(u, f.v * u.max); if (v) log(F, { t: 'regen', u: u.uid, v, hp: u.hp }); }
-      if (f.k === 'burn' && !has(u, 'freeze')) { const ev = log(F, { t: 'dot', u: u.uid, k: 'burn', v: round1(f.v) }); hurt(F, u, f.v, true); ev.hp = u.hp; }
+      if (f.k === 'burn' && !has(u, 'freeze')) { const ev = log(F, { t: 'dot', u: u.uid, k: 'burn', v: round1(f.v) }); hurt(F, u, f.v, true); ev.hp = u.hp; ev.sh = u.shield; }
       if (f.k === 'poison') {
         const v = Math.min(f.n * B().POISON * f.a, B().DOT_CAP * f.a);
-        { const ev = log(F, { t: 'dot', u: u.uid, k: 'poison', v: round1(v) }); hurt(F, u, round1(v), true); ev.hp = u.hp; }
+        { const ev = log(F, { t: 'dot', u: u.uid, k: 'poison', v: round1(v) }); hurt(F, u, round1(v), true); ev.hp = u.hp; ev.sh = u.shield; }
         f.n -= 1; if (f.n <= 0) u.ef = u.ef.filter((x) => x !== f); /* яд слабеет с каждым ходом */
       }
     }
@@ -3049,8 +3185,8 @@ RITM.definePet({
   function tickAfter0(F, u) {
     for (const f of [...u.ef]) {
       if (u.dead) return;
-      if (f.k === 'bleed') { const ev = log(F, { t: 'dot', u: u.uid, k: 'bleed', v: round1(f.v) }); hurt(F, u, f.v, true); ev.hp = u.hp; }
-      if (f.k === 'trauma') { const v = round1(Math.min(f.v * u.max, B().DOT_CAP * f.a)), ev = log(F, { t: 'dot', u: u.uid, k: 'trauma', v }); hurt(F, u, v, true); ev.hp = u.hp; }
+      if (f.k === 'bleed') { const ev = log(F, { t: 'dot', u: u.uid, k: 'bleed', v: round1(f.v) }); hurt(F, u, f.v, true); ev.hp = u.hp; ev.sh = u.shield; }
+      if (f.k === 'trauma') { const v = round1(Math.min(f.v * u.max, B().DOT_CAP * f.a)), ev = log(F, { t: 'dot', u: u.uid, k: 'trauma', v }); hurt(F, u, v, true); ev.hp = u.hp; ev.sh = u.shield; }
     }
     if (u.dead) return;
     for (const f of u.ef) if (f.t !== undefined) f.t -= 1;
@@ -3085,7 +3221,7 @@ RITM.definePet({
     let dmg = raw * (1 - absorbOf(def));
     ev.crit = crit;
     /* контратака: защитник берёт TAKE урона, атакующему — BACK урона до поглощения */
-    if (!cc && !o.pet && rnd(F) < clamp(pct(def, 'counter'), 0, 0.95)) { dmg *= B().COUNTER.TAKE; ev.counter = round1(raw * B().COUNTER.BACK); }
+    if (!cc && !o.pet && rnd(F) < clamp(pct(def, 'counter') + auraOf(F, def, 'counter'), 0, 0.95)) { dmg *= B().COUNTER.TAKE; ev.counter = round1(raw * B().COUNTER.BACK); }
     /* помощь: половину берёт живой союзник цели с наибольшим здоровьем (решение 16.12) */
     if (!cc && rnd(F) < clamp(pct(def, 'assist'), 0, 0.95)) {
       const m = alliesOf(F, def).filter((x) => x !== def).sort((a, b) => b.hp - a.hp || a.pos - b.pos)[0];
@@ -3093,10 +3229,11 @@ RITM.definePet({
     }
     ev.dmg = round1(dmg);
     log(F, ev);
-    if (ev.assist) { const m = U(F, ev.assist.u); hurt(F, m, ev.assist.v); ev.assist.hp = m.hp; }
+    if (ev.assist) { const m = U(F, ev.assist.u); hurt(F, m, ev.assist.v); ev.assist.hp = m.hp; ev.assist.sh = m.shield; }
+    if (def.shield > 0) ev.abs = true; /* удар принял щит */
     hurt(F, def, ev.dmg); ev.hp = def.hp; ev.sh = def.shield;
     if (has(att, 'void') && !def.dead) { const v = heal(def, ev.dmg * B().VOID); if (v) log(F, { t: 'void', u: def.uid, v, hp: def.hp }); }
-    if (ev.counter && !att.dead) { const cv = log(F, { t: 'counter', a: def.uid, d: att.uid, v: ev.counter }); hurt(F, att, ev.counter); cv.hp = att.hp; }
+    if (ev.counter && !att.dead) { const cv = log(F, { t: 'counter', a: def.uid, d: att.uid, v: ev.counter }); if (att.shield > 0) cv.abs = true; hurt(F, att, ev.counter); cv.hp = att.hp; cv.sh = att.shield; }
     /* звезда «при получении урона» (атаман): с шансом — эффект на атакующего */
     if (def.onHurt && !def.dead && !att.dead && !o.pet && att !== def) for (const h of def.onHurt) if (rnd(F) < (h.chance ?? 1)) addFx(F, def, att, h);
     /* ярость за попадание — только обычной атакой: способность ярости не даёт (решение 18.12); её ярость — только rageSelf / rageAllies */
@@ -3110,9 +3247,9 @@ RITM.definePet({
 
   /* ---------- способности ---------- */
   const abilityOf = (u) => D.ABILITIES[u.ability] || D.ABILITIES[D.ABILITY_DEFAULT];
-  const supportTarget = (A) => ['self', 'ally', 'allies', 'allyMinHp'].includes(A.target);
+  const supportTarget = (A) => ['self', 'ally', 'allies', 'allyMinHp', 'allyRandom'].includes(A.target);
   /* цели без выбора игрока (этап 9) */
-  const AUTO_TARGETS = ['nearest', 'far', 'pierce', 'frontRow', 'backRow', 'maxHp', 'minHp', 'allyMinHp'];
+  const AUTO_TARGETS = ['nearest', 'far', 'pierce', 'frontRow', 'backRow', 'maxHp', 'minHp', 'maxAtk', 'minMdef', 'allyMinHp', 'allyRandom'];
   const byTop = (list) => [...list].sort((a, b) => a.pos - b.pos); /* сверху вниз: передний ряд 1→3, затем задний */
   const byFar = (list) => [...list].sort((a, b) => Number(front(a.pos)) - Number(front(b.pos)) || b.pos - a.pos); /* снизу вверх: задний ряд, затем передний */
   const hpUp = (a, b) => a.hp - b.hp || a.pos - b.pos;
@@ -3124,7 +3261,10 @@ RITM.definePet({
     if (A.target === 'frontRow') { const fr = foes.filter((x) => front(x.pos)); return fr.length ? fr : foes; }
     if (A.target === 'backRow') { const bk = foes.filter((x) => !front(x.pos)); return bk.length ? bk : foes; }
     if (A.target === 'maxHp') return [...foes].sort((a, b) => b.hp - a.hp || a.pos - b.pos).slice(0, 1);
-    if (A.target === 'minHp') return [...foes].sort(hpUp).slice(0, 1);
+    if (A.target === 'minHp') return [...foes].sort(hpUp).slice(0, A.n || 1);
+    if (A.target === 'maxAtk') return [...foes].sort((a, b) => attackOf(b) - attackOf(a) || a.pos - b.pos).slice(0, 1);
+    if (A.target === 'minMdef') return [...foes].sort((a, b) => defOf(a, F).magDef - defOf(b, F).magDef || a.pos - b.pos).slice(0, 1);
+    if (A.target === 'allyRandom') { const m = alliesOf(F, u).filter((x) => x !== u), al = m.length ? m : [u]; return [al[Math.floor(rnd(F) * al.length)]]; } /* случайный свой, кроме себя (один — себя) */
     if (A.target === 'allyMinHp') { const al = alliesOf(F, u), low = al.filter((x) => x.hp < x.max); return [...(low.length ? low : al)].sort(hpUp).slice(0, 1); }
     return [];
   }
@@ -3304,13 +3444,13 @@ RITM.definePet({
   const campDone = (s, id) => { const l = campLevel(id); if (l) return !!s.trek?.done?.[id]; const st = campStage(id); return !!st && !!s.trek?.done?.[st.levels[st.levels.length - 1].id]; };
   /* предыдущий этап: в той же главе, а у первого этапа главы — последний этап прошлой главы (глава открывается после босса прошлой) */
   const prevStage = (st) => { const all = campStages(st.land); return st.n > 1 ? all.find((x) => x.ch === st.ch && x.n === st.n - 1) || null : all.filter((x) => x.ch === st.ch - 1).pop() || null; };
-  const campStageOpen = (s, id) => { const st = campStage(id); if (!st) return false; const p = prevStage(st); return !p || campDone(s, p.id); };
+  const campStageOpen = (s, id) => { const st = campStage(id); if (!st) return false; const p = prevStage(st); return !!s.dev || !p || campDone(s, p.id); };
   /* сколько уровней этапа пройдено */
   const campStageDone = (s, id) => { const st = campStage(id); return st ? st.levels.filter((l) => s.trek?.done?.[l.id]).length : 0; };
-  const campOpen = (s, id) => { const l = campLevel(id); if (!l) return campStageOpen(s, id); const st = campStage(id); return l.n === 1 ? campStageOpen(s, st.id) : !!s.trek?.done?.[st.levels[l.n - 2].id]; };
+  const campOpen = (s, id) => { const l = campLevel(id); if (!l) return campStageOpen(s, id); const st = campStage(id); return s.dev ? true : l.n === 1 ? campStageOpen(s, st.id) : !!s.trek?.done?.[st.levels[l.n - 2].id]; };
   const triesUsed = (s, today) => (s.trek?.day === today ? s.trek.tries || 0 : 0);
   /* боёв сегодня осталось: новые уровни и повторы — из одного запаса */
-  const campLeft = (s, today) => Math.max(0, C().TRIES - triesUsed(s, today));
+  const campLeft = (s, today) => (s.dev ? C().TRIES : Math.max(0, C().TRIES - triesUsed(s, today))); /* s.dev — режим разработчика: открыто всё, бои не кончаются */
   /* можно ли начать бой уровня и почему нет */
   function campStatus(s, id, today) {
     const l = campLevel(id); if (!l) return { ok: false, why: 'Нет такого уровня.' };
@@ -3318,7 +3458,7 @@ RITM.definePet({
     if (!open) return { ok: false, open, done, repeat: false, left, logged, why: l.n === 1 ? `Сначала пройди этап ${st.n - 1}.` : `Сначала пройди уровень ${l.n - 1}.` };
     if (!left) return { ok: false, open, done, repeat: done, left, logged, why: 'Бои на сегодня кончились — завтра будут новые.' };
     if (!done) return { ok: true, open, done, repeat: false, left, logged };
-    if (!logged) return { ok: false, open, done, repeat: true, left, logged, why: 'Повторы открываются, когда день записан в «Деньгах».' };
+    if (!logged && !s.dev) return { ok: false, open, done, repeat: true, left, logged, why: 'Повторы открываются, когда день записан в «Деньгах».' };
     return { ok: true, open, done, repeat: true, left, logged };
   }
   /* стойкий враг: элита или босс на последнем уровне этапа, пока уровень не пройден (tough у этапа) */
@@ -3425,6 +3565,47 @@ RITM.definePet({
   Object.assign(X, { talentCostOf: costOf, talentBranch: branch, talentLevel: lvl, shardsEarned, shardsSpent, shardsFree, talentCost, canResetTalents, talentEffects, talentAbilityOpen: abilityOpen, heroAbility, raceAbility });
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script>/* js/rules/88-tales.js */
+/* Сюжетные вставки (22.12): какие сцены есть и какую пора показать. Тексты — content/story.
+   Id сцены: 'human' — пролог; 'human-2:intro' / ':outro' — глава; 'human-2-3:open' / ':boss' / ':win' — этап; 'human:end' — финал.
+   В сохранении: trek.seen — показанные сцены, trek.tell — сцена после победы, которую ещё не показали (показывается, как только бой закрыт). */
+(function (g) {
+  'use strict';
+  const R = g.RITM, D = R.data, X = R.rules;
+  const land = (id) => D.STORY[id];
+  /* id → { id, kind, land, ch, n, pages } или null */
+  function tale(id) {
+    const m = /^([a-z]+)(?:-(\d+))?(?:-(\d+))?(?::([a-z]+))?$/.exec(String(id)); if (!m) return null;
+    const S = land(m[1]), ch = Number(m[2]) || 0, n = Number(m[3]) || 0, C = ch ? S?.chapters[ch - 1] : null, kind = m[4] || 'prologue';
+    const pages = !S ? null : !ch ? (kind === 'prologue' ? S.prologue : kind === 'end' ? S.finale : null) : n ? C?.stages?.[n - 1]?.[kind] : kind === 'intro' || kind === 'outro' ? C?.[kind] : null;
+    return Array.isArray(pages) && pages.length ? { id: String(id), kind, land: m[1], ch, n, pages } : null;
+  }
+  /* сцена после победы над боссом этапа: у последнего этапа — развязка главы */
+  const taleAfter = (stageId) => { const st = X.campStage(stageId); return st ? (st.boss ? `${st.land}-${st.ch}:outro` : `${st.id}:win`) : null; };
+  /* сцены до этого места, которых игрок ещё не видел. o: { land, stage — открытый этап, level — уровень перед боем } */
+  function talesDue(s, o) {
+    const seen = s.trek?.seen || [], out = [], add = (id) => { if (id && !seen.includes(id) && !out.includes(id) && tale(id)) out.push(id); };
+    add(s.trek?.tell);
+    const l = o.level && X.campLevel(o.level), st = X.campStage(o.level || o.stage) || null;
+    if (l ? X.campDone(s, l.id) : st && X.campDone(s, st.id)) return out; /* повтор пройденного — без вставок */
+    add(o.land);
+    if (st) { add(`${st.land}-${st.ch}:intro`); add(`${st.id}:open`); if (l?.last) add(`${st.id}:boss`); }
+    return out;
+  }
+  /* летопись: все сцены, до которых игрок уже дошёл, по порядку */
+  function talesOpen(s, landId) {
+    const seen = s.trek?.seen || [], out = [], add = (id, ok) => { if ((ok || seen.includes(id)) && tale(id)) out.push(id); }, all = X.campStages(landId);
+    add(landId, all.some((st) => X.campStageDone(s, st.id) > 0));
+    for (const st of all) {
+      const won = X.campDone(s, st.id), some = X.campStageDone(s, st.id) > 0;
+      if (st.n === 1) add(`${st.land}-${st.ch}:intro`, some);
+      add(`${st.id}:open`, some); add(`${st.id}:boss`, won); add(`${st.id}:win`, won); if (st.boss) add(`${st.land}-${st.ch}:outro`, won);
+    }
+    return out;
+  }
+  Object.assign(X, { tale, taleAfter, talesDue, talesOpen });
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
 <script>/* js/rules/99-stages.js */
 /* Ступень облика героя (18.12, решение пользователя): привязана к главам похода, от Мощи не зависит.
    На старте — I, каждая пройденная глава мира — следующая ступень, после главы 5 — VI (последняя).
@@ -3486,7 +3667,7 @@ RITM.definePet({
     let boss = null; const bl = t?.boss && typeof t.boss === 'object' && X.campLevel(t.boss.id);
     if (bl && bl.last && !done[bl.id]) { const hp = {}; for (const [fid] of bl.foes) { const v = Number(t.boss.hp?.[fid]); if (Number.isFinite(v) && t.boss.hp[fid] !== null && v >= 0 && v < 1) hp[fid] = v; } if (Object.keys(hp).length) boss = { id: bl.id, hp }; }
     /* 22.12: один запас боёв; в старых сохранениях попытки новых уровней (first) лежали отдельно — складываем */
-    return { done, day, tries: day ? Math.min(D.CAMPAIGN.TRIES, int0(t?.tries) + int0(t?.first)) : 0, boss };
+    return { done, day, tries: day ? Math.min(D.CAMPAIGN.TRIES, int0(t?.tries) + int0(t?.first)) : 0, boss, seen: [...new Set((Array.isArray(t?.seen) ? t.seen : []).filter((x) => X.tale(x)))], tell: X.tale(t?.tell) ? t.tell : '' };
   }
 
   /* таланты героя (этап 10) */
@@ -3613,10 +3794,21 @@ RITM.definePet({
   function createStore({ storage, now = () => new Date() } = {}) {
     const today = () => X.dateKey(now());
     const subs = [];
-    let s;
-    try { s = normalize(JSON.parse(storage.getItem(D.STORAGE_KEY)), today()); } catch { s = normalize(null, today()); }
+    let s, dev = false;
+    /* режим разработчика: своя копия под своим ключом; s.dev — неперечислимая метка, в сохранение и резервную копию не попадает */
+    const key = () => (dev ? D.DEV.KEY : D.STORAGE_KEY);
+    const mark = (x) => { if (dev) { Object.defineProperty(x, 'dev', { value: true }); for (const id of X.recruitable(x)) x.squad.mercs[id] = x.squad.mercs[id] || 1; } return x; };
+    const load = () => { try { return mark(normalize(JSON.parse(storage.getItem(key())), today())); } catch { return mark(normalize(null, today())); } };
+    try { dev = storage.getItem(D.DEV.FLAG) === '1'; } catch { dev = false; }
+    s = load();
+    /* вход — свежая копия нынешней игры, выход — настоящая игра такой, какой была */
+    function setDev(on) {
+      const text = JSON.stringify(s);
+      try { if (on) storage.setItem(D.DEV.KEY, text); storage.setItem(D.DEV.FLAG, on ? '1' : '0'); } catch { return false; }
+      dev = on; s = load(); return true;
+    }
     const emit = () => subs.forEach((f) => f(s));
-    const save = () => { try { storage.setItem(D.STORAGE_KEY, JSON.stringify(s)); return true; } catch { return false; } };
+    const save = () => { try { storage.setItem(key(), JSON.stringify(s)); return true; } catch { return false; } };
     const ok = (msg, extra) => ({ ok: true, msg, ...extra });
     const no = (msg) => ({ ok: false, msg });
     const activePet = () => X.petOf(s);
@@ -3632,11 +3824,11 @@ RITM.definePet({
       return msgs;
     }
     function finish(res) { const extra = sync(); if (!save()) res.msg += ' Не удалось сохранить данные: сделай резервную копию.'; res.extra = extra; emit(); return res; }
-    const ctx = { get s() { return s; }, replace: (next) => { s = next; }, storage, now, today, emit, save, ok, no, activePet, sync, finish };
+    const ctx = { get s() { return s; }, get dev() { return dev; }, setDev, replace: (next) => { s = mark(next); }, storage, now, today, emit, save, ok, no, activePet, sync, finish };
     const actions = {};
     for (const factory of factories) Object.assign(actions, factory(ctx));
     save();
-    return { get state() { return s; }, today, activePet, sync, actions, subscribe: (f) => subs.push(f) };
+    return { get state() { return s; }, get dev() { return dev; }, today, activePet, sync, actions, subscribe: (f) => subs.push(f) };
   }
   R.createStore = createStore;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -3652,7 +3844,31 @@ RITM.defineActions((ctx) => {
     importJSON(text) {
       let parsed; try { parsed = JSON.parse(text); if (parsed?.app !== 'PRIME') throw 0; } catch { return no('Не удалось прочитать файл. Выбери резервную копию PRIME RPG в формате JSON.'); }
       ctx.replace(R.normalize(parsed, today())); return finish(ok('Резервная копия загружена.'));
+    },
+    /* начать заново: пустая игра вместо нынешней — деньги, герой, поход, всё */
+    wipe() {
+      const old = ctx.s; ctx.replace(R.normalize(null, today()));
+      if (!ctx.save()) { ctx.replace(old); return no('Не удалось стереть прогресс: память устройства недоступна.'); }
+      return finish(ok('Игра начата заново.'));
     }
+  };
+});
+</script>
+<script>/* js/state/actions/dev.js */
+/* Режим разработчика (23.12, просьба пользователя): отдельная копия игры, где открыты все главы и уровни, наняты все бойцы и бои не кончаются.
+   Настоящая игра лежит под своим ключом нетронутой и возвращается при выходе; сама копия в облако Telegram не уходит.
+   Пин-код в коде не лежит — только его отпечаток (D.DEV.PIN). Это защита от случайного входа, а не от взлома: страница открыта всем. */
+RITM.defineActions((ctx) => {
+  'use strict';
+  const D = RITM.data, { ok, no, finish } = ctx;
+  const print = (t) => { let a = 0x9e3779b9, b = 0x85ebca6b; for (let r = 0; r < 4000; r++) for (const c of 'prime.dev.' + t) { a = Math.imul(a ^ c.charCodeAt(0), 2654435761); a = (a << 13) | (a >>> 19); b = Math.imul(b ^ a, 1597334677); b ^= b >>> 15; } return (a >>> 0).toString(36) + (b >>> 0).toString(36); };
+  return {
+    devOn(pin) {
+      if (ctx.dev) return no('Режим разработчика уже включён.');
+      if (print(String(pin ?? '').trim()) !== D.DEV.PIN) return no('Неверный пин-код.');
+      return ctx.setDev(true) ? finish(ok('Режим разработчика включён.')) : no('Память устройства недоступна: режим не включён.');
+    },
+    devOff() { if (!ctx.dev) return no('Режим разработчика выключен.'); return ctx.setDev(false) ? finish(ok('Настоящая игра на месте.')) : no('Память устройства недоступна.'); }
   };
 });
 </script>
@@ -4020,8 +4236,13 @@ RITM.defineActions((ctx) => {
       const boss = F ? X.campWound(s, id, F) : [];
       if (result !== 'win') return { ...(boss.length ? finish(ok('')) : ok('')), boss };
       const first = !X.campDone(s, id), reward = X.campReward(s, id, rng);
-      if (first) s.trek.done[id] = today();
+      if (first) { s.trek.done[id] = today(); if (l.last) { const t = X.taleAfter(id); if (X.tale(t)) s.trek.tell = t; } }
       return { ...finish(ok('')), reward, boss };
+    },
+    /* сюжетные сцены показаны (или пропущены) — больше сами не появятся, перечитать можно в летописи */
+    taleSeen(ids) {
+      const t = ctx.s.trek; for (const id of ids) { if (X.tale(id) && !t.seen.includes(id)) t.seen.push(id); if (t.tell === id) t.tell = ''; }
+      return finish(ok(''));
     }
   };
 });
@@ -4167,6 +4388,7 @@ RITM.defineActions((ctx) => {
     /* вибрация события: запись сохранена (success), ночной удар (heavy), босс вылечился (warning) */
     app.buzz = (kind) => { try { if (at('6.1')) tg.HapticFeedback[['success', 'warning', 'error'].includes(kind) ? 'notificationOccurred' : 'impactOccurred'](kind); } catch { /* устройство без вибрации */ } };
     if (!cloud) return;
+    app.wiped = () => { localStorage.setItem(STAMP, String(Date.now())); if (online) push(); }; /* прогресс удалён: после перезапуска облако получит пустую игру, даже если сейчас нет связи */
     // пока читаем облако, нажатия отключены, чтобы не изменить устаревший прогресс
     const wait = document.createElement('div');
     wait.className = 'tgwait'; wait.textContent = 'Загружаю прогресс…';
@@ -4477,7 +4699,7 @@ RITM.defineActions((ctx) => {
     /* внутри места глубже первого экрана (таланты, сумка, доска найма) — тоже шаг; между соседями — нет */
     const deeper = place(ui.tab) !== place(tab) || (place(tab).tabs[0] === ui.tab && tab !== ui.tab);
     if (tab === 'camp') trail = []; else if (trail[trail.length - 1] === tab) trail = trail.slice(0, -1); else if (!back && ui.tab !== 'camp' && deeper) trail = [...trail.slice(-5), ui.tab];
-    app.flashOff?.(); Object.assign(ui, { set: false, setp: null, mOpen: false, ask: null, arm: null, top: null, tren: false, tnew: false, tv: tab === 'money' && back ? ui.tv : 'log' }); ui.tab = tab; app.render();
+    app.flashOff?.(); Object.assign(ui, { set: false, pin: null, wipe: false, setp: null, mOpen: false, ask: null, arm: null, top: null, tren: false, tnew: false, tv: tab === 'money' && back ? ui.tv : 'log' }); ui.tab = tab; app.render();
     if (typeof scrollTo === 'function') scrollTo({ top: 0, behavior: 'auto' });
   };
 
@@ -4486,7 +4708,10 @@ RITM.defineActions((ctx) => {
     const h = (act) => () => handlers[act]?.({}), win = typeof document !== 'undefined' && document.querySelector('.evo,.tgsheet');
     if (win) return () => win.remove(); // окно новой ступени или копии в Telegram — поверх всего
     if (ui.ask) return h('qback');
+    if (ui.tale) return h('tskip');
     if (ui.win && ui.tab === 'camp' && !ui.set && !ui.mOpen) return h('winok');
+    if (ui.set && ui.pin) return h('pinx');
+    if (ui.set && ui.wipe) return h('wipex');
     if (ui.set) return h(ui.setp ? 'setback' : 'setx');
     if (ui.mOpen) return h(ui.rpick ? 'rpick' : 'mclose');
     if (ui.tab === 'money' && ui.tv && ui.tv !== 'log') return () => handlers.tview({ v: 'log' });
@@ -4497,6 +4722,7 @@ RITM.defineActions((ctx) => {
       if (ui.fight) return h('bexit');
       if (ui.pf) return h('pfx');
       if (ui.tstage) return h('trekback');
+      if (ui.tbook) return h('tbookx');
       if (ui.tchap) return h('trekgo');
     }
     return ui.tab === 'camp' ? null : () => { app.go(trail[trail.length - 1] || 'camp', true); };
@@ -4528,20 +4754,46 @@ RITM.defineActions((ctx) => {
     const full = !fx.lite(), arm = ui.arm === 'setload', m = store.state.money, own = X.ownCurrency(m), lim = m.ready && X.limitOf(m, X.weekStart(store.today()));
     return `<div class="set k${ui.setp ? ' at-seals' : ''}" role="dialog" aria-modal="true" aria-label="Настройки"><button type="button" class="set-scrim" data-act="setx" aria-label="Закрыть" tabindex="-1"></button>
       <div class="set-head">${K.rb('back', 'Назад', 'back')}<b class="k-t">${ui.setp ? 'Печати' : 'Настройки'}</b></div>
-      <div class="set-body">${row({ act: 'setlite', icon: 'fire', name: 'Полная графика', text: full ? 'огонь, вспышки, движение' : 'выключена: без анимаций', on: full })}
+      <div class="set-body">${store.dev ? row({ act: 'devoff', icon: 'back', name: 'Выйти из режима', text: 'вернуться к настоящей игре' }) : ''}${row({ act: 'setlite', icon: 'fire', name: 'Полная графика', text: full ? 'огонь, вспышки, движение' : 'выключена: без анимаций', on: full })}
         ${app.full ? row({ act: 'setfull', icon: 'full', name: 'Во весь экран', text: 'в окне Telegram на компьютере', on: app.full.on() }) : ''}
-        ${row({ act: 'setsave', icon: 'save', name: 'Сохранить копию', text: esc(app.backup.hint) })}
-        ${row({ act: 'setload', icon: 'load', name: arm ? 'Точно заменить?' : 'Загрузить копию', text: arm ? 'нажми ещё раз — нынешний прогресс пропадёт' : 'заменит всё, что сейчас', warn: arm })}
+        ${store.dev ? '' : `${row({ act: 'setsave', icon: 'save', name: 'Сохранить копию', text: esc(app.backup.hint) })}
+        ${row({ act: 'setload', icon: 'load', name: arm ? 'Точно заменить?' : 'Загрузить копию', text: arm ? 'нажми ещё раз — нынешний прогресс пропадёт' : 'заменит всё, что сейчас', warn: arm })}`}
         ${m.ready ? `${row({ act: 'qrate', icon: 'coins', name: 'Валюта', text: own ? `${esc(app.record.sym(m.currency.code))} · 1 € = ${String(m.currency.rate).replace('.', ',')}` : 'евро · можно выбрать свою' })}${row({ act: 'setseals', icon: 'tag', name: 'Печати', text: 'категории и лимит', cls: 'set-ph' })}
-        ${row({ act: 'setchests', icon: 'gift', name: 'Сундуки', text: 'счета и стартовый баланс' })}${row({ act: 'asklimit', icon: 'skull', name: 'Недельный лимит', text: lim ? `${app.eur(lim.v)} · новый с понедельника` : 'не поставлен' })}` : ''}</div>${m.ready ? seals() : ''}</div>`;
+        ${row({ act: 'setchests', icon: 'gift', name: 'Сундуки', text: 'счета и стартовый баланс' })}${row({ act: 'asklimit', icon: 'skull', name: 'Недельный лимит', text: lim ? `${app.eur(lim.v)} · новый с понедельника` : 'не поставлен' })}` : ''}
+        ${store.dev ? '' : `${row({ act: 'setdev', icon: 'lock', name: 'Режим разработчика', text: 'вход по пин-коду' })}${row({ act: 'setwipe', icon: 'x', name: 'Удалить прогресс', text: 'начать игру с самого начала', warn: true })}`}</div>${m.ready ? seals() : ''}</div>${ui.wipe ? wipeAsk() : ui.pin ? pinAsk() : ''}`;
   };
+  /* режим разработчика: пин-код. Поле не password, чтобы телефон не предлагал сохранить пароль; цифры скрывает стиль */
+  const pinAsk = () => `<div class="wipe pin k" role="dialog" aria-modal="true" aria-label="Режим разработчика"><button type="button" class="wipe-bg" data-act="pinx" aria-label="Закрыть" tabindex="-1"></button><div class="wipe-in">
+      <b class="k-t">Режим разработчика</b><p>Откроется копия игры: доступны все главы и уровни, наняты все бойцы. Настоящий прогресс не изменится, а записи о деньгах, сделанные в режиме, в него не попадут.</p>
+      <input id="devPin" class="pin-in" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Пин-код" aria-label="Пин-код"${ui.pin === 'bad' ? ' aria-invalid="true"' : ''}>${ui.pin === 'bad' ? '<small class="pin-bad" role="alert">Неверный пин-код</small>' : ''}
+      ${K.gold('Войти', 'lock', 'pingo')}<button type="button" class="wipe-b" data-act="pinx">Отмена</button></div></div>`;
+  /* удаление прогресса — отдельным окном: вместе с героем пропадают настоящие записи о деньгах */
+  const wipeAsk = () => `<div class="wipe k" role="alertdialog" aria-modal="true" aria-label="Удалить прогресс"><button type="button" class="wipe-bg" data-act="wipex" aria-label="Оставить" tabindex="-1"></button><div class="wipe-in">
+      <b class="k-t">Удалить весь прогресс?</b><p>Пропадёт всё: записи о деньгах, счета и лимит, герой, вещи, отряд, питомцы и поход. Вернуть можно будет только из резервной копии.</p>
+      ${K.gold('Оставить', '', 'wipex')}<button type="button" class="wipe-b" data-act="setsave">${K.ic('save', 20)}Сначала сохранить копию</button><button type="button" class="wipe-b red" data-act="wipego">${K.ic('x', 20)}Удалить и начать заново</button></div></div>`;
   app.on('set', () => { app.flashOff?.(); ui.set = true; ui.setp = null; app.render(); });
-  app.on('setx', () => { Object.assign(ui, { set: false, setp: null, arm: null, cren: null, cnew: null }); app.render(); });
+  app.on('setx', () => { Object.assign(ui, { set: false, pin: null, wipe: false, setp: null, arm: null, cren: null, cnew: null }); app.render(); });
   app.on('setback', () => { Object.assign(ui, { setp: null, arm: null, cren: null, cnew: null }); app.render(); });
   app.on('setseals', () => { ui.setp = 'seals'; app.render(); });
   app.on('setchests', () => { app.go('money'); handlers.tchest({ v: 'cash' }); });
   app.on('setlite', () => { fx.setLite(!fx.lite()); app.render(); });
   app.on('setfull', () => { app.full?.set(!app.full.on()); });
+  app.on('setdev', () => { ui.pin = 'ask'; ui.arm = null; app.render(); focus('devPin'); });
+  app.on('pinx', () => { ui.pin = null; app.render(); });
+  const swap = (r) => { if (r.ok) { for (const k of Object.keys(ui)) delete ui[k]; ui.tab = 'camp'; app.render(); } say(r); }; /* другая игра — экраны с начала */
+  app.on('pingo', () => { if (!ui.pin) return; const r = store.actions.devOn(app.$('devPin').value); if (r.ok) return swap(r); ui.pin = 'bad'; app.render(); focus('devPin'); });
+  app.on('devoff', () => swap(store.actions.devOff()));
+  if (typeof document !== 'undefined') document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target?.id === 'devPin') handlers.pingo({}); });
+  app.on('setwipe', () => { ui.wipe = true; ui.arm = null; app.render(); });
+  app.on('wipex', () => { ui.wipe = false; app.render(); });
+  app.on('wipego', () => {
+    if (!ui.wipe) return; const r = store.actions.wipe(); if (!r.ok) return say(r);
+    /* отметки «уже показано» — тоже заново; графика, скорость боя и окно — настройки устройства, остаются */
+    for (const k of ['prime_stage_seen', 'prime_camp_seen', 'prime_win_seen']) try { localStorage.removeItem(k); } catch { /* нет хранилища */ }
+    app.wiped?.(); /* Telegram: пустая игра новее облачной копии — облако перепишется */
+    for (const k of Object.keys(ui)) delete ui[k]; ui.tab = 'camp';
+    if (typeof location !== 'undefined' && location.reload) location.reload(); else { app.render(); say(r); }
+  });
   app.on('setsave', () => app.backup.save?.());
   app.on('setload', () => { if (app.armed('setload')) { app.render(); app.backup.load?.(); } });
   const focus = (id) => { if (typeof document !== 'undefined') { const e = document.getElementById(id); e?.focus?.(); e?.select?.(); } };
@@ -4552,6 +4804,85 @@ RITM.defineActions((ctx) => {
   app.on('mcatdel', (d) => { if (armed('mcatdel' + d.v)) { ui.cren = null; say(store.actions.catDel(d.v)); } });
 
   Object.assign(app, { PLACES, place });
+})();
+</script>
+<script>/* js/ui/16-tale.js */
+/* Сюжетная сцена и летопись (22.12). Сцена: ui.tale = { list — id сцен подряд, i — которая, p — страница, back — открыта из летописи }.
+   Рисунок места, на нём герой слева и собеседник справа, внизу — плашка с репликой. Нажатие где угодно — дальше, «Пропустить» — закрыть всё сразу.
+   Когда показывать — rules/88-tales.js, вид — styles/93-tale.css. */
+(function () {
+  'use strict';
+  const R = RITM, app = R.app;
+  const { X, D, store, ui, esc, src, k: K } = app;
+  const { ic } = K, LAND = 'human', ROM = ['', 'I', 'II', 'III', 'IV', 'V'];
+  const has = (f) => !!R.assets?.[f], world = (t) => D.LANDS.find((l) => l.id === t.land);
+
+  function title(t) {
+    if (!t.ch) return t.kind === 'end' ? ['Финал', world(t).name] : ['Пролог', world(t).name];
+    const c = world(t).chapters[t.ch - 1][0];
+    return t.n ? [`Глава ${ROM[t.ch]} · ${c}`, X.campStage(`${t.land}-${t.ch}-${t.n}`)?.title || c] : [`Глава ${ROM[t.ch]}`, c];
+  }
+  /* место: пролог и главы — своя картинка (квадрат, края тают в темноте), этапы — фон боя */
+  function scene(t) {
+    if (!t.n) { const u = src(!t.ch ? `story-${t.land}.webp` : `ch-${t.land}-${t.ch}.webp`); return `<div class="ty-far" style="background-image:url('${u}')"></div><div class="ty-art" style="background-image:url('${u}')"></div>`; }
+    const pick = (e) => [`field-${t.land}-${t.ch}-${t.n}${e}.webp`, `field-${t.land}-${t.ch}${e}.webp`].find(has), wide = src(pick('') || 'field-plain.webp');
+    return `<div class="ty-field" style="--fbg:url('${wide}');--fbgt:url('${pick('-tall') ? src(pick('-tall')) : wide}')"></div>`;
+  }
+  /* кто на сцене к этой странице: герой и последний собеседник; говорит один, остальные в тени */
+  function cast(t, p) {
+    let hero = false, other = null; const at = (q) => { hero = false; other = t.kind === 'boss' ? t.pages.find(([w]) => w.length > 1)?.[0] || null : null; for (let i = 0; i <= q; i++) { const w = t.pages[i][0]; if (w === 'h') hero = true; else if (w !== 'n') other = w; } return { hero, other }; };
+    const was = p ? at(p - 1) : { hero: false, other: null }, now = at(p); return { ...now, heroNew: now.hero && !was.hero, otherNew: now.other !== was.other };
+  }
+  function actors(t, p) {
+    const who = t.pages[p][0], c = cast(t, p), cls = (on, fresh) => `${on ? ' on' : ''}${fresh ? ' in' : ''}`;
+    const si = Math.min(X.heroStage(store.state), t.ch ? t.ch - 1 : 0), o = c.other, fig = has(`fig-${o}.webp`);
+    return `${o === 's' ? `<span class="ty-sh${cls(who === 's', c.otherNew)}"><img src="${src(`shadow-${t.land}.webp`)}" alt=""></span>` : o ? `<span class="ty-a b${fig ? '' : ' por'}${cls(who === o, c.otherNew)}"><img src="${src(fig ? `fig-${o}.webp` : `enemy-${o}.webp`)}" alt=""></span>` : ''}
+      ${c.hero ? `<span class="ty-a a${cls(who === 'h', c.heroNew)}"><img src="${app.heroImg(si, store.state.race)}" alt=""></span>` : ''}`;
+  }
+  const nameOf = (w) => (w === 'n' ? '' : w === 'h' ? 'Ты' : w === 's' ? 'Тень' : app.shortName(X.mercEnemy(w)?.name || w));
+  function live() {
+    const T = ui.tale, t = X.tale(T.list[T.i]), [who, text] = t.pages[T.p], nm = nameOf(who), end = T.i === T.list.length - 1 && T.p === t.pages.length - 1;
+    const go = end && t.kind === 'boss' && !T.back ? ['К бою', 'sword'] : end ? (T.back ? ['Закрыть', 'check'] : ['В путь', 'fwd']) : ['Дальше', 'fwd'];
+    return `<div class="ty-cast" aria-hidden="true">${actors(t, T.p)}</div>
+      <section class="ty-box${who === 'n' ? ' nar' : who === 's' ? ' sh' : ''}" aria-live="polite">${nm ? `<b class="ty-nm k-t">${esc(nm)}</b>` : ''}<p>${esc(text)}</p>
+        <div class="ty-row"><span class="ty-dots" role="img" aria-label="${T.p + 1} из ${t.pages.length}">${t.pages.map((_, i) => `<i${i <= T.p ? ' class="on"' : ''}></i>`).join('')}</span><button type="button" class="ty-go k-t" data-act="tnext">${go[0]}${ic(go[1], 22)}</button></div></section>`;
+  }
+  app.tale = () => {
+    const T = ui.tale, t = X.tale(T.list[T.i]), [over, name] = title(t);
+    return `<div class="ty k" role="dialog" aria-modal="true" aria-label="${esc(name)}" data-act="tnext" data-scene="${t.id}">${scene(t)}<i class="ty-shade"></i>
+      <header class="ty-top"><span><small>${esc(over)}</small><b class="k-t">${esc(name)}</b></span><button type="button" class="k-chip ty-skip" data-act="tskip">Пропустить</button></header><div class="ty-live">${live()}</div></div>`;
+  };
+
+  /* зовётся перед каждой отрисовкой: пора ли показать сцену. Бой, вопрос и настройки она не перебивает */
+  app.taleCheck = () => {
+    if (ui.quiet || ui.tale || ui.fight || ui.ask || ui.set) return;
+    const s = store.state, list = ui.tab === 'trek' ? X.talesDue(s, { land: LAND, stage: ui.tstage, level: ui.pf }) : X.tale(s.trek.tell) ? [s.trek.tell] : [];
+    if (list.length) ui.tale = { list, i: 0, p: 0 };
+  };
+  function close() { const T = ui.tale; ui.tale = null; if (T && !T.back) store.actions.taleSeen(T.list); app.render(); if (ui.tab === 'trek' && ui.tstage && !ui.pf) app.trekScroll?.(); }
+  app.on('tskip', close);
+  app.on('tnext', () => {
+    const T = ui.tale; if (!T) return; const t = X.tale(T.list[T.i]);
+    if (T.p < t.pages.length - 1) {
+      T.p += 1; const box = typeof document !== 'undefined' && document.querySelector?.('.ty-live');
+      if (box) { const key = document.activeElement?.classList?.contains('ty-go'); box.innerHTML = live(); if (key) box.querySelector('.ty-go')?.focus({ preventScroll: true }); } else app.render(); /* место не перерисовывается, меняется только реплика */
+    } else if (T.i < T.list.length - 1) { T.i += 1; T.p = 0; if (!T.back) store.actions.taleSeen([T.list[T.i - 1]]); app.render(); } else close();
+  });
+
+  /* ---------- летопись: перечитать всё, что уже было ---------- */
+  app.taleBook = () => {
+    const ids = X.talesOpen(store.state, LAND), rows = [];
+    /* строка — пролог или этап: вступление главы — вместе с первым этапом, развязка — с последним */
+    for (const id of ids) { const t = X.tale(id), n = !t.ch ? 0 : t.kind === 'intro' ? 1 : t.kind === 'outro' ? X.campStages(t.land).filter((x) => x.ch === t.ch).length : t.n, key = `${t.ch}-${n}`, last = rows[rows.length - 1]; if (last?.key === key) last.ids.push(id); else rows.push({ key, ch: t.ch, n, ids: [id] }); }
+    const row = (r) => { const f = r.ch ? `ch-${LAND}-${r.ch}.webp` : `story-${LAND}.webp`, st = r.ch ? X.campStage(`${LAND}-${r.ch}-${r.n}`) : null;
+      return `<button type="button" class="k-well ty-r" data-act="tread" data-v="${r.ids.join(' ')}"><img src="${src(st ? `enemy-${st.lead}.webp` : f)}" alt=""><span class="k-grow"><b class="k-t">${esc(st ? st.title : 'Пролог')}</b><small>${esc(X.tale(r.ids[0]).pages[0][1])}</small></span>${ic('fwd', 20)}</button>`; };
+    const chaps = [...new Set(rows.map((r) => r.ch))];
+    return K.place({ id: 'book', title: 'Летопись', sub: esc(world({ land: LAND }).name), art: 'dusk', tall: true, keep: 'book',
+      panel: rows.length ? chaps.map((c) => `${c ? `<b class="k-h2">Глава ${ROM[c]} · ${esc(world({ land: LAND }).chapters[c - 1][0])}</b>` : ''}${rows.filter((r) => r.ch === c).map(row).join('')}`).join('') : '<p class="k-sub k-c">История начнётся с первым шагом в поход.</p>' });
+  };
+  app.on('tbook', () => { ui.tbook = true; ui.tchap = null; app.render(); });
+  app.on('tbookx', () => { ui.tbook = false; app.render(); });
+  app.on('tread', (d) => { const list = String(d.v).split(' ').filter((id) => X.tale(id)); if (list.length) { ui.tale = { list, i: 0, p: 0, back: true }; app.render(); } });
 })();
 </script>
 <script>/* js/ui/17-hero-art.js */
@@ -4904,10 +5235,12 @@ RITM.defineActions((ctx) => {
   function play(F, title) {
     const evs = F.log.filter((e) => SHOWN.includes(e.t));
     if (!motion() || !evs.length || typeof setTimeout !== 'function' || typeof document === 'undefined' || !document.querySelector || !F.init) { ui.bshow = null; ui.bplay = false; app.render(); return; }
-    ui.bshow = { hp: Object.fromEntries(F.init.map(([u, h]) => [u, h])), rage: Object.fromEntries(F.init.map(([u, , r]) => [u, r])), ef: {}, round: 1 };
+    ui.bshow = { hp: Object.fromEntries(F.init.map(([u, h]) => [u, h])), rage: Object.fromEntries(F.init.map(([u, , r]) => [u, r])), ef: {}, sh: {}, round: 1 };
     ui.bplay = true; app.render(); app.anim.warm(document.querySelector('.bstage'));
     for (const u of F.units) { const s = styOf(u); if (s) for (const id of [s.tp, s.hitv, s.abv, s.pack, ...(s.load || [])]) app.anim.preload(id); if (SHOT[u.id] === 'pot') ['arsonist-pot', 'arsonist-burst'].forEach(app.anim.preload); } /* свои покадровые эффекты бойцов — заранее */
     const unit = (uid) => document.querySelector(`.bstage .bu[data-v="${uid}"]`);
+    /* щит — светлая полоска поверх здоровья: растёт, когда наложен, тает от ударов */
+    const setSh = (uid, v) => { if (!uid || v === undefined || !ui.bshow) return; const u = F.units.find((x) => x.uid === uid), el = unit(uid)?.querySelector('.sh'); ui.bshow.sh[uid] = v; if (u && el) el.style.transform = `scaleX(${(pct(Math.max(0, v), u.max) / 100).toFixed(2)})`; };
     const setHp = (uid, hp) => {
       if (!uid || hp === undefined) return; const u = F.units.find((x) => x.uid === uid); if (!u) return;
       ui.bshow.hp[uid] = hp; const el = unit(uid)?.querySelector('.hp'); if (el) el.style.transform = `scaleX(${(pct(hp, u.max) / 100).toFixed(2)})`;
@@ -5159,14 +5492,14 @@ RITM.defineActions((ctx) => {
     /* событие без удара: показать и вернуть паузу после него (мс) */
     const show = (e) => {
       const sp = speed(), gap = 460 / sp;
-      if (e.t === 'dot') { setHp(e.u, e.hp); float(e.u, `−${f1(e.v)}`, 'dot', e.k); app.anim.play(unit(e.u), 'hurt', sp); return gap; }
+      if (e.t === 'dot') { setHp(e.u, e.hp); setSh(e.u, e.sh); float(e.u, `−${f1(e.v)}`, 'dot', e.k); app.anim.play(unit(e.u), 'hurt', sp); return gap; }
       if (['regen', 'heal', 'void'].includes(e.t)) {
         setHp(e.u, e.hp); float(e.u, '+' + f1(e.v), 'good');
         const hu = e.t === 'heal' && e.a && e.a !== e.u ? F.units.find((x) => x.uid === e.a) : null;
         if (hu && styOf(hu)?.heal === 'link') { const fu = unit(hu.uid), tu = unit(e.u); if (fu && tu) { const a = chestOf(fu, 0.9), b = chestOf(tu, 0.5); ribbon(a, b, 'heal', b.w * 0.16, sp); } }
         return gap;
       }
-      if (e.t === 'ef') { setEf(e.u, e.l); return gap * 0.3; } /* подписей эффектов нет (17.12): эффект виден значком за спиной */
+      if (e.t === 'ef') { if (e.k === 'shield') { setSh(e.u, e.v); float(e.u, 'Щит', 'block'); } setEf(e.u, e.l); return gap * 0.3; } /* подписей эффектов нет (17.12): эффект виден значком за спиной */
       if (e.t === 'efs') { setEf(e.u, e.l); return 0; }
       if (e.t === 'rage') { setRage(e.u, e.rg); float(e.u, `${e.v < 0 ? '−' : '+'}${Math.abs(e.v)} ярости`, e.v < 0 ? 'debuff' : 'buff'); return gap * 0.5; }
       if (e.t === 'last') { const u = F.units.find((x) => x.uid === e.u); banner(`${u ? nameOf(u) : ''}: последний удар`, u?.side); return gap * 0.6; }
@@ -5235,7 +5568,7 @@ RITM.defineActions((ctx) => {
             const v = h.dmg, was = ui.bshow.hp[h.d] ?? h.hp, v1 = Math.round(v * 2.5) / 10;
             setHp(h.d, Math.max(h.hp, was - (was - h.hp) * 0.25)); float(h.d, '−' + f1(v1), '');
             pulse(fig, 'bhit', 320 / sp); app.anim.play(tgt, 'hurt', sp); spark(tgt, false);
-            if (h.assist) { setHp(h.assist.u, h.assist.hp); float(h.assist.u, '−' + f1(h.assist.v) + ' помощь', 'assist'); }
+            if (h.assist) { setHp(h.assist.u, h.assist.hp); setSh(h.assist.u, h.assist.sh); float(h.assist.u, '−' + f1(h.assist.v) + ' помощь', 'assist'); }
             later(() => {
               setHp(h.d, h.hp); float(h.d, (h.crit ? 'Крит ' : '') + '−' + f1(Math.round((v - v1) * 10) / 10), h.crit ? 'crit' : '');
               pulse(fig, 'bhit', 320 / sp); app.anim.play(tgt, 'hurt', sp); spark(tgt, true); pulse(stage(), 'bshake', 320);
@@ -5249,11 +5582,11 @@ RITM.defineActions((ctx) => {
               const was = ui.bshow.hp[h.d] ?? h.hp, dmg = splitDmg(v, parts); let sum = 0;
               parts.forEach((p, k) => {
                 const end = k === parts.length - 1, hp = end ? h.hp : Math.max(h.hp, was - (was - h.hp) * (sum += p));
-                later(() => { setHp(h.d, hp); if (dmg[k] > 0) float(h.d, (h.crit && end ? 'Крит ' : '') + '−' + f1(dmg[k]), `${h.crit ? 'crit ' : ''}${toll ? 'tick k' + k : ''}`, null, true); }, toll ? Math.round(k * tollMs) : k * land);
+                later(() => { setHp(h.d, hp); if (dmg[k] > 0) float(h.d, (h.crit && end ? 'Крит ' : '') + '−' + f1(dmg[k]), `${h.abs ? 'block ' : h.crit ? 'crit ' : ''}${toll ? 'tick k' + k : ''}`, null, true); }, toll ? Math.round(k * tollMs) : k * land);
               });
             } else {
               setHp(h.d, h.hp);
-              float(h.d, (h.crit ? 'Крит ' : '') + '−' + f1(v), h.crit ? 'crit' : h.t === 'counter' ? 'counter' : '', null, pack || (kind === 'ability' && !!sty.light && sty.light === skillId));
+              float(h.d, (h.crit ? 'Крит ' : '') + '−' + f1(v), h.abs ? 'block' : h.crit ? 'crit' : h.t === 'counter' ? 'counter' : '', null, pack || (kind === 'ability' && !!sty.light && sty.light === skillId));
             }
             pulse(fig, 'bhit', 320 / sp); app.anim.play(tgt, 'hurt', sp);
             if (a && h.t === 'hit' && SHOT[a.id] === 'arrow') arrowIn(tgt, ael);
@@ -5268,9 +5601,10 @@ RITM.defineActions((ctx) => {
             if (a && h.t === 'hit' && sty.hitv && !(kind === 'ability' && (sty.abv || sty.pack))) hitvAt(sty.hitv, tgt, ael);
             spark(tgt, h.crit);
             if (h.crit) pulse(stage(), 'bshake', 320);
-            if (h.assist) { setHp(h.assist.u, h.assist.hp); float(h.assist.u, '−' + f1(h.assist.v) + ' помощь', 'assist'); }
+            if (h.assist) { setHp(h.assist.u, h.assist.hp); setSh(h.assist.u, h.assist.sh); float(h.assist.u, '−' + f1(h.assist.v) + ' помощь', 'assist'); }
             if (h.l) setEf(h.d, h.l); /* лёд растаял от удара */
           }, imp);
+          if (h.sh !== undefined) later(() => setSh(h.d, h.sh), imp);
           if (h.t === 'hit') later(() => { setRage(h.a, h.ra); setRage(h.d, h.rd); }, imp);
         }
         /* наложенные эффекты — следом за попаданием: значки выскакивают по очереди (через 60 мс), подпись «иммунитет» — с запасом, чтобы не наезжала; падения — после них */
@@ -5298,10 +5632,10 @@ RITM.defineActions((ctx) => {
     if (hp <= 0 || (u.dead && !ui.bplay)) return ''; /* павший пропадает с поля (решение 16.12) */
     const p = place(u.side, u.pos), rage = rageOf(u);
     const efl = ui.bshow ? ui.bshow.ef?.[u.uid] || [] : X.efSnap(u); /* значки эффектов за спиной (17.12) */
-    const shw = !ui.bplay && u.shield > 0 ? pct(u.shield, u.max) : 0;
+    const shw = pct(Math.max(0, ui.bplay ? ui.bshow?.sh?.[u.uid] || 0 : u.shield || 0), u.max);
     return `<div class="bu s${u.side}${u.kind === 'hero' ? ' hero' : ''}" data-v="${u.uid}" style="left:${p.x}%;--r:${p.r};z-index:${10 + p.y}" role="img" aria-label="${esc(nameOf(u))}: здоровье ${f1(hp)} из ${u.max}">
       <span class="bplate"><span class="bname">${esc(nameOf(u))}</span>
-        <span class="bbar"><i class="hp" style="${sx(hp, u.max)}"></i>${shw ? `<i class="sh" style="transform:scaleX(${(shw / 100).toFixed(2)})"></i>` : ''}</span>
+        <span class="bbar"><i class="hp" style="${sx(hp, u.max)}"></i><i class="sh" style="transform:scaleX(${(shw / 100).toFixed(2)})"></i></span>
         <span class="brage${rage >= B.RAGE.MAX ? ' full' : ''}"><i style="transform:scaleX(${(Math.min(100, rage) / 100).toFixed(2)})"></i></span></span>
       <span class="bst" aria-hidden="true">${app.efIcons.column(efl, !ui.bplay)}</span>${styOf(u)?.aura ? app.anim.vfx(styOf(u).aura, { cls: 'baura' + (styOf(u).split ? ' back' : ''), style: `left:50%;top:${styOf(u).split ? 95 : 100}%;width:${styOf(u).split ? 185 : 150}%` }) + (styOf(u).split ? app.anim.vfx(styOf(u).aura, { cls: 'baura front', style: 'left:50%;top:95%;width:185%' }) : '') : ''}
       ${u.kind === 'hero' ? (() => { const an = app.anim.html(u); return `<span class="bfig hf${an ? ' anim' : ''}"><img src="${art(u)}" alt="" draggable="false">${an}</span>`; })() : figOf(u) ? (() => { const an = app.anim.html(u); return `<span class="bfig${an ? ' anim' : ''}"><img src="${figOf(u)}" alt="" draggable="false">${an}</span>`; })() : `<span class="bfig card"><img src="${art(u)}" alt="" draggable="false"></span>`}<span class="bground" aria-hidden="true"></span></div>`;
@@ -5350,7 +5684,7 @@ RITM.defineActions((ctx) => {
   app.startTraining = startTraining;
   app.startStage = startStage;
   app.on('bstage', (d) => startStage(d.v));
-  app.on('btrain', () => { if (ui.tab !== 'trek') app.go('trek'); startTraining(); }); /* зовут из отряда — «выйти» вернёт в отряд */
+  app.on('btrain', () => { ui.quiet = true; if (ui.tab !== 'trek') app.go('trek'); ui.quiet = false; startTraining(); }); /* зовут из отряда — «выйти» вернёт в отряд */
   app.on('bagain', () => startTraining());
   app.on('bexit', () => { const train = ui.fight && !ui.fight.meta; stop(); ui.fight = null; if (train) return app.back(); app.render(); if (ui.tstage) app.trekScroll(); });
   app.on('blag', () => { stop(); ui.fight = null; ui.tstage = ui.tchap = ui.pf = null; app.go('camp'); });
@@ -6450,7 +6784,7 @@ RITM.defineActions((ctx) => {
 
   function chapter(s, c) {
     const stages = X.campStages(LAND).filter((x) => x.ch === c), done = stages.filter((x) => X.campDone(s, x.id)).length, prev = c === 1 ? null : X.campStages(LAND).filter((x) => x.ch === c - 1);
-    const open = c === 1 || (!!prev.length && prev.every((x) => X.campDone(s, x.id))), levels = stages.reduce((t, x) => t + x.levels.length, 0), won = stages.reduce((t, x) => t + X.campStageDone(s, x.id), 0);
+    const open = c === 1 || (s.dev && stages.length > 0) || (!!prev.length && prev.every((x) => X.campDone(s, x.id))), levels = stages.reduce((t, x) => t + x.levels.length, 0), won = stages.reduce((t, x) => t + X.campStageDone(s, x.id), 0);
     return { c, stages, done, open, levels, won, built: stages.length > 0, full: stages.length > 0 && done === stages.length, title: L().chapters[c - 1][0] };
   }
   /* где игрок сейчас: первый непройденный этап; всё пройдено — последний */
@@ -6463,7 +6797,7 @@ RITM.defineActions((ctx) => {
   function strip(s, st) {
     const open = X.campStageOpen(s, st.id), done = X.campDone(s, st.id), n = X.campStageDone(s, st.id), id = st.lead, fig = R.assets?.[`fig-${id}.webp`], bg = asset(`field-${LAND}-${st.ch}${st.boss ? '-5' : ''}.webp`) || asset(`field-${LAND}-${st.ch}.webp`) || src(`ch-${LAND}-${st.ch}.webp`);
     const note = !open ? `${ic('lock', 18)}${st.boss ? 'босс главы' : `${st.levels.length} ${word(st.levels.length, 'уровень', 'уровня', 'уровней')}`}` : done ? `${ic('check', 20)}пройден` : `${n} / ${st.levels.length}`;
-    return `<button type="button" class="m-st${open ? '' : ' shut'}${done ? ' done' : open ? ' now' : ''}" data-act="trekstage" data-v="${st.id}"${open ? '' : ' aria-disabled="true"'}><span class="m-bg" style="background-image:url('${bg}');background-position:${20 + st.n * 12}% ${26 + st.n * 9}%"></span><img class="${fig ? 'fig' : 'por'}" src="${src(fig ? `fig-${id}.webp` : `enemy-${id}.webp`)}" alt=""><span class="m-txt"><small class="k-t">${ROM[st.n]}</small><b class="k-t">${esc(st.title)}</b><em>${note}</em></span><span class="m-pzs">${prizes(s, lastOf(st))}</span></button>`;
+    return `<button type="button" class="m-st${open ? '' : ' shut'}${done ? ' done' : open ? ' now' : ''}" data-act="trekstage" data-v="${st.id}"${open ? '' : ' aria-disabled="true"'}><span class="m-bg" style="background-image:url('${bg}');background-position:${20 + st.n * 12}% ${26 + st.n * 9}%"></span><img class="${fig ? 'fig' : 'por'}" src="${src(fig ? `fig-${id}.webp` : `enemy-${id}.webp`)}" alt=""><span class="m-txt"><small class="k-t">${ROM[st.n]}</small><b class="k-t${/[^ ]{11,}/.test(st.title) ? ' lw' : ''}">${esc(st.title)}</b><em>${note}</em></span><span class="m-pzs">${prizes(s, lastOf(st))}</span></button>`;
   }
   function world(s) {
     const N = now(s), cur = N.st.ch, chap = ui.tchap || cur, C = chapter(s, chap), n = X.campStageDone(s, N.st.id), S = X.campStatus(s, N.l.id, store.today());
@@ -6471,7 +6805,7 @@ RITM.defineActions((ctx) => {
       return `<button type="button" class="m-pin ${st}${c === chap ? ' sel' : ''}" data-act="trekch" data-v="${c}" style="left:${x}%;top:${y}%"${st === 'shut' ? ' aria-disabled="true"' : ''} aria-label="Глава ${c}: ${esc(I.title)}${st === 'ok' ? ', пройдена' : st === 'shut' ? ', закрыта' : ''}"><i>${st === 'ok' ? ic('check', 20) : st === 'shut' ? ic('lock', 17) : c}</i><span><b class="k-t">${esc(I.title)}</b>${st === 'now' ? `<small>${I.won} / ${I.levels}</small>` : ''}</span></button>`; };
     const lands = `<div class="m-lands"><b class="k-h2">Миры</b>${D.RACES.map((r) => `<span class="k-med${s.races.includes(r.id) ? '' : ' off'}" role="img" aria-label="${esc(r.name)}: ${s.races.includes(r.id) ? 'открыт' : 'закрыт'}"><img src="${src(`land-${r.id}.webp`)}" alt=""></span>`).join('')}</div>`;
     const go = K.gold(N.full ? 'Карта этапа' : `В бой<small>${N.l.last ? 'босс этапа' : 'уровень ' + N.l.n}</small>`, 'sword', N.full ? 'trekstage' : 'trekfast', N.full ? N.st.id : N.l.id, S.ok || N.full ? '' : 'off');
-    return K.place({ id: 'trek', cls: ui.tchap ? 'chap' : '', title: ui.tchap ? `Глава ${chap}` : 'Поход', sub: ui.tchap ? esc(C.title) : esc(L().name), right: tries(),
+    return K.place({ id: 'trek', cls: ui.tchap ? 'chap' : '', title: ui.tchap ? `Глава ${chap}` : 'Поход', sub: ui.tchap ? esc(C.title) : esc(L().name), right: K.rb('quill', 'Летопись: перечитать сюжет', 'tbook') + tries(),
       stage: `<div class="m-map" style="background-image:url('${src(`map-${LAND}.webp`)}')">${[5, 4, 3, 2, 1].map(pin).join('')}</div>`,
       panel: `<div class="m-chap"><div class="k-row m-ch"><b class="k-h">${esc(C.title)}</b><b class="k-e">глава ${chap}</b></div><div class="m-sts">${C.stages.map((x) => strip(s, x)).join('')}</div></div>
         <div class="m-cur"><div class="k-row sb"><b class="k-t">${esc(N.st.title)}</b><b class="k-e">${n} / ${N.st.levels.length}</b></div>${K.ten(n, N.st.levels.length)}</div>${lands}`,
@@ -6483,23 +6817,31 @@ RITM.defineActions((ctx) => {
     const t = N > 1 ? i / (N - 1) : 0, rows = Math.ceil(N / 5), per = Math.ceil(N / rows), r = Math.floor(i / per), j = i % per, inRow = Math.min(per, N - r * per);
     /* зигзаг — по столбцу на экране, а не по номеру в ряду: при четырёх в ряду поворот змейки иначе сближал ряды (18.12) */
     const x = inRow > 1 ? 10 + 80 * (j / (per - 1)) : 50, col = r % 2 ? per - 1 - j : j, wx = r % 2 ? 100 - x : x, wy = (rows > 1 ? 86 - r * (54 / (rows - 1)) : 70) + (col % 2 ? -5 : 4);
-    return { wide: [wx, wy], tall: [50 + 28 * Math.sin(t * Math.PI * 2.8 + 0.3), 96 - 90 * t] };
+    return { wide: [wx, wy], tall: [i === N - 1 ? 50 : 50 + (i % 2 ? 1 : -1) * (21 + 5 * Math.sin(i * 1.9)), 96 - 90 * t] };
   }
-  function dots(a, b, i, kind, lit) {
-    const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1, bend = (i % 2 ? 1 : -1) * len * 0.22, n = Math.max(4, Math.round(len / (kind === 'wide' ? 1.9 : 1.3))), out = [];
-    for (let j = 1; j < n; j++) { const u = j / n, w = 4 * u * (1 - u); out.push(`<i class="lmd${lit ? ' lit' : ''}" style="left:${(a[0] + dx * u - (dy / len) * bend * w).toFixed(2)}%;top:${(a[1] + dy * u + (dx / len) * bend * w).toFixed(2)}%"></i>`); }
-    return out.join('');
+  /* тропа между уровнями (22.12, вместо точек): одна гладкая линия в долях поля, рисуется под фигурами. Телефон — от ног вбок и вверх к следующему, компьютер — дугой вдоль ряда */
+  function trail(P, kind, from, to) {
+    const f = (v) => v.toFixed(2); let d = '';
+    for (let i = from; i < to; i++) {
+      const [ax, ay] = P[i - 1][kind], [bx, by] = P[i][kind], turn = kind === 'wide' && Math.abs(bx - ax) < 12;
+      const c = kind === 'tall' ? [bx, ay + 1] : turn ? [ax + (ax > 50 ? 9 : -9), (ay + by) / 2] : [(ax + bx) / 2, (ay + by) / 2 + (i % 2 ? 7 : -5)];
+      d += `M${f(ax)} ${f(ay)}Q${f(c[0])} ${f(c[1])} ${f(bx)} ${f(by)}`;
+    }
+    return d;
+  }
+  function trailSvg(P, kind, done, shown) {
+    const all = trail(P, kind, 1, shown), lit = trail(P, kind, 1, Math.min(shown, done)), next = trail(P, kind, Math.max(1, done), shown);
+    return `<svg class="lmpath ${kind}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="tr0" d="${all}"/><path class="tr1" d="${all}"/>${next ? `<path class="tr2" d="${next}"/>` : ''}${lit ? `<path class="tr3" d="${lit}"/>` : ''}</svg>`;
   }
   function levelMap(id) {
-    const s = store.state, t = store.today(), st = X.campStage(id), N = st.levels.length, done = X.campStageDone(s, id), shown = Math.min(N, done + 1), ch = `${st.land}-${st.ch}`;
+    const s = store.state, t = store.today(), st = X.campStage(id), N = st.levels.length, at = st.levels.findIndex((l) => !X.campDone(s, l.id)), done = at < 0 ? N : at /* пройдено подряд: в режиме разработчика бывает и вразнобой */, shown = s.dev ? N : Math.min(N, done + 1), ch = `${st.land}-${st.ch}`;
     /* фон карты (18.12): свой у этапа → общий у главы → фон боя главы → картинка главы */
     const wide = asset(`map-${id}.webp`) || asset(`map-${ch}.webp`) || asset(`field-${ch}.webp`) || src(`ch-${ch}.webp`), tall = asset(`map-${id}-tall.webp`) || asset(`map-${ch}-tall.webp`) || asset(`field-${ch}-tall.webp`) || wide;
     const P = st.levels.map((_, i) => levelPos(i, N)), next = st.levels[done], S = next && X.campStatus(s, next.id, t);
-    const path = (kind) => P.slice(0, shown).map((p, i) => (i ? dots(P[i - 1][kind], p[kind], i, kind, i < done) : '')).join('');
     const node = (l, i) => { const ok = X.campDone(s, l.id), e = X.mercEnemy(l.lead), fig = R.assets?.[`fig-${l.lead}.webp`], [wx, wy] = P[i].wide, [px, py] = P[i].tall;
-      return `<button type="button" class="lmn ${ok ? 'done' : 'next'}${l.last ? ' boss' : ''}" data-act="trekst" data-v="${l.id}" style="--x:${wx.toFixed(1)}%;--y:${wy.toFixed(1)}%;--xp:${px.toFixed(1)}%;--yp:${py.toFixed(1)}%" aria-label="Уровень ${l.n}${l.last ? ', босс' : ''}: ${esc(e?.name || l.lead)}${ok ? ', пройден' : ''}"><span class="lmsh"></span><img class="lmfig${fig ? '' : ' por'}" src="${src(fig ? `fig-${l.lead}.webp` : `enemy-${l.lead}.webp`)}" alt="">${!ok ? `<b class="lmname">${l.last ? 'Босс: ' : ''}${esc(e?.name || l.lead)}${X.campBoss(s, l.id).filter((b) => b.part < 1).map((b) => `<span class="lmhp"><i style="width:${pc(b.part)}"></i><em>${b.part ? 'осталось ' + pc(b.part) : 'повержен, добей свиту'}</em></span>`).join('')}</b>` : ''}<span class="lmno">${ok ? ic('check', 17) : l.n}</span></button>`; };
+      return `<button type="button" class="lmn ${ok ? 'done' : i === done ? 'next' : 'free'}${l.last ? ' boss' : ''}" data-act="trekst" data-v="${l.id}" style="--x:${wx.toFixed(1)}%;--y:${wy.toFixed(1)}%;--xp:${px.toFixed(1)}%;--yp:${py.toFixed(1)}%" aria-label="Уровень ${l.n}${l.last ? ', босс' : ''}: ${esc(e?.name || l.lead)}${ok ? ', пройден' : ''}"><span class="lmsh"></span><img class="lmfig${fig ? '' : ' por'}" src="${src(fig ? `fig-${l.lead}.webp` : `enemy-${l.lead}.webp`)}" alt="">${!ok && (i === done || l.last) ? `<b class="lmname">${l.last ? 'Босс: ' : ''}${esc(e?.name || l.lead)}${X.campBoss(s, l.id).filter((b) => b.part < 1).map((b) => `<span class="lmhp"><i style="width:${pc(b.part)}"></i><em>${b.part ? 'осталось ' + pc(b.part) : 'повержен, добей свиту'}</em></span>`).join('')}</b>` : ''}<span class="lmno">${ok ? ic('check', 17) : l.n}</span></button>`; };
     return K.place({ id: 'levels', title: st.title, sub: done >= N ? 'этап пройден · можно повторять' : `уровень ${done + 1} из ${N} · приз: ${X.stageItems(lastOf(st)).map((x) => SLOT[X.itemOf(x).slot].toLowerCase())[0] || ''}`, right: tries(), pic: `<div class="lm-bg" style="--fbg:url('${wide}');--fbgt:url('${tall}')"></div>`,
-      stage: `<div class="lmscroll" data-keep="lm${id}"><div class="lmfield" style="--n:${N}"><div class="lmpath wide">${path('wide')}</div><div class="lmpath tall">${path('tall')}</div>${st.levels.slice(0, shown).map(node).join('')}</div></div>`,
+      stage: `<div class="lmscroll" data-keep="lm${id}"><div class="lmfield" style="--n:${N}">${trailSvg(P, 'wide', done, shown)}${trailSvg(P, 'tall', done, shown)}${st.levels.slice(0, shown).map(node).join('')}</div></div>`,
       body: `<div class="m-foot">${next ? K.gold(`В бой<small>${next.last ? 'босс этапа' : 'уровень ' + next.n}</small>`, 'sword', 'trekst', next.id, S.ok ? '' : 'off') : K.gold('К этапам', 'back', 'trekback')}</div>` });
   }
 
@@ -6560,10 +6902,10 @@ RITM.defineActions((ctx) => {
       <section class="pl-panel"><div class="pl-in">${win || !lv ? loot : `<b class="k-h z-h2">Стань сильнее</b>${advice(s)}`}</div><div class="pl-foot">${K.gold('Лагерь', '', 'blag', undefined, 'iron')}${win && lv && next && nS.ok && S.ok ? `<button type="button" class="k-rb z-rep" data-act="bstage" data-v="${lv.id}" aria-label="Повторить уровень">${ic('undo', 24)}</button>` : ''}${again}</div></section></div>`;
   };
 
-  function trek() { const s = store.state; if (ui.fight) return app.field(ui.fight, src('field-plain.webp')); return ui.pf ? prefight(ui.pf) : ui.tstage ? levelMap(ui.tstage) : world(s); }
+  function trek() { const s = store.state; if (ui.fight) return app.field(ui.fight, src('field-plain.webp')); return ui.pf ? prefight(ui.pf) : ui.tstage ? levelMap(ui.tstage) : ui.tbook ? app.taleBook() : world(s); }
   app.screen({ id: 'trek', label: 'Поход', render: trek });
 
-  app.on('trekgo', () => { ui.tstage = null; ui.tchap = null; app.render(); });
+  app.on('trekgo', () => { ui.tstage = null; ui.tchap = null; ui.tbook = false; app.render(); });
   app.on('trekch', (d) => { const c = Number(d.v), I = chapter(store.state, c); if (!I.open) return say({ ok: false, msg: `Глава ${c} откроется после главы ${c - 1}.` }); if (!I.built) return say({ ok: false, msg: `Глава ${c} пока в разработке.` }); ui.tchap = c; app.render(); });
   app.on('trekstage', (d) => { if (!X.campStageOpen(store.state, d.v)) return say({ ok: false, msg: `Этап откроется после этапа ${X.campStage(d.v).n - 1}.` }); ui.tstage = d.v; app.render(); app.trekScroll(); });
   app.on('trekback', () => { ui.tchap = X.campStage(ui.tstage)?.ch || ui.tchap; ui.tstage = null; app.render(); });
@@ -6627,11 +6969,11 @@ RITM.defineActions((ctx) => {
   function render() {
     store.sync().forEach((m, i) => setTimeout(() => toast(m), 2600 * i));
     for (const e of all('[data-keep]')) keep[e.dataset.keep] = e.scrollTop;
-    const moved = shown !== ui.tab, over = ui.ask ? app.ask() : ''; if (moved) for (const k of Object.keys(keep)) delete keep[k];
+    const moved = shown !== ui.tab; app.taleCheck(); const over = ui.ask ? app.ask() : ui.tale ? app.tale() : ''; if (moved) for (const k of Object.keys(keep)) delete keep[k];
     body('incamp', ui.tab === 'camp'); body('inset', !!ui.set);
-    app.evolve(X.heroStage(store.state));
+    if (!ui.fight && !ui.tale) app.evolve(X.heroStage(store.state)); /* новый облик — после боя и сюжетной сцены, а не поверх них */
     /* картинки сцены раскодируются сразу, чтобы экран не появлялся по частям */
-    $('view').innerHTML = (screen(ui.tab).render() + (ui.set ? app.settings() : '') + over).replace(/<img (?!loading)/g, '<img loading="eager" decoding="sync" ');
+    $('view').innerHTML = (screen(ui.tab).render() + (ui.set ? app.settings() : '') + over + (store.dev ? '<i class="devmark">режим разработчика</i>' : '')).replace(/<img (?!loading)/g, '<img loading="eager" decoding="sync" ');
     if (!moved) for (const e of all('[data-keep]')) if (keep[e.dataset.keep]) e.scrollTop = keep[e.dataset.keep];
     if (shown !== null && moved) fx.play($('view').children?.[0], ui.tab === 'camp' ? 'c-enter' : 'enter');
     shown = ui.tab;
