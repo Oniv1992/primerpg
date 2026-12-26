@@ -82,18 +82,21 @@ body.infight{overflow:hidden}
 /* движение — только в полной графике, только transform/opacity */
 .motion .bbar i,.motion .brage i{transition:transform .3s ease-out}
 .motion .bfig{transition:transform .15s}
-.motion .bfloat{animation:bfloat 1s ease-out forwards}
+.motion .bfloat{animation:bfloat calc(.76s / min(var(--sp,1),2)) linear forwards}
 .motion .bspark{animation:bspark .45s ease-out forwards}
 .motion .bfig.blunge{animation:blunge calc(.36s / var(--sp,1)) ease-in-out}.motion .sb .bfig.blunge{animation-name:blungeb}
 .motion .bfig.bhit{animation:bhit calc(.32s / var(--sp,1)) ease-out}
 .motion .bfig.bguard{animation:bguarda calc(.32s / var(--sp,1)) ease-out}.motion .sb .bfig.bguard{animation-name:bguardb}
 .motion .bfig.bdodge{animation:bdodgea calc(.42s / var(--sp,1)) cubic-bezier(.2,.8,.3,1)}.motion .sb .bfig.bdodge{animation-name:bdodgeb}
 .motion .bu.bcast .bground{animation:bcast .6s ease-out}
-.motion .bu.bdie{animation:bdie .5s ease-in forwards}
+.motion .bu.bdie{animation:bdie calc(.26s / var(--sp,1)) ease-in forwards}
 .motion .bstage.bshake{animation:bshake .32s}
-.motion .bbanner.on{animation:bbanner 1.4s ease-out forwards}
+.motion .bbanner.on{animation:bbanner calc(1.1s / var(--sp,1)) ease-out forwards}.motion .bbanner.long{animation-duration:calc(1.6s / var(--sp,1))}
+.motion .bpill b.bnew{display:inline-block;animation:bnew .6s ease-out}
+@keyframes bnew{0%{transform:scale(1)}30%{transform:scale(1.4)}100%{transform:scale(1)}}
 .motion .bu.act .bground{animation:bpulse 1.6s ease-in-out infinite}
-@keyframes bfloat{0%{transform:translateY(8px) scale(.7);opacity:0}15%{transform:translateY(0) scale(1.15);opacity:1}30%{transform:scale(1)}100%{transform:translateY(-40px);opacity:0}}
+/* число: выскочило крупнее, сразу село на место, повисело и растаяло (26.12) */
+@keyframes bfloat{0%{transform:scale(1.45);opacity:.5}9%{transform:scale(1);opacity:1}58%{transform:translateY(-9px);opacity:1}100%{transform:translateY(-20px);opacity:0}}
 @keyframes bspark{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.4);opacity:0}}
 @keyframes blunge{50%{transform:translateX(22%)}}
 @keyframes blungeb{50%{transform:translateX(-22%)}}
@@ -106,7 +109,7 @@ body.infight{overflow:hidden}
 @keyframes bcast{0%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.9}100%{transform:scale(1);opacity:1}}
 @keyframes bdie{to{transform:translateY(8px) scale(.92);opacity:0}}
 @keyframes bshake{0%,100%{transform:translate(0)}25%{transform:translate(-6px,2px)}50%{transform:translate(5px,-2px)}75%{transform:translate(-3px,1px)}}
-@keyframes bbanner{0%{transform:translateY(-8px);opacity:0}12%{transform:translateY(0);opacity:1}75%{opacity:1}100%{opacity:0}}
+@keyframes bbanner{0%{transform:scale(1.06,.3);opacity:0}11%{transform:scale(1);opacity:1}91%{transform:scale(1);opacity:1}100%{transform:scale(1,.6);opacity:0}}
 @keyframes bpulse{0%,100%{opacity:1}50%{opacity:.55}}
 
 /* автобой (16.12): название этапа сверху, скорость и «Пропустить» снизу, подписи баффов */
@@ -5306,10 +5309,10 @@ RITM.defineActions((ctx) => {
     };
     /* over — поверх всех бойцов и эффектов (числа способностей, где волки, шар и сам бьющий закрывают цель): рамка на поле ровно там же, где боец */
     const float = (uid, txt, cls, ico, over) => { let el = unit(uid); if (!el) return;
-      const st = over && document.querySelector('.bstage'); if (st) { const q = st.getBoundingClientRect(), b = el.getBoundingClientRect(), w = document.createElement('span'); w.className = 'bover'; w.style.cssText = `left:${(b.left - q.left).toFixed(1)}px;top:${(b.top - q.top).toFixed(1)}px;width:${b.width.toFixed(1)}px;height:${b.height.toFixed(1)}px`; st.appendChild(w); setTimeout(() => w.remove(), 1000 / Math.min(2, speed())); el = w; }
-      const f = document.createElement('span'); f.className = 'bfloat ' + (cls || ''); f.textContent = txt; if (ico) f.insertAdjacentHTML('afterbegin', app.efIcons.icon(ico, 1, true).replace('class="bsi', 'class="bfi')); el.appendChild(f); setTimeout(() => f.remove(), 1000 / Math.min(2, speed())); };
+      const st = over && document.querySelector('.bstage'); if (st) { const q = st.getBoundingClientRect(), b = el.getBoundingClientRect(), w = document.createElement('span'); w.className = 'bover'; w.style.cssText = `left:${(b.left - q.left).toFixed(1)}px;top:${(b.top - q.top).toFixed(1)}px;width:${b.width.toFixed(1)}px;height:${b.height.toFixed(1)}px`; st.appendChild(w); setTimeout(() => w.remove(), 780 / Math.min(2, speed())); el = w; }
+      const f = document.createElement('span'); f.className = 'bfloat ' + (cls || ''); f.textContent = txt; if (ico) f.insertAdjacentHTML('afterbegin', app.efIcons.icon(ico, 1, true).replace('class="bsi', 'class="bfi')); el.appendChild(f); setTimeout(() => f.remove(), 780 / Math.min(2, speed())); };
     const pulse = (el, cls, ms) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); };
-    const banner = (txt, side) => { const b = document.querySelector('.bbanner'); if (!b) return; b.textContent = txt; b.className = 'bbanner s' + (side || 'a'); void b.offsetWidth; b.classList.add('on'); };
+    const banner = (txt, side, cls) => { const b = document.querySelector('.bbanner'); if (!b) return; b.textContent = txt; b.className = 'bbanner s' + (side || 'a') + (cls ? ' ' + cls : ''); void b.offsetWidth; b.classList.add('on'); };
     const actor = (uid) => { for (const el of document.querySelectorAll('.bstage .bu.act')) el.classList.remove('act'); unit(uid)?.classList.add('act'); };
     const stage = () => document.querySelector('.bstage');
     const tok = {}; cur = tok;
@@ -5323,7 +5326,12 @@ RITM.defineActions((ctx) => {
     };
     /* телепорт бойца ближнего боя (17.12): исчез — возник вплотную к цели (со стороны атакующего, на её земле) — удар — исчез — вернулся.
        Дымка на месте ухода и появления; во время визита боец поверх всех. Позиция — сдвигом (transform) поверх якоря .bu */
-    const T = { out: 90, in: 90, pre: 110, imp: 190, hold: 300, tail: 90, pre2: 100 };
+    /* темп боя (26.12) — снят покадрово с записи чужой игры, которую прислал пользователь; мс при ×1. Обычный ход там 1,33 с: подход мгновенный, удар на 0,3–0,4 с,
+       потом почти секунда на то, чтобы увидеть итог. Способность 3,1–3,5 с: секунда на название, удар, 1,2–1,5 с после него.
+       out, in — исчез и возник; pre — пауза перед замахом; hold, holdA — стоит у цели после удара (обычный, способность); far, farA — то же для стрелка;
+       gap — пусто между уходом от цели и появлением у себя; tail, tailA — пауза до следующего хода; say — название способности (табличка 1,1 с) и боец копит силу; intro — табличка этапа до первого хода;
+       round — между раундами; pet, petHold — питомец: до удара и после; note — событие без удара (урон огня, лечение, пропуск) */
+    const T = { out: 50, in: 60, pre: 20, imp: 190, hold: 570, holdA: 900, far: 740, farA: 1050, gap: 60, tail: 260, tailA: 420, pre2: 60, say: 1300, intro: 1500, round: 620, pet: 380, petHold: 720, counter: 640, note: 520 };
     const ms = (k, sp) => Math.round(T[k] / sp);
     const puff = (el, tone) => {
       const st = stage(); if (!el || !st) return; const r = el.getBoundingClientRect(), q = st.getBoundingClientRect();
@@ -5383,6 +5391,7 @@ RITM.defineActions((ctx) => {
       if (tp === 'charge') { if (el.querySelector('.bspr .bsw.ability img')) return charge(el, sp, move); tp = null; }
       const cloud = app.anim.VFX[tp] ? pillar(tp) : tp === 'smoke' ? smoke : tp === 'banner' ? (x) => puff(x, 'red') : tp === 'gold' ? (x) => puff(x, 'gold') : tp === 'lamp' ? lampFlash : tp === 'flash' ? (x) => puff(x, 'violet') : tp === 'crack' ? (x, on) => { puff(x, 'dust'); if (on && x.classList.contains('btp')) crackAt(x); } : (x) => puff(x);
       const from = tp === 'smoke' ? feetOf(el) : tp === 'banner' ? chestOf(el, 0.55) : tp === 'gold' ? chestOf(el, 0.5) : tp === 'flash' ? chestOf(el, 0.62) : null;
+      const away = ms('out', sp) + (el.classList.contains('btp') ? ms('gap', sp) : 0); /* домой возвращается не сразу */
       el.style.transition = `opacity ${ms('out', sp)}ms ease-in`; el.style.opacity = '0'; cloud(el, false);
       later(() => {
         el.style.transition = 'none'; move(); void el.offsetWidth; el.style.transition = `opacity ${ms('in', sp)}ms ease-out ${slowOf(tp, sp)}ms`; el.style.opacity = '1'; cloud(el, true);
@@ -5390,7 +5399,7 @@ RITM.defineActions((ctx) => {
         if (tp === 'banner') { const to = chestOf(el, 0.55); ribbon(from, to, 'banner', to.w * 0.3, sp); }
         if (tp === 'gold') { const to = chestOf(el, 0.5); ribbon(from, to, 'gold', to.w * 0.34, sp); }
         if (tp === 'flash') { const to = chestOf(el, 0.62); ribbon(from, to, 'steel', to.w * 0.07, sp); }
-      }, ms('out', sp));
+      }, away);
     };
     /* лента между двумя точками сцены (шлейф знамени, лента лечения): растёт от начала к концу и гаснет */
     const ribbon = (a, b, cls, w, sp) => {
@@ -5521,7 +5530,7 @@ RITM.defineActions((ctx) => {
     };
     const back = (el, sp, tp) => {
       if (!el) return; blink(el, sp, () => { el.style.transform = ''; el.style.zIndex = el.dataset.z || ''; el.classList.remove('btp'); }, tp); /* свой ряд — свой порядок по глубине */
-      later(() => { el.style.transition = ''; el.style.opacity = ''; }, ms('out', sp) + ms('in', sp) + 30 + slowOf(tp, sp));
+      later(() => { el.style.transition = ''; el.style.opacity = ''; }, ms('out', sp) + ms('gap', sp) + ms('in', sp) + 30 + slowOf(tp, sp));
     };
     const potFly = (from, tgt, fly) => {
       const st = stage(), v = app.anim.VFX['arsonist-pot'], f1 = from?.querySelector('.bfig'), f2 = tgt?.querySelector('.bfig'); if (!st || !v || !f1 || !f2) return;
@@ -5556,7 +5565,7 @@ RITM.defineActions((ctx) => {
     let i = 0, skilled = null, castNow = false, skillId = null;
     const end = () => { clearTimeout(timer); timer = null; finish = null; cur = null; ui.bplay = false; ui.bshow = null; app.render(); };
     finish = end;
-    if (title) banner(title, 'a');
+    if (title) banner(title, 'a', 'long');
     /* значки эффектов за спиной (17.12): снимок из журнала (X.efSnap) */
     const setEf = (uid, l) => {
       if (!uid || !l || !ui.bshow) return; const prev = new Set(ui.bshow.ef[uid] || []); ui.bshow.ef[uid] = l;
@@ -5565,7 +5574,7 @@ RITM.defineActions((ctx) => {
     };
     /* событие без удара: показать и вернуть паузу после него (мс) */
     const show = (e) => {
-      const sp = speed(), gap = 460 / sp;
+      const sp = speed(), gap = T.note / sp;
       if (e.t === 'dot') { setHp(e.u, e.hp); setSh(e.u, e.sh); float(e.u, `−${f1(e.v)}`, 'dot', e.k); app.anim.play(unit(e.u), 'hurt', sp); return gap; }
       if (['regen', 'heal', 'void'].includes(e.t)) {
         setHp(e.u, e.hp); float(e.u, '+' + f1(e.v), 'good');
@@ -5580,15 +5589,15 @@ RITM.defineActions((ctx) => {
       if (e.t === 'immune') { float(e.u, 'иммунитет', 'buff'); return gap * 0.4; }
       if (e.t === 'combo') { float(e.u, 'Комбо!', 'good'); return gap * 0.7; }
       if (e.t === 'skip') { float(e.u, WHY[e.why] || 'пропуск', 'miss'); return gap; }
-      if (e.t === 'die') { const el = unit(e.u); if (el) el.classList.add('bdie'); ui.bshow.hp[e.u] = 0; return gap + 120 / sp; }
+      if (e.t === 'die') { const el = unit(e.u); if (el) el.classList.add('bdie'); ui.bshow.hp[e.u] = 0; return gap * 0.6; }
       return gap;
     };
     const step = () => {
       const e = evs[i++];
       if (!e) return end();
-      const gap = 460 / speed();
+      const gap = T.note / speed();
       let wait = gap;
-      if (e.t === 'round') { skilled = null; glowOthers(null); ui.bshow.round = e.r; const b = document.querySelector('.bpill b'); if (b) b.textContent = e.r; wait = gap * 0.4; }
+      if (e.t === 'round') { skilled = null; glowOthers(null); ui.bshow.round = e.r; const b = document.querySelector('.bpill b'); if (b) { b.textContent = e.r; if (e.r > 1) pulse(b, 'bnew', 600); } wait = e.r > 1 ? ms('round', speed()) : 0; }
       else if (e.t === 'hit' || e.t === 'pet' || e.t === 'counter') {
         /* удары одного бойца подряд (способность по ряду, питомец по всем) — один замах, попадания вместе;
            эффекты этих ударов и падения целей показываются тут же, в момент попадания */
@@ -5611,14 +5620,14 @@ RITM.defineActions((ctx) => {
         if (a) later(() => { if (!melee && e.t === 'hit' && !ael?.querySelector('.bspr')) pulse(ael?.querySelector('.bfig'), 'blunge', 360 / sp); if (melee) pulse(ael?.querySelector('.bfig'), 'bstrike', 300 / sp); app.anim.play(ael, kind, sp); }, t0);
         /* попадание — на третьем кадре удара (пик выпада), уклон — чуть раньше */
         const shot = a && a.kind !== 'hero' && e.t === 'hit' && ael ? SHOT[a.id] : null, fly = shot && FLY_MS[shot] ? Math.round(FLY_MS[shot] / sp) : 0; /* глечик, болт и угли летят — урон, когда долетели */
-        const imp = a ? t0 + (app.anim.hitMs(ael, kind, sp) ?? ms('imp', sp)) + fly : 0;
+        const imp = a ? t0 + (app.anim.hitMs(ael, kind, sp) ?? ms('imp', sp)) + fly : ms('pet', sp);
         if (fly) for (const h of grp) if (h.t === 'hit') later(() => (shot === 'pot' ? potFly(ael, unit(h.d), fly) : shotFly(shot, ael, unit(h.d), fly)), imp - fly);
         /* «Карающий удар» стража (17.12, по просьбе пользователя): лев появляется в момент удара мечом (после 5-го кадра способности),
            страж доигрывает замах и возвращается на место; пасть (6-й кадр льва) захлопывается, когда он уже стоит у себя.
            Урон — двумя тиками: четверть — от меча, три четверти — от укуса; эффекты и падение цели — после укуса */
         const lion = !!(a && e.t === 'hit' && kind === 'ability' && sty.abv && app.anim.VFX[sty.abv]);
         const L = lion ? app.anim.VFX[sty.abv].ms / sp : 0, bite = lion ? imp + Math.round(5 * L) : a && e.t === 'hit' && kind === 'ability' && sty.ab === 'toll' && ael?.querySelector('.bspr') ? imp + Math.round(3 * app.anim.ANIM[a.id].ft.ability / sp) : imp; /* bite — последний тик урона: эффекты и падение цели после него */
-        const away = lion && melee ? Math.min(imp + (app.anim.restMs(ael, kind, sp) ?? ms('hold', sp)), bite - ms('out', sp) - ms('in', sp) - Math.round(40 / sp)) : 0;
+        const away = lion && melee ? Math.min(imp + (app.anim.restMs(ael, kind, sp) ?? ms('hold', sp)), bite - ms('out', sp) - ms('gap', sp) - ms('in', sp) - Math.round(40 / sp)) : 0;
         /* «Железная пошлина» лейтенанта: раскрыл книгу — с целей сыплются монеты; стоит у цели, пока идут четыре разреза и он поднимается */
         const toll = !!(a && e.t === 'hit' && kind === 'ability' && sty.ab === 'toll' && ael?.querySelector('.bspr')), tollMs = toll ? app.anim.ANIM[a.id].ft.ability / sp : 0;
         const pack = !!(a && e.t === 'hit' && kind === 'ability' && sty.pack && ael?.querySelector('.bspr')), stunned = pack ? extra.find((x) => x.t === 'ef' && x.k === 'stun') : null;
@@ -5628,7 +5637,8 @@ RITM.defineActions((ctx) => {
           for (const d of [...new Set(grp.map((h) => h.d))]) { later(() => wolfAt(sty.pack, unit(d), ael, false), Math.max(0, imp - jaw)); later(() => wolfAt(sty.pack, unit(d), ael, true), Math.max(0, imp - jaw + Math.round(150 / sp))); }
           if (stunned) later(() => ballDown(unit(stunned.u), ael, sp), imp + land - Math.round(FALL / sp));
         }
-        const stay = stunned ? land + Math.round(HOLE * 0.75 / sp) : toll ? Math.round(5 * tollMs) : kind === 'ability' && (sty.cast || castNow) ? Math.round(5 * (app.anim.of(a)?.a.ft?.ability || 60) / sp) : ms('hold', sp);
+        const abil = kind === 'ability', base = ms(melee ? (abil ? 'holdA' : 'hold') : abil ? 'farA' : 'far', sp);
+        const stay = stunned ? land + Math.round(HOLE * 0.75 / sp) : toll ? Math.max(base, Math.round(3 * tollMs) + ms('hold', sp)) : base, tail = ms(abil ? 'tailA' : 'tail', sp), home = ms('out', sp) + ms('gap', sp) + ms('in', sp);
         if (a && e.t === 'hit' && kind === 'ability' && sty.light === skillId && sty.light && ael?.querySelector('.bspr')) {
           const fr = app.anim.of(a).a.ft.ability / sp, T = Math.round(8 * fr), ds = [...new Set(grp.map((h) => h.d))].map(unit);
           later(() => lightAt(ael, ds, sty.lamp, T), Math.max(0, Math.round(imp - fr))); later(() => ds.forEach((x) => litAt(x, Math.round(5 * fr))), imp);
@@ -5684,21 +5694,22 @@ RITM.defineActions((ctx) => {
         }
         /* наложенные эффекты — следом за попаданием: значки выскакивают по очереди (через 60 мс), подпись «иммунитет» — с запасом, чтобы не наезжала; падения — после них */
         let off = 140, last = 140;
-        for (const x of extra) { if (x.t === 'die') { later(() => show(x), bite + stay * 0.5); continue; } if (x === stunned) { later(() => show(x), imp + land + Math.round(120 / sp)); continue; } const at = off; last = at; later(() => show(x), bite + Math.round(at / sp)); off += x.t === 'immune' ? 160 : 60; }
+        for (const x of extra) { if (x.t === 'die') { later(() => show(x), bite + stay * 0.75); continue; } if (x === stunned) { later(() => show(x), imp + land + Math.round(120 / sp)); continue; } const at = off; last = at; later(() => show(x), bite + Math.round(at / sp)); off += x.t === 'immune' ? 160 : 60; }
         const more = Math.round((last - 140) / sp);
         if (a && kind === 'ability') { later(() => pulse(ael?.querySelector('.bglow'), 'flash', Math.round(450 / sp)), imp); later(() => glowOff(a.uid), lion && away ? away : imp + stay + more); }
         /* лев стража — с момента удара мечом; страж, пока он у цели, — поверх льва */
         if (lion) for (const d of [...new Set(grp.map((h) => h.d))]) later(() => { lionAt(sty.abv, unit(d)); if (melee && ael?.classList.contains('btp')) ael.style.zIndex = '130'; }, imp);
-        if (a && e.t === 'hit' && kind === 'ability' && sty.ab === 'bash') { later(() => coins(ael), imp); later(() => aegis(ael), imp + stay + more + (melee ? ms('out', sp) + ms('in', sp) : 0)); }
+        if (a && e.t === 'hit' && kind === 'ability' && sty.ab === 'bash') { later(() => coins(ael), imp); later(() => aegis(ael), imp + stay + more + (melee ? home : 0)); }
         if (melee && sty.tp === 'crack') later(() => { crackDeep(ael); pulse(stage(), 'bshake', 320); }, imp); /* бьёт так, что земля расходится — даже если цель увернулась */
         if (melee) later(() => { crackOff(ael); back(ael, sp, sty.tp); }, lion ? away : imp + stay + more);
-        wait = lion ? bite + Math.max(Math.round(4 * L), stay + more) + ms('tail', sp) : melee ? imp + stay + more + ms('out', sp) + ms('in', sp) + ms('tail', sp) + slowOf(sty.tp, sp) : a && e.t === 'hit' ? imp + stay + more + ms('tail', sp) : gap + Math.round(70 * (grp.length - 1) / sp) + more;
+        wait = lion ? bite + Math.max(Math.round(4 * L), stay + more) + tail : melee ? imp + stay + more + home + tail + slowOf(sty.tp, sp)
+          : a && e.t === 'hit' ? imp + stay + more + tail : e.t === 'pet' ? imp + ms('petHold', sp) + more : ms('counter', sp) + more;
       }
-      else if (e.t === 'skill') { const u = F.units.find((x) => x.uid === e.u); actor(e.u); skilled = e.u; castNow = !!D.ABILITIES[e.id]?.cast; skillId = e.id; setRage(e.u, 0); banner(`${u ? nameOf(u) : ''}: ${D.ABILITIES[e.id]?.name || 'способность'}${e.bonus ? ` +${Math.round(e.bonus * 100)}%` : ''}`, u?.side); glowOthers(e.u); glowOn(e.u); later(() => glowOff(e.u), Math.round(3200 / speed())); wait = gap + 200 / speed(); }
+      else if (e.t === 'skill') { const u = F.units.find((x) => x.uid === e.u); actor(e.u); skilled = e.u; castNow = !!D.ABILITIES[e.id]?.cast; skillId = e.id; setRage(e.u, 0); banner(`${u ? nameOf(u) : ''}: ${D.ABILITIES[e.id]?.name || 'способность'}${e.bonus ? ` +${Math.round(e.bonus * 100)}%` : ''}`, u?.side); glowOthers(e.u); glowOn(e.u); later(() => glowOff(e.u), Math.round(4400 / speed())); wait = ms('say', speed()); }
       else wait = show(e);
       timer = setTimeout(step, wait);
     };
-    step();
+    timer = setTimeout(step, title ? ms('intro', speed()) : 0); /* сначала табличка этапа, потом первый ход */
   }
 
   /* --- боец на поле (только показ) --- */
